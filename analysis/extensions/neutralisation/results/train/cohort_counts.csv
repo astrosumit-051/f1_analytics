@@ -1,0 +1,12 @@
+condition,exclusion_reason,pairs
+SC_and_VSC,non_green,59
+SC_only,incomplete,19
+SC_only,non_green,768
+VSC_only,incomplete,8
+VSC_only,non_green,119
+clean_control,none,1087
+other_unclean,incomplete,3
+other_unclean,non_dry_compound,73
+other_unclean,non_green,362
+other_unclean,timing,125
+other_unclean,wet,116

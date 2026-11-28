@@ -53,7 +53,7 @@ def gain_summary(rows,resamples=400,seed=355):
 
 def run(pairs,out,resamples=400,seed=355):
     rows=prepare(pairs);summary=gain_summary(rows,resamples,seed)
-    evidence="synthetic fixture" if rows.battle_id.str.contains("fake",case=False).all() else "unmerged training handoff; provisional"
+    evidence="synthetic fixture" if rows.battle_id.str.contains("fake",case=False).all() else "training observations, 2018-2023"
     out.mkdir(parents=True,exist_ok=True)
     summary.assign(evidence=evidence).to_csv(out/"timing_gain.csv",index=False)
     rate_summary(rows,["condition","delay"],"success_common_h3",resamples,seed).assign(

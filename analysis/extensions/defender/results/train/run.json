@@ -1,0 +1,12 @@
+{
+  "inputs_sha256": {
+    "data/derived/pairs.csv": "195fcd6dd1914bdb920c7028726bd14203430579e1abaf40604c10444fae2440"
+  },
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "split": "train",
+  "status": "descriptive",
+  "seed": 355,
+  "resamples": 400
+}
