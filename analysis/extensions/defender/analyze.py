@@ -60,7 +60,7 @@ def run(pairs,out,resamples=400,seed=355):
             tables.append(table.assign(outcome=outcome,level=level))
     summary=pd.concat(tables,ignore_index=True)
     out.mkdir(parents=True,exist_ok=True)
-    evidence="synthetic fixture" if rows.battle_id.str.contains("fake",case=False).all() else "training observations; producer review pending"
+    evidence="synthetic fixture" if rows.battle_id.str.contains("fake",case=False).all() else "training observations, 2018-2023"
     summary.assign(evidence=evidence).to_csv(out/"defender_rates.csv",index=False)
     pd.concat([matched_overlap(rows,"d1",g) for g in ("d23","same_lap","leader_first")]).assign(
         evidence=evidence).to_csv(out/"matched_overlap.csv",index=False)

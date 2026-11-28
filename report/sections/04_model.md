@@ -15,9 +15,9 @@ the intercept is integrated out. The gap-only baseline is the same spline in a
 plain logistic regression.
 
 **Selection on 2024.** Recent pace difference, track temperature and a post-2022
-era term were candidates. The rule for adding them was committed before any 2024
-outcome was scored (`models/tune.py`): a term enters if it lowers both log loss and
-Brier score on 2024. On 139 core 2024 pairs with a complete outcome (18 races):
+era term were candidates. The rule for adding them (`models/tune.py`) was committed
+before the commit that scored 2024 and was not changed afterwards: a term enters if
+it lowers both log loss and Brier score on 2024. On 139 core 2024 pairs with a complete outcome (18 races):
 
 | Model | Log loss | Brier |
 | --- | --- | --- |
@@ -43,7 +43,10 @@ standardised terms; standard errors in brackets): d23 shift 1.00 (0.31); tyre-ag
 difference -0.26 (0.16); cars between 0.43 (0.14); recent pace difference -0.57
 (0.16, chaser slower lowers the chance); track temperature -0.20 (0.15); pit-lane
 median, rejoin traffic and overtaking difficulty all within one standard error of
-zero; race SD 0.50.
+zero; race SD 0.50. Track temperature's sign (hotter track, lower chance) runs against
+the usual tyre warm-up story and its standard error is close to its size, so it is a
+predictive term, not an effect. Section 5 turns these coefficients into shifts of the
+window.
 
 The locked test refits `final_v1` on 2018 to 2024 and scores 2025 once
 (`evaluation/LOCKED_TEST.md`).
