@@ -1,0 +1,13 @@
+group,gap_band,pairs,races,ahead_at_later_out_lap
+core,all,564,98,0.2553191489361702
+core,0-2 s,131,69,0.4961832061068702
+core,2-4 s,227,89,0.22026431718061673
+core,4-6 s,206,83,0.1407766990291262
+excluded: local yellow only,all,133,30,0.45864661654135336
+excluded: local yellow only,0-2 s,40,18,0.725
+excluded: local yellow only,2-4 s,52,22,0.38461538461538464
+excluded: local yellow only,4-6 s,41,19,0.2926829268292683
+excluded: deleted lap only,all,63,27,0.23809523809523808
+excluded: deleted lap only,0-2 s,15,11,0.4666666666666667
+excluded: deleted lap only,2-4 s,26,15,0.23076923076923078
+excluded: deleted lap only,4-6 s,22,17,0.09090909090909091

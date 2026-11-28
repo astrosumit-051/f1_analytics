@@ -19,22 +19,75 @@ gap and delay.
 different-team training pairs, the trailing car was ahead at the common lap in 21%
 of one-lap undercuts, 25% at two laps and 39% at three, against 16% when both
 stopped on the same lap and 13% to 16% when the leader stopped first
-(`analysis/extensions/defender/`, race-bootstrap intervals in the same file). Seen from the
-leader, a rival who answers within a lap concedes about half as often as one who
-waits three laps. This is an association, since stops were chosen, not assigned.
+(`analysis/extensions/defender/results/train/defender_rates.csv`, outcome
+`success_common_h0`, with 95% race-bootstrap intervals). This outcome is a single
+moment, ahead at the common lap, not the three-lap sustained outcome of the window.
+Seen from the leader, a rival who answers within a lap concedes about half as often
+as one who waits three laps.
+
+The proposal also promised a comparison matched on season, one-second gap band and
+tyre-age difference. On the sustained common-lap outcome, one-lap undercuts kept the
+place in 17% of matched pairs against 30% for two-to-three-lap delays (53 shared
+strata, 104 matched pairs per group), 17% against 13% for same-lap stops (43 strata,
+74 pairs) and 20% against 10% when the leader stopped first (69 strata, 126 pairs)
+(`analysis/extensions/defender/results/train/matched_overlap.csv`). Matching on what
+the data can match leaves the ordering unchanged: an undercut beats stopping on the
+same lap or second, and a slower response helps it. These are associations, since
+stops were chosen, not assigned.
 
 **3. Tyre choice at the stop (model-based, training seasons).** Chasers who fitted
 the event's middle compound did slightly better than those on the hardest
-(+0.12 log-odds per SD, standard error 0.18; 386 pairs in 82 races,
-`analysis/extensions/tyre_choice/output/coefficients.csv`). The 25% crossing moves
-from 1.7 to 1.9 s for one-lap delays and from 2.7 to 3.2 s for two or three laps
-(`crossings.csv`). The difference is within noise, and the compound is the team's
-choice. Softest-compound stops (47 training pairs) are reported descriptively only.
+(coefficient 0.12 for the standardised middle-compound indicator, standard error
+0.18, z = 0.7; 386 pairs in 82 races,
+`analysis/extensions/tyre_choice/output/coefficients.csv`). A coefficient this much
+smaller than its standard error is not evidence of a difference, so the crossings in
+`crossings.csv` are illustrative only, and the compound is the team's choice. Softest-compound stops (47 training pairs) are reported descriptively only.
 
 **4. Safety car and VSC (descriptive).** Neutralised windows are rarely usable:
 most pairs with a safety car in the window have an interrupted follow-up, so their
 outcomes are missing (`analysis/extensions/neutralisation/`). Dry status is not
-verified for these rows. We report counts and timing gains only and draw no window.
+verified for these rows. We report counts and timing gains only and draw no window
+(`analysis/extensions/neutralisation/results/train/`).
 
-**5. 2026 transfer (descriptive).** PENDING #20: scored once after the locked test,
-with the unchanged train+tune model.
+Smaller interruptions matter too. The core cohort excludes any cycle with a local
+yellow flag (section 3), and those cycles behave differently: in training, 46% of the
+133 yellow-only pairs (30 races) were ahead at the later out-lap against 26% in the
+core, and the gap holds in every band (72% against 50% up to 2 s, 39% against 22% at
+2 to 4 s, 29% against 14% at 4 to 6 s;
+`analysis/sensitivity/output/train_excluded_rates.csv`, descriptive). A local yellow
+during the cycle goes with nearly double the immediate success; why is not something
+these data can say, and the window does not cover these cycles.
+
+**5. 2026 transfer (descriptive).** We scored the 2026 season once, after the
+locked test, with the unchanged 2018 to 2024 models and no refit
+(`evaluation/locked_results/transfer/`, receipt `evaluation/locked_receipts/transfer.json`).
+Of 63 core pairs in 14 races, 44 pairs in 12 races have a three-lap outcome and 36
+in 11 races have a common-lap one; the rest are missing and are dropped, not
+counted as failures. On the primary outcome the final model's log loss is 0.382
+against 0.401 for the gap-only curve, a difference of -0.019 (95% race-bootstrap
+interval -0.148 to +0.224); its Brier score is 0.114 against 0.127. On the common
+lap the log losses are 0.389 and 0.394 (difference -0.005, -0.133 to +0.214). The
+final model is again slightly ahead and again not clearly better. In 2026, 7 of 44
+pairs kept the place (15.9%, 95% Wilson interval 7.9% to 29.4%). The final model's
+mean prediction (17.4%) and the gap-only curve's (22.5%) both sit inside that
+interval, so these data cannot tell the two models' calibration apart (common lap:
+18.4% and 23.2% against 6 of 36, 16.7%). One pair moves the score: the final model
+gave it 97.8% and it did not keep the place
+(`evaluation/locked_results/transfer/calibration.csv`, bin 5). That pair alone adds
+0.087 to the final model's log loss of 0.382, which is why the interval on the
+difference is so wide. Its tyre-age difference was -33 laps (11 against 44), outside
+the training range of -25 to +24 (`analysis/sensitivity/output/feature_support.csv`,
+`extreme_predictions.csv`, features only). Because nothing was refitted, the window
+is the frozen one reported above; in 2026 the two- or three-lap pairs all have gaps
+of 1.6 s or more, so that group's 50% crossing lies outside the gaps this season
+observed. With 11 or 12 races these numbers describe one partial season under new
+rules; they are not a second test and cannot show that the model transfers. The 2026
+season is shown next to 2024 and 2025 in the held-out comparison, rate and
+calibration figures in the results section.
+
+**6. Interactive view (descriptive).** An R Shiny app (`demo/`) shows the window and
+the observed tables for a chosen gap, delay and outcome. It reads only the handoff
+CSVs (`data/derived/pairs.csv`, `window_grid.csv`, `no_response.csv`), fits nothing
+at start-up, interpolates only inside the supported grid and filters to the training
+seasons before it converts any outcome. Run it with
+`Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"`.

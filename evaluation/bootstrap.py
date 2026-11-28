@@ -280,7 +280,7 @@ def main():
                                                         models, args.resamples, args.seed)
         window, crossings, ranges = summarize(point, windows, metrics)
         evidence = ("synthetic contract fixture" if core["battle_id"].str.contains("fake_", case=False).any()
-                    else "historical training data, draft logistic fit")
+                    else "historical training data (2018-2023), models: " + ", ".join(models))
         args.out.mkdir(parents=True, exist_ok=True)
         window.to_csv(args.out/"window_grid.csv", index=False)
         crossings.to_csv(args.out/"crossing_intervals.csv", index=False)

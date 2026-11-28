@@ -1,0 +1,6 @@
+{
+  "script": "analysis/sensitivity/raw_checks.py",
+  "outcome_rates": "train (2018-2023) only",
+  "held_out_use": "counts of rows by split and reason",
+  "raw_files_sha256": "data/raw_snapshot.sha256"
+}
