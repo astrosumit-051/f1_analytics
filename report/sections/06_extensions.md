@@ -91,3 +91,24 @@ CSVs (`data/derived/pairs.csv`, `window_grid.csv`, `no_response.csv`), fits noth
 at start-up, interpolates only inside the supported grid and filters to the training
 seasons before it converts any outcome. Run it with
 `Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"`.
+
+**7. Simulation and one-cycle replay (assumption-based).** `models/simulate.py` turns
+the window into a Monte Carlo simulator. It refits the final model on the 2018 to 2023
+core pairs at the common lap with one extra term, the first stopper's pit-lane time
+over the race median (extension 1). For each of 528 scenarios (gap 0.25 to 6 s, delay
+group, a stop 0 to 5 s slower than usual) it plays 4,000 pit cycles, each drawing the
+coefficients from their estimated uncertainty, a real training pit cycle for the
+other features, a race effect and the outcome (`models/output/simulation/scenario_grid.csv`).
+With a normal stop, a 3 s gap gives 17% for a one-lap delay and 31% for two or three
+laps, somewhat above the window averaged over real pairs (16% and 27%, section 5),
+because the simulation also averages over the uncertainty in the coefficients and
+draws the other features from all training pairs rather than from those of the delay
+group. Replaying the training seasons through the simulator with their own gaps,
+delays and stop times puts the observed rate inside the middle 90% of simulated
+seasons in all 12 delay-and-gap bands (`season_check.csv`, an in-sample check, not a
+test). The numbers rest on assumptions: the fitted model is the true process, the
+stop-time slope is the same at every gap and delay, a slow stop changes nothing else,
+and the other features do not depend on the gap. A self-contained page
+(`models/output/simulation/undercut_lab.html`) shows the simulated surface, runs the
+same simulation in the browser and replays eight real training pit cycles. No 2024
+to 2026 outcome is used.
