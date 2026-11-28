@@ -16,6 +16,11 @@ python evaluation/bootstrap.py --pairs data/derived/pairs.csv --outcome <outcome
   --model baseline_gap_v1 --model final_v1 --predictions data/derived/predictions.csv --out <dir>
 ```
 
+The `evidence` field in each `run.json` reads "draft logistic fit", a default label
+from an earlier version of `evaluation/bootstrap.py`. Both runs refitted the models
+named in `run.json` (`baseline_gap_v1` and `final_v1`) through `models/fit_predict.py`;
+the label has been fixed in the script, and the committed runs were left as recorded.
+
 The per-draw out-of-bag file (`out_of_bag_draws.csv`) is left out to keep the
 repository small; rerun the command to regenerate it. The intervals are pointwise
 percentile intervals over refits on training races. The out-of-bag ranges describe
