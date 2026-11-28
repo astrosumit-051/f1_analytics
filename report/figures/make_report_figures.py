@@ -9,8 +9,10 @@ already on main:
 - evaluation/locked_results/transfer/{metrics,metric_intervals,calibration}.csv (2026)
 - data/derived/frozen/crossing_intervals.csv (frozen 2018-2024 window)
 - evaluation/training_runs/common_h3/crossing_intervals.csv (2018-2023 window)
+- analysis/sensitivity/output/averaged_crossings.csv (2018-2023 window averaged over real pairs)
 
-Writes four PNGs next to this script.
+Calibration bins get 95% Wilson intervals computed from each bin's committed pair count
+and observed share; no outcome is reread. Writes four PNGs next to this script.
 """
 from __future__ import annotations
 
@@ -20,7 +22,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from matplotlib.colors import to_rgb  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
@@ -42,6 +46,23 @@ plt.rcParams.update({
 
 def read(rel: str) -> pd.DataFrame:
     return pd.read_csv(ROOT / rel)
+
+
+def wilson(successes, n, z=1.96):
+    """95% Wilson score interval for a binomial share."""
+    successes, n = np.asarray(successes, float), np.asarray(n, float)
+    p = successes / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return centre - half, centre + half
+
+
+def calibration_bins(split: str) -> pd.DataFrame:
+    """Committed calibration bins with Wilson intervals; successes = n x observed share."""
+    c = read(f"evaluation/locked_results/{split}/calibration.csv")
+    c["successes"] = (c.n * c.observed_rate).round().astype(int)
+    c["wilson_lo"], c["wilson_hi"] = wilson(c.successes, c.n)
+    return c
 
 
 def held_out() -> pd.DataFrame:
@@ -164,10 +185,11 @@ def fig_rates(path: Path):
 def fig_calibration(path: Path):
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.7), sharey=True)
     for ax, (split, label) in zip(axes, SEASONS.items()):
-        c = read(f"evaluation/locked_results/{split}/calibration.csv").query("outcome == 'success_h3'")
+        c = calibration_bins(split).query("outcome == 'success_h3'")
         ax.plot([0, 1], [0, 1], color=MUTED, linestyle=":", linewidth=1)
         for model, color, name in (("baseline_gap_v1", BASE, "Gap-only curve"), ("final_v1", FINAL, "Final model")):
             m = c[c.model_id == model].sort_values("mean_prediction")
+            ax.vlines(m.mean_prediction, m.wilson_lo, m.wilson_hi, color=color, linewidth=1.6, alpha=0.45, zorder=2)
             ax.scatter(m.mean_prediction, m.observed_rate, s=m.n * 7 + 14, color=color, edgecolor="white",
                        linewidth=1.5, zorder=3, alpha=0.9, label=name)
             for r in m.itertuples():
@@ -181,9 +203,9 @@ def fig_calibration(path: Path):
         ax.set_aspect("equal")
     axes[0].set_ylabel("Observed share")
     axes[0].legend(frameon=False, fontsize=8.5, loc="upper left", markerscale=0.6)
-    fig.text(0.5, 0.005, "Three-lap outcome, five probability bins. Numbers and marker area give the pairs "
-             "in each bin; bins of one to three pairs swing widely.", ha="center", color=MUTED, fontsize=8)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.text(0.5, 0.005, "Three-lap outcome, five probability bins. Numbers and marker area give the pairs in each bin;\n"
+             "vertical lines are 95% Wilson intervals for the observed share.", ha="center", color=MUTED, fontsize=8)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(path)
     plt.close(fig)
 
@@ -193,17 +215,23 @@ def fig_window(path: Path):
     frozen = frozen[frozen.model_id.eq("final_v1") & frozen.outcome.eq("success_common_h3")]
     train = read("evaluation/training_runs/common_h3/crossing_intervals.csv")
     train = train[train.model_id.eq("final_v1")]
-    fig, ax = plt.subplots(figsize=(7.6, 3.3))
+    avg = read("analysis/sensitivity/output/averaged_crossings.csv")
+    avg = avg[avg.outcome.eq("success_common_h3") & avg.curve.eq("averaged")]
+    fig, ax = plt.subplots(figsize=(7.6, 3.5))
     xmax = 5.0
     rows = [("d23", "Rival waits 2–3 laps", D23), ("d1", "Rival waits 1 lap", D1)]
+    xs = np.linspace(0, xmax, 600)
+    zones = np.array([to_rgb(z) for z in ZONES])
     for y, (group, label, color) in enumerate(rows):
         f = frozen[frozen.delay_group.eq(group)].set_index("threshold")
         t = train[train.delay_group.eq(group)].set_index("threshold")
-        c50, c25 = f.loc[0.5, "crossing_gap_sec"], f.loc[0.25, "crossing_gap_sec"]
-        edges = [0, c50, c25, xmax]
-        for k in range(3):
-            ax.barh(y, edges[k + 1] - edges[k], left=edges[k], height=0.46, color=ZONES[k],
-                    edgecolor="white", linewidth=2)
+        a = avg[avg.delay_group.eq(group)].set_index("threshold")
+        # Zone colours blend across each crossing's 95% bootstrap range instead of a hard edge.
+        t50 = np.clip((xs - f.loc[0.5, "lo_sec"]) / (f.loc[0.5, "hi_sec"] - f.loc[0.5, "lo_sec"]), 0, 1)[:, None]
+        t25 = np.clip((xs - f.loc[0.25, "lo_sec"]) / (f.loc[0.25, "hi_sec"] - f.loc[0.25, "lo_sec"]), 0, 1)[:, None]
+        band = (zones[0] * (1 - t50) + zones[1] * t50) * (1 - t25) + zones[2] * t25
+        ax.imshow(band[None, :, :], extent=(0, xmax, y - 0.23, y + 0.23), aspect="auto", zorder=1,
+                  interpolation="bilinear")
         for thr, yy in ((0.5, y + 0.33), (0.25, y + 0.47)):
             ax.errorbar(f.loc[thr, "crossing_gap_sec"], yy,
                         xerr=[[f.loc[thr, "crossing_gap_sec"] - f.loc[thr, "lo_sec"]],
@@ -213,6 +241,8 @@ def fig_window(path: Path):
                         (f.loc[thr, "hi_sec"] + 0.06, yy), ha="left", va="center", fontsize=8.5, color=INK)
             ax.scatter(t.loc[thr, "crossing_gap_sec"], y - 0.33, marker="v", facecolor="white", edgecolor=INK2,
                        s=30, linewidth=1.3, zorder=3)
+            ax.scatter(a.loc[thr, "crossing_gap_sec"], y - 0.33, marker="D", facecolor=INK2, edgecolor="white",
+                       s=24, linewidth=0.8, zorder=3)
         ax.text(-0.08, y, label, ha="right", va="center", color=color, fontsize=9.5, fontweight="bold")
     ax.set_xlim(0, xmax)
     ax.set_ylim(-0.6, 1.75)
@@ -226,7 +256,9 @@ def fig_window(path: Path):
                Patch(color=ZONES[2], label="Long shot (< 25%)"),
                Line2D([], [], color=INK, marker="o", markersize=4, label="Frozen crossing, 95% range"),
                Line2D([], [], color=INK2, marker="v", markerfacecolor="white", linestyle="",
-                      label="2018–2023 fit crossing")]
+                      label="2018–2023 fit, at medians"),
+               Line2D([], [], color=INK2, marker="D", linestyle="", markersize=4.5,
+                      label="2018–2023 fit, averaged over real pairs")]
     ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=3, frameon=False, fontsize=8.5)
     fig.tight_layout()
     fig.subplots_adjust(left=0.2)
