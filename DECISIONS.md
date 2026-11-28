@@ -65,7 +65,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-004  Handoff contracts v1
 - Date: 2026-11-19
-- Status: proposed (accepted when both partners approve the contracts issue)
+- Status: accepted by D-015 (Sumit; Aiden has not reviewed)
 - Decided by: Sumit, Aiden
 - Issue or PR: this PR
 - Decision: The tables, columns, units and definitions in `contracts/schema.csv` and
@@ -76,7 +76,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-005  Where handoff files live
 - Date: 2026-11-19
-- Status: proposed
+- Status: accepted by D-015 (Sumit; Aiden has not reviewed)
 - Decided by: Sumit, Aiden
 - Issue or PR: this PR
 - Decision: Derived handoff tables are committed under `data/derived/` so both partners
@@ -106,7 +106,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-007  Language for models and demo (open)
 - Date: 2026-11-19
-- Status: proposed
+- Status: accepted by D-015 (Sumit; Aiden has not reviewed)
 - Decided by: to decide in the contracts issue
 - Issue or PR: contracts issue
 - Decision: Recommended: Python (pandas, statsmodels or a mixed-model package) for the
@@ -119,7 +119,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-008  Aiden implementation review and remaining contract decisions
 - Date: 2026-11-19
-- Status: proposed
+- Status: superseded by D-015
 - Decided by: Aiden implementation review; Sumit's shared approval pending
 - Issue or PR: #8
 - Decision: Keep v1 unchanged during development. Aiden has verified that the four
@@ -137,7 +137,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-009  Entry point takes an optional outcome; models use Python
 - Date: 2026-11-21
-- Status: proposed
+- Status: accepted by D-015 (Sumit; Aiden has not reviewed)
 - Decided by: Sumit; Aiden to review
 - Issue or PR: #11
 - Decision: The fit-and-predict command keeps its four arguments and adds an
@@ -157,7 +157,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-010  Final model chosen on 2024; pace and temperature join the pairs contract
 - Date: 2026-11-21
-- Status: proposed (Sumit chose the model; Aiden to review the contract change)
+- Status: accepted by D-015 (Sumit; Aiden has not reviewed)
 - Decided by: Sumit; Aiden to review
 - Issue or PR: #14
 - Decision: The final model is `final_v1`: `primary_v1` plus recent pace difference
@@ -180,7 +180,7 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-011  2025 results seen in the companion prototype before the freeze
 - Date: 2026-11-21
-- Status: proposed (Aiden to confirm the description)
+- Status: accepted by D-015 (Sumit; Aiden has not confirmed the description)
 - Decided by: Sumit; Aiden to review
 - Issue or PR: #26, #19
 - Decision: Record that the companion R prototype in PR #26 (not merged) reports
@@ -241,3 +241,44 @@ add a new one that says which entry it supersedes, and change the old one's stat
   The authorization pins the committed 2025 receipt by hash. No refit.
 - Why: the record must say who actually signed off.
 - Affects: #20, the report's transfer paragraph.
+
+## D-015  Close the entries still marked proposed before submission
+- Date: 2026-11-28
+- Status: accepted
+- Decided by: Sumit (Aiden has not reviewed; as in D-013, his name is not an approval)
+- Issue or PR: #55
+- Decision: The entries that were still `proposed` are settled as built. D-004 and
+  D-005 are accepted: the contract is v1 plus D-010's two columns, and the handoff
+  tables live in `data/derived/` and pass `contracts/check_contract.py`. D-007 is
+  accepted: Python for the pipeline, models, evaluation and figures (top-level
+  `requirements.txt`), and R Shiny for the demo in `demo/`, which reads only the
+  handoff CSVs. D-008 is superseded: its open items were settled by D-009 (the
+  `--outcome` entry point), D-006 (decision-time rejoin traffic), D-012 and D-013 (hashes,
+  freeze and sign-off) and D-016 (the no-response denominator). D-009, D-010 and D-011
+  are accepted as written. This entry changes no model, feature, outcome, threshold,
+  grid or result.
+- Why: the project audit of Nov 28 found that the accepted freeze (D-012) rests on
+  D-009 and D-010, which were still marked proposed.
+- Affects: the status lines of D-004, D-005, D-007, D-008, D-009, D-010 and D-011.
+
+## D-016  Denominator for the descriptive no-response rate
+- Date: 2026-11-28
+- Status: accepted
+- Decided by: Sumit (Aiden has not reviewed)
+- Issue or PR: #55
+- Decision: The report gives the no-response rate for the 2018-2023 training seasons
+  only. A record is a chaser stop and a different-team rival 0 to 6 s ahead at the end
+  of the lap before the stop, where neither car was in the pits at that moment, the
+  rival had not stopped in the three laps before, the window from that lap to the
+  chaser's out-lap is clean in the `no_response` sense, and the rival ran at least
+  three more laps. The rival responded if it stopped within three laps (a same-lap
+  stop counts as a response and is shown separately). The headline rate uses records
+  where both cars had made the same number of earlier stops; rivals already on a
+  later or earlier stop cycle are shown separately. The `no_response` handoff table
+  and its columns are unchanged. Built by `analysis/sensitivity/raw_checks.py`.
+- Why: D-008 left the denominator open, and the audit found that 311 of the 1,349
+  clean training no-response records with the rival within 6 s involve a rival that
+  had already made more stops than the chaser, so "no response" does not describe an
+  undercut chance for them (`analysis/sensitivity/output/no_response_rate.csv`).
+- Affects: `analysis/sensitivity/`, report sections 3 and 5. No outcome of the window
+  model, no exclusion and no held-out season changes.
