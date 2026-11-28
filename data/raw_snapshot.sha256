@@ -1,0 +1,6 @@
+# SHA-256 of the raw F1 Pit Wall snapshot (November 12, 2026 export) that every derived
+# table was built from. The raw files are not in the repository. Check a local copy with:
+#   cd <F1_Pit_Wall_2018_2026> && grep -v '^#' <repo>/data/raw_snapshot.sha256 | sha256sum -c
+500206587a5e0e4143efbd4df220974adfdf1eb46fab8ef29dc4b0b99b6311a3  all_laps_enriched.csv
+71b4393c165421edd63272d4ea8c07875514c481fd94296518a7e096d22ed031  all_pit_stops.csv
+89ebdb4d7408be182b020d46823a734f515c032f98f74b020118d3897ed389ee  completed_race_catalog.csv

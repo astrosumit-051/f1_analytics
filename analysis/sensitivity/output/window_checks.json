@@ -1,0 +1,10 @@
+{
+  "script": "analysis/sensitivity/window_checks.py",
+  "outcomes_read": "train (2018-2023) only",
+  "training_core_pairs": 564,
+  "training_races": 98,
+  "resamples": 1000,
+  "seed": 355,
+  "model": "final_v1 (models/core.py), refitted on training rows",
+  "status": "training-season sensitivity; not held-out evidence"
+}

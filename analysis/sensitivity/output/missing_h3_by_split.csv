@@ -1,0 +1,8 @@
+h3_missing_detail,train,tune,test,transfer,all
+missing_timing: deleted lap only,34,12,7,3,56
+neutralised: local yellow only,21,10,3,1,35
+"neutralised: safety car, VSC or red",20,1,3,13,37
+ok,473,139,114,44,770
+retired,6,2,3,1,12
+stop,10,1,0,0,11
+wet,0,0,0,1,1

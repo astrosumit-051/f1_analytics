@@ -1,0 +1,8 @@
+# Python packages for pipeline/, models/, analysis/, evaluation/ and report/figures/.
+# The committed results were produced with Python 3.13.18, numpy 2.5.3, pandas 3.0.5,
+# scipy 1.18.1, matplotlib 3.11.2 and pytest 9.1.1. The demo (demo/) is R Shiny.
+numpy>=1.26,<3
+pandas>=2.2,<4
+scipy>=1.12,<2
+matplotlib>=3.8,<4
+pytest>=8,<10
