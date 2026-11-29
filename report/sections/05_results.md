@@ -2,6 +2,10 @@
 
 ## The undercut window in the training seasons
 
+::: {custom-style="Takeaway"}
+**In plain terms.** From 1 s behind, an undercut is close to a coin flip. From 3 s behind the model gives it 13% when the rival answers a lap later and 22% when the rival waits longer. A chaser that has been faster in the laps before the stop, or that has other cars between it and the rival, has a wider window.
+:::
+
 ![The undercut window (left), the comparison groups (middle) and rival no-response records (right), 2018 to 2023 training races. Curves: final model, common-lap outcome, other features at their training medians (no car between the two drivers, equal tyre ages, median recent pace and track temperature); bands: pointwise 95% intervals from 1,000 whole-race bootstrap refits.](figures/undercut_window.png)
 
 The window is judged at the common lap, so that one-lap and two-to-three-lap delays
@@ -12,13 +16,15 @@ gives these chances, with 95% bootstrap ranges in
 brackets:^[`figures/training/displayed_grid.csv` and
 `evaluation/training_runs/common_h3/window_grid.csv`.]
 
-| Starting gap | Rival waits 1 lap | Rival waits 2-3 laps |
+| Starting gap | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
-| 0.5 s | 60% (39-85%) | 70% (46-90%) |
-| 1.0 s | 46% (30-69%) | 57% (38-79%) |
-| 2.0 s | 23% (13-37%) | 34% (19-53%) |
-| 3.0 s | 13% (6-21%) | 22% (11-37%) |
-| 5.0 s | 6% (1-13%) | 12% (5-23%) |
+| 0.5 s | 60% (39–85%) | 70% (46–90%) |
+| 1.0 s | 46% (30–69%) | 57% (38–79%) |
+| 2.0 s | 23% (13–37%) | 34% (19–53%) |
+| 3.0 s | 13% (6–21%) | 22% (11–37%) |
+| 5.0 s | 6% (1–13%) | 12% (5–23%) |
+
+Table: Chance of keeping the place for the median pair.
 
 **Where the window closes.** For a one-lap delay the chance falls below 50% at a gap
 of 0.85 s and below 25% at 1.87 s. If the rival waits two or three laps, these
@@ -27,10 +33,12 @@ than about 3 s behind has a chance below 15%. The bootstrap ranges are
 wide:^[`evaluation/training_runs/common_h3/crossing_intervals.csv`. The one-lap 50%
 crossing was found in 916 of 999 refits.]
 
-| Chance falls below | Rival waits 1 lap | Rival waits 2-3 laps |
+| Chance falls below | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
 | 50% | 0.85 s (0.42 to 1.50) | 1.28 s (0.45 to 2.16) |
 | 25% | 1.87 s (1.29 to 2.71) | 2.63 s (1.68 to 4.70) |
+
+Table: Gaps at which the chance falls below 50% and 25%, median pair, with 95% bootstrap ranges.
 
 **For a typical pair the window is wider.** Two thirds of training pairs that start 4
 to 6 s apart have at least one car between them (1.3 on average), and a car between
@@ -39,10 +47,12 @@ raises the chance (see below). Averaging the same fitted model over the real 201
 crossings:^[`analysis/sensitivity/output/averaged_crossings.csv` and
 `averaged_window.csv`, 1,000 whole-race refits.]
 
-| Chance falls below | Rival waits 1 lap | Rival waits 2-3 laps |
+| Chance falls below | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
 | 50% | 0.91 s (0.40 to 1.41) | 1.43 s (0.62 to 2.00) |
 | 25% | 2.08 s (1.55 to 2.67) | 3.29 s (2.28 to 4.88) |
+
+Table: The same crossings averaged over the real training pairs.
 
 At a 3 s gap the averaged chance is 16% (10% to 22%) for a one-lap delay and 27% (18%
 to 36%) for two or three laps, instead of 13% and 22%. The median-profile curve stays
@@ -56,8 +66,8 @@ other features at the median profile):^[`analysis/sensitivity/output/condition_s
 
 - *Recent pace.* If the chaser has been 0.5 s a lap slower than the rival over the
   last three laps, the 25% crossing for a one-lap delay moves in from 1.87 s to 1.31 s.
-  If it has been 0.5 s faster, the crossing moves out to 2.57 s (coefficient -0.61 per
-  standard deviation, z = -3.8).
+  If it has been 0.5 s faster, the crossing moves out to 2.57 s (coefficient −0.61 per
+  standard deviation, z = −3.8).
 - *Cars between.* One car between the two drivers moves it out to 2.20 s, and two cars
   to 2.61 s (+0.39 per standard deviation, z = 2.7).
 
@@ -85,11 +95,13 @@ ahead at five laps). Refitting the final model on each outcome over the same pai
 gives these 25% crossings:^[`analysis/sensitivity/output/horizon_crossings.csv`, which
 also has the bootstrap ranges, and `horizon_rates.csv`.]
 
-| Outcome judged | Rival waits 1 lap | Rival waits 2-3 laps |
+| Outcome judged | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
 | At the later out-lap | 2.08 s | 2.71 s |
 | Three laps later (primary) | 1.77 s | 2.50 s |
 | Five laps later | 1.70 s | 2.45 s |
+
+Table: The 25% crossing for three outcome horizons.
 
 An immediate outcome would place the window about 0.3 s too far out. A longer one
 would barely move it and would lose 39 more pairs to interrupted follow-ups. The 50%
@@ -110,8 +122,8 @@ rivals on the same stop cycle.
 **How much the extra terms should help.** Leaving out one training season at a time
 and predicting it from the other five gives an honest expectation for a new season.
 Against the gap-only curve, the final model's log loss is 0.025 lower for the primary
-outcome (difference -0.025, race-bootstrap 95% interval -0.056 to +0.007) and 0.014
-lower at the common lap (-0.044 to +0.015). It is ahead in five of the six seasons on
+outcome (difference −0.025, race-bootstrap 95% interval −0.056 to +0.007) and 0.014
+lower at the common lap (−0.044 to +0.015). It is ahead in five of the six seasons on
 the primary outcome. About a third of that gain comes from the delay terms (0.009),
 half from recent pace and track temperature (0.012), and 0.004 from the circuit and
 traffic terms.^[`analysis/sensitivity/output/season_cv.csv` and
@@ -128,6 +140,10 @@ season-by-season check predicts for a new season.
 
 ## Locked test on 2025
 
+::: {custom-style="Takeaway"}
+**In plain terms.** On a season the model had never seen, the extra features may have helped a little, but one season of races is too few to prove it. Both models also expected undercuts to work somewhat more often than they did in 2025, and that difference could be chance.
+:::
+
 Both models were frozen after a refit on 2018 to 2024 and scored once on the 2025
 races. The model, its inputs and the test code were pinned by hash before the run, and
 the run was not repeated. Rows without a complete outcome are dropped and
@@ -141,11 +157,13 @@ Receipt: `evaluation/locked_receipts/test.json`.]
 | Common lap | 107 (18) | gap only | 0.436 | 0.136 | 23.4% | 19.6% |
 | | | final | 0.420 | 0.138 | 24.6% | 19.6% |
 
+Table: Scores on the 2025 locked test.
+
 **The final model is not clearly better than the gap-only curve on 2025.** Its log
-loss is 0.028 lower for the primary outcome (race-bootstrap 95% interval -0.078 to
-+0.020, 2,000 resamples) and 0.015 lower at the common lap (-0.071 to +0.033). Both
+loss is 0.028 lower for the primary outcome (race-bootstrap 95% interval −0.078 to
++0.020, 2,000 resamples) and 0.015 lower at the common lap (−0.071 to +0.033). Both
 intervals include zero. Brier scores are essentially equal: the differences are
--0.002 (-0.021 to +0.018) and +0.002 (-0.019 to
+−0.002 (−0.021 to +0.018) and +0.002 (−0.019 to
 +0.021).^[`evaluation/locked_results/test/metric_intervals.csv`.] With 114 pairs from
 19 races, the test cannot separate the two models. The gain seen on 2024 points the
 same way but is not confirmed. Its size is what the training seasons predicted: the
@@ -161,7 +179,7 @@ this size could not have confirmed a gain that small.
 establish it.** Of 114 pairs, 19 kept the place (16.7%, 95% Wilson interval 10.9% to
 24.6%). Both mean predictions, 23.4% for the final model and 22.6% for the gap-only
 curve, sit inside that interval. The final model expected about 26.7 successes
-against 19 observed, z about -1.7 before allowing for pairs in the same race, so the
+against 19 observed, z about −1.7 before allowing for pairs in the same race, so the
 over-prediction is suggestive, not established. It is largest among the 23 pairs the
 final model gave about 45% or more: they kept the place in 39% of cases against a
 predicted 55%. In the lowest bin the final model predicted 8.5%, and 2 of 61 pairs
