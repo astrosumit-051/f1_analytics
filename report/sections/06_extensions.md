@@ -1,5 +1,9 @@
 # Extensions
 
+::: {custom-style="Takeaway"}
+**In plain terms.** These side analyses ask what a slow stop costs, how the result looks from the car ahead, whether tyre choice matters, what interruptions do, how 2026 compares, and what the window means over many simulated races. They describe and illustrate; none of them changes the main window.
+:::
+
 Each result is labelled *evaluated on held-out seasons*, *descriptive* or
 *assumption-based*, as the proposal requires. All use the core definitions, the common
 lap and the training seasons unless stated otherwise.
@@ -34,9 +38,11 @@ are:^[`analysis/extensions/defender/results/train/matched_overlap.csv`.]
 
 | One-lap undercut against | Undercut kept the place | Other group | Shared strata | Matched pairs per group |
 | --- | --- | --- | --- | --- |
-| Rival waits 2-3 laps | 17% | 30% | 53 | 104 |
+| Rival waits 2–3 laps | 17% | 30% | 53 | 104 |
 | Both stop on the same lap | 17% | 13% | 43 | 74 |
 | Leader stops first | 20% | 10% | 69 | 126 |
+
+Table: Matched comparison, sustained common-lap outcome.
 
 Matching on what the data can match leaves the ordering unchanged: an undercut beats
 stopping on the same lap or second, and a slower response helps it. These are
@@ -75,9 +81,9 @@ refit.^[`evaluation/locked_results/transfer/`; receipt
 are missing and are dropped, not counted as failures.
 
 On the primary outcome the final model's log loss is 0.382 against 0.401 for the
-gap-only curve, a difference of -0.019 (95% race-bootstrap interval -0.148 to
+gap-only curve, a difference of −0.019 (95% race-bootstrap interval −0.148 to
 +0.224). Its Brier score is 0.114 against 0.127. At the common lap the log losses are
-0.389 and 0.394 (difference -0.005, interval -0.133 to +0.214). The final model is
+0.389 and 0.394 (difference −0.005, interval −0.133 to +0.214). The final model is
 again slightly ahead and again not clearly better.
 
 In 2026, 7 of 44 pairs kept the place (15.9%, 95% Wilson interval 7.9% to 29.4%). The
@@ -88,8 +94,8 @@ common lap the predictions are 18.4% and 23.2% against 6 of 36 (16.7%).
 One pair moves the score. The final model gave it 97.8%, and it did not keep the
 place.^[`evaluation/locked_results/transfer/calibration.csv`, bin 5.] That pair alone
 adds 0.087 to the final model's log loss of 0.382, which is why the interval on the
-difference is so wide. Its tyre-age difference was -33 laps (11 against 44), outside
-the training range of -25 to +24.^[`analysis/sensitivity/output/feature_support.csv`
+difference is so wide. Its tyre-age difference was −33 laps (11 against 44), outside
+the training range of −25 to +24.^[`analysis/sensitivity/output/feature_support.csv`
 and `extreme_predictions.csv`, features only.]
 
 Because nothing was refitted, the 2026 window is the frozen one in section 5. In 2026

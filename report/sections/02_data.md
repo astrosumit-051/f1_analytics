@@ -24,3 +24,5 @@ The seasons were split by race and fixed in advance:^[Decision D-003.]
 | 2024 | Model selection |
 | 2025 | Locked test, used once |
 | 2026 | Descriptive check under the new regulations |
+
+Table: How the seasons are used.

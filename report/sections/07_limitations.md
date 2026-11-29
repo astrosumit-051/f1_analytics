@@ -1,5 +1,9 @@
 # Limitations
 
+::: {custom-style="Takeaway"}
+**In plain terms.** The window describes what happened when teams chose to undercut, not what would happen if any car tried. It covers clean cycles in which the rival responded, and the held-out seasons are too small to confirm small improvements.
+:::
+
 - **Chosen, not assigned.** Every observed undercut was chosen by a team that expected
   it to work, and the rival chose its delay. Effects of gap and delay are associations
   within this cohort, not causal effects.
@@ -10,14 +14,14 @@
 - **Small held-out seasons.** 2024 has 139 scored pairs in 18 races and was used to
   choose the model. 2025 has 114 scored pairs in 19 races. Its observed 16.7% has a 95%
   Wilson interval of 10.9% to 24.6%, and the over-prediction (about 26.7 expected
-  successes against 19, z about -1.7 before allowing for races) is suggestive, not
+  successes against 19, z about −1.7 before allowing for races) is suggestive, not
   established. The partial 2026 season has 44 scored pairs in 12 races (7.9% to
   29.4%). The 2025 log-loss interval has a half-width of about 0.05, so it could not
   have confirmed a gain of the size the training seasons predict (about 0.025,
   section 5).
 - **Model size.** The final model has 13 fixed effects for 108 training successes,
   more than the proposal's target of about ten. Track temperature entered on a 2024
-  gain inside the noise. Its sign (hotter track, lower chance; z = -1.3 in training)
+  gain inside the noise. Its sign (hotter track, lower chance; z = −1.3 in training)
   runs against the usual tyre warm-up story, so it is a predictive term, not an
   effect.
 - **Lap-boundary outcomes.** Passes and re-passes within a lap are invisible.
@@ -52,8 +56,8 @@
   matters.
 - **Extrapolation.** Linear terms are not capped. The two most confident held-out
   predictions both failed: 81% in 2025 and 97.8% in 2026.^[Bin 5 of each season's
-  `calibration.csv`.] The 2026 pair's tyre-age difference of -33 laps is 10.6 training
-  standard deviations from the mean and outside the training range of -25 to
+  `calibration.csv`.] The 2026 pair's tyre-age difference of −33 laps is 10.6 training
+  standard deviations from the mean and outside the training range of −25 to
   +24.^[`analysis/sensitivity/output/feature_support.csv`.] Future work should clip
   features to the training range.
 - **Holdout exposure.** An earlier prototype computed 2025 scores before the model

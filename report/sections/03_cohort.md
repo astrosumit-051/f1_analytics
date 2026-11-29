@@ -1,5 +1,9 @@
 # Study population and outcomes
 
+::: {custom-style="Takeaway"}
+**In plain terms.** We study pairs of cars from different teams that pitted within three laps of each other in clean, dry, green-flag running, and ask whether the car that stopped first was still ahead three laps after both stops. Cycles where the rival did not respond, or where a yellow flag, safety car or rain interrupted the cycle, are set aside and counted separately.
+:::
+
 **Pairs.** A pair is two drivers in the same race whose stops are at most three laps
 apart, with no other stop by either driver in between. The *reference lap* is the lap
 before the first stop, and every decision-time feature is measured at its end. The
@@ -20,6 +24,8 @@ delay of one to three laps, and a starting gap above 0 and up to 6.0 s. That lea
 | 2024 | 165 | 19 |
 | 2025 | 130 | 20 |
 | 2026 | 63 | 14 |
+
+Table: Core cohort by season.
 
 Delays of two and three laps are pooled into one group, because 2025 has only 13
 three-lap pairs. Pooling hides a gradient: in training, rivals who waited three laps

@@ -1,5 +1,9 @@
 # Model
 
+::: {custom-style="Takeaway"}
+**In plain terms.** The model turns the starting gap and the race situation into a chance of success. Each race gets its own baseline, so one unusual race cannot drive the result. The 2024 season was used like a practice exam to choose which extra features to keep, under a rule written down beforehand.
+:::
+
 **Specification.** The window model is a logistic regression for sustained success
 with a random intercept for each race, because pairs in one race share conditions and
 stops. The starting gap enters as a natural cubic spline with three degrees of
@@ -33,6 +37,8 @@ lowers both log loss and Brier score on 2024.^[Rule: `models/tune.py`.] On 139 c
 | + track temperature | 0.417 | 0.133 |
 | **+ pace + temperature (final model)** | **0.411** | **0.129** |
 
+Table: Scores on the 2024 selection season (lower is better).
+
 The primary model's gain over the baseline is clear: a log-loss difference of 0.048,
 with a race-bootstrap 95% interval of 0.012 to
 0.092.^[`models/output/tuning/tune_differences.csv`.] The further gains from pace and
@@ -47,10 +53,10 @@ against 0.422).^[`models/output/tuning/teammate_sensitivity.csv`.]
 errors in brackets:^[`models/output/coefficients.csv`.]
 
 - shift for a two-to-three-lap delay: 1.00 (0.31);
-- tyre-age difference: -0.26 (0.16);
+- tyre-age difference: −0.26 (0.16);
 - cars between: 0.43 (0.14);
-- recent pace difference: -0.57 (0.16), so a slower chaser has a lower chance;
-- track temperature: -0.20 (0.15);
+- recent pace difference: −0.57 (0.16), so a slower chaser has a lower chance;
+- track temperature: −0.20 (0.15);
 - pit-lane median, rejoin traffic and overtaking difficulty: each within one standard
   error of zero;
 - race SD: 0.50.
