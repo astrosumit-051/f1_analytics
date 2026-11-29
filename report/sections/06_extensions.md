@@ -111,4 +111,12 @@ stop-time slope is the same at every gap and delay, a slow stop changes nothing 
 and the other features do not depend on the gap. A self-contained page
 (`models/output/simulation/undercut_lab.html`) shows the simulated surface, runs the
 same simulation in the browser and replays eight real training pit cycles. No 2024
-to 2026 outcome is used.
+to 2026 outcome is used. The two figures below are print versions of the page's
+500-race run and one of its replays (`models/simulation_figures.py`; the replay uses
+the recorded lap times, not the page's interpolated laps). Because the simulator is
+built from the fitted window, they show what the window means over many races and in
+one race; they add no evidence for it.
+
+![Five hundred simulated pit cycles at a 1 s gap (top) and a 3 s gap (bottom), with the rival staying out one lap longer and a normal stop; both rows use the same random draws. Each dot is one cycle: blue if the undercut held from the common lap through three more laps, orange if the rival kept the place. The bars show how the predicted chance spreads across the cycles, from the training race situation drawn, the race effect and the uncertainty in the coefficients. At 1 s the call is close to a coin flip (234 of 500 held; 51% in the 4,000-cycle grid), and the middle 90% of cycles have a predicted chance between 12% and 87%. At 3 s, 87 of 500 held (17%). Illustration of the fitted window (final model plus stop time, 2018 to 2023), not evidence for it.](../models/output/simulation/report_monte_carlo_500.png)
+
+![One real training pit cycle, from the recorded lap times: the 2021 United States Grand Prix. Verstappen was 0.9 s behind Hamilton, stopped on lap 10, and Hamilton stopped three laps later. The line is Verstappen's lead at the end of each lap: it drops by the cost of his stop, closes over the next two laps and jumps when Hamilton stops. Verstappen was ahead at every lap end from the common lap (14) to lap 17, so the undercut held; the simulator's model gave it 55% before the stop. One cycle shows how the outcome is judged, not how often the window is right.](../models/output/simulation/report_replay_cycle.png)

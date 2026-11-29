@@ -1,0 +1,51 @@
+{
+ "status": "assumption-based illustration, training seasons 2018-2023",
+ "model": "final_v1+excess",
+ "outcome": "success_common_h3",
+ "pairs": 449,
+ "races": 89,
+ "monte_carlo": {
+  "draws": 500,
+  "seed": 355,
+  "delay_group": "d1",
+  "extra_pit_sec": 0,
+  "gaps": {
+   "1.0": {
+    "held": 234,
+    "rate": 0.468,
+    "mean_p": 0.4827,
+    "p05": 0.1241,
+    "p95": 0.8654
+   },
+   "3.0": {
+    "held": 87,
+    "rate": 0.174,
+    "mean_p": 0.1674,
+    "p05": 0.0203,
+    "p95": 0.4547
+   }
+  }
+ },
+ "replay": {
+  "battle_id": "2021_17:max_verstappen:10:hamilton:13",
+  "model_p": 0.5487,
+  "outcome": 1,
+  "common_lap": 14,
+  "lead_sec_by_lap": {
+   "5": -0.793,
+   "6": -0.717,
+   "7": -0.781,
+   "8": -0.95,
+   "9": -0.928,
+   "10": -0.906,
+   "11": -17.935,
+   "12": -16.288,
+   "13": -14.213,
+   "14": 6.759,
+   "15": 6.359,
+   "16": 6.295,
+   "17": 6.31,
+   "18": 6.071
+  }
+ }
+}
