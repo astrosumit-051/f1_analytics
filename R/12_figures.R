@@ -89,19 +89,21 @@ fig_window_zones <- function() {
                      colour = c(D23, D1))
   zone_rgb <- t(col2rgb(ZONES)) / 255
   xs <- seq(0, 5, length.out = 600)
-  tiles <- rbindlist(lapply(seq_len(nrow(rows)), function(i) {
+  # One colour strip per row: each zone fades into the next across its boundary's 95% range.
+  strips <- lapply(seq_len(nrow(rows)), function(i) {
     f <- frozen[delay_group == rows$delay_group[i]]
     w <- function(thr) pmin(pmax((xs - f[threshold == thr, lo_sec]) / (f[threshold == thr, hi_sec] - f[threshold == thr, lo_sec]), 0), 1)
     t50 <- w(0.5); t25 <- w(0.25)
     rgbm <- ((outer(1 - t50, zone_rgb[1, ]) + outer(t50, zone_rgb[2, ])) * (1 - t25)) + outer(t25, zone_rgb[3, ])
-    data.table(x = xs, y = rows$y[i], fill = rgb(rgbm[, 1], rgbm[, 2], rgbm[, 3]))
-  }))
+    annotation_raster(matrix(rgb(rgbm[, 1], rgbm[, 2], rgbm[, 3]), nrow = 1), xmin = 0, xmax = 5,
+                      ymin = rows$y[i] - 0.23, ymax = rows$y[i] + 0.23, interpolate = TRUE)
+  })
   marks <- merge(frozen, rows, by = "delay_group")[, yy := y + ifelse(threshold == 0.5, 0.33, 0.47)]
   tr <- merge(train, rows, by = "delay_group"); av <- merge(avg, rows, by = "delay_group")
   key <- data.table(x = 0, y = 0, k = factor(c("Better than even (> 50%)", "Marginal (25\u201350%)", "Long shot (< 25%)"),
                                              levels = c("Better than even (> 50%)", "Marginal (25\u201350%)", "Long shot (< 25%)")))
   p <- ggplot() +
-    geom_tile(data = tiles, aes(x, y, fill = fill), width = 5 / 599, height = 0.46) + scale_fill_identity() +
+    strips +
     geom_point(data = key, aes(x, y, colour = k), alpha = 0, shape = 15) +
     scale_colour_manual(values = setNames(ZONES, levels(key$k)), guide = guide_legend(override.aes = list(alpha = 1, size = 5))) +
     geom_errorbarh(data = marks, aes(y = yy, xmin = lo_sec, xmax = hi_sec), height = 0.06, colour = INK, linewidth = 0.5) +
@@ -111,10 +113,11 @@ fig_window_zones <- function() {
     geom_point(data = tr, aes(crossing_gap_sec, y - 0.33), shape = 25, fill = "white", colour = INK2, size = 2) +
     geom_point(data = av, aes(crossing_gap_sec, y - 0.33), shape = 23, fill = INK2, colour = "white", size = 2) +
     scale_y_continuous(breaks = rows$y, labels = rows$label, limits = c(-0.6, 1.75)) +
-    scale_x_continuous(limits = c(0, 5), expand = c(0, 0)) +
+    scale_x_continuous(limits = c(0, 5), expand = c(0, 0)) + coord_cartesian(clip = "off") +
     labs(x = "Gap to the car ahead when the undercut starts (s)", y = NULL,
          caption = "Bars: frozen 2018\u20132024 crossing with its 95% range.  \u25bd 2018\u20132023 fit at medians.  \u25c6 2018\u20132023 fit averaged over real pairs.") +
-    theme_report() + theme(axis.text.y = element_text(colour = rev(rows$colour), face = "bold", size = 9.5),
+    theme_report() + theme(axis.text.y = element_text(colour = rows$colour, face = "bold", size = 9.5),
+                           plot.margin = margin(5, 60, 5, 5),
                            panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRIDC),
                            legend.position = "top", plot.caption = element_text(colour = MUTED, size = 7.5, hjust = 0))
   save_fig(p, "window_zones.png", 7.6, 3.6)
