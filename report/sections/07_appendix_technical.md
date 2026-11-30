@@ -16,7 +16,8 @@ rebuilt from them by the pipeline. A rebuild on November 28 reproduced the three
 derived tables byte for byte.^[Hashes: `data/raw_snapshot.sha256`. Pipeline:
 `pipeline/build_pairs.py`, `pipeline/features.py` and `pipeline/candidates.py`.
 Rebuilt tables: `pairs.csv`, `no_response.csv` and `tuning_candidates.csv`. Python
-packages: `requirements.txt`.]
+packages: `requirements.txt`. The R version, `R/01_pairs.R` and `R/02_features.R`,
+rebuilds the same tables (Appendix B).]
 
 A coverage audit, run before any model was fitted, rebuilt every pit-cycle pair from
 the lap and stop tables and reproduced all 354 battles in the original export, which
@@ -125,7 +126,7 @@ Table: Scores on the 2024 selection season (lower is better).
 
 The primary model's gain over the baseline is clear: a log-loss difference of 0.048,
 with a race-bootstrap 95% interval of 0.012 to
-0.092.^[`models/output/tuning/tune_differences.csv`.] The further gains from pace and
+0.089.^[`R/output/tuning/tune_differences.csv`.] The further gains from pace and
 temperature are inside the bootstrap noise, but they met the rule fixed in advance, so
 the final model includes both.^[Model `final_v1`, decision D-010.] It has 13 fixed
 effects plus the race SD, more than the proposal's limit of about ten for 108 training
@@ -160,13 +161,13 @@ Section 4.1 gives the chances for the plain pair. This section gives the interva
 of 0.85 s and below 25% at 1.87 s. If the rival waits two or three laps, these
 crossings move out to 1.28 s and 2.63 s. For this pair, a one-lap undercut from more
 than about 3 s behind has a chance below 15%. The bootstrap ranges are
-wide:^[`evaluation/training_runs/common_h3/crossing_intervals.csv`. The one-lap 50%
-crossing was found in 916 of 999 refits.]
+wide:^[`R/output/training_runs/common_h3/crossing_intervals.csv`. The one-lap 50%
+crossing was found in 908 of 1,000 refits.]
 
 | Chance falls below | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
-| 50% | 0.85 s (0.42 to 1.50) | 1.28 s (0.45 to 2.16) |
-| 25% | 1.87 s (1.29 to 2.71) | 2.63 s (1.68 to 4.70) |
+| 50% | 0.85 s (0.41 to 1.55) | 1.28 s (0.54 to 2.17) |
+| 25% | 1.87 s (1.21 to 2.64) | 2.63 s (1.66 to 4.66) |
 
 Table: Gaps at which the chance falls below 50% and 25%, median pair, with 95% bootstrap ranges.
 
@@ -174,22 +175,22 @@ Table: Gaps at which the chance falls below 50% and 25%, median pair, with 95% b
 to 6 s apart have at least one car between them (1.3 on average), and a car between
 raises the chance (see below). Averaging the same fitted model over the real 2018 to
 2023 pairs of each delay group, with only the gap changed, gives these
-crossings:^[`analysis/sensitivity/output/averaged_crossings.csv` and
+crossings:^[`R/output/sensitivity/averaged_crossings.csv` and
 `averaged_window.csv`, 1,000 whole-race refits.]
 
 | Chance falls below | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
-| 50% | 0.91 s (0.40 to 1.41) | 1.43 s (0.62 to 2.00) |
-| 25% | 2.08 s (1.55 to 2.67) | 3.29 s (2.28 to 4.88) |
+| 50% | 0.91 s (0.39 to 1.42) | 1.43 s (0.73 to 2.04) |
+| 25% | 2.08 s (1.52 to 2.62) | 3.29 s (2.29 to 4.90) |
 
 Table: The same crossings averaged over the real training pairs.
 
-At a 3 s gap the averaged chance is 16% (10% to 22%) for a one-lap delay and 27% (18%
-to 36%) for two or three laps, instead of 13% and 22%. The median-profile curve stays
+At a 3 s gap the averaged chance is 16% (10% to 21%) for a one-lap delay and 27% (19%
+to 37%) for two or three laps, instead of 13% and 22%. The median-profile curve stays
 the reference, because the frozen model and the locked test were defined on it. The
 averaged curve is the better guide to an average undercut.
 
-![The window at the median profile (dashed) and averaged over the real 2018 to 2023 pairs of each delay group (solid, with its pointwise 95% bootstrap band). Final model, common-lap outcome, fitted on the training seasons.](../analysis/sensitivity/output/averaged_window.png)
+![The window at the median profile (dashed) and averaged over the real 2018 to 2023 pairs of each delay group (solid, with its pointwise 95% bootstrap band). Final model, common-lap outcome, fitted on the training seasons.](../R/output/figures/averaged_window.png)
 
 **What shifts the window.** Two decision-time features move it clearly (common lap,
 other features at the median profile):^[`analysis/sensitivity/output/condition_shifts.csv`.]
@@ -209,10 +210,10 @@ traffic projection barely tracks the traffic actually met (Appendix A.6). Circui
 pit-lane time and overtaking difficulty make no visible difference (under 0.05 s).
 
 **The primary outcome gives almost the same window.** Judged from the pair's own
-later out-lap rather than the common lap, the crossings barely move: 0.96 s (0.44 to
-1.50 s) and 1.81 s (1.34 to 2.41 s) for a one-lap delay, and 1.34 s (0.58 to 2.11 s)
-and 2.58 s (1.69 to 4.63 s) for two or three
-laps.^[`evaluation/training_runs/h3/crossing_intervals.csv`, 1,000 refits, none
+later out-lap rather than the common lap, the crossings barely move: 0.96 s (0.45 to
+1.46 s) and 1.81 s (1.29 to 2.33 s) for a one-lap delay, and 1.34 s (0.60 to 2.08 s)
+and 2.58 s (1.72 to 4.53 s) for two or three
+laps.^[`R/output/training_runs/h3/crossing_intervals.csv`, 1,000 refits, none
 failed.]
 
 **The three-lap horizon (training sensitivity).** The proposal promised the curve for
@@ -239,7 +240,7 @@ crossings move more, because few pairs start within 1 s. Only training seasons a
 used here; the held-out seasons were scored on three laps and are not rescored on
 another horizon.
 
-![The window at the median profile for outcomes judged at the later out-lap (dotted), through three more laps (solid, the primary outcome) and through five (dashed), final model refitted on the same 434 training pairs.](../analysis/sensitivity/output/horizon_window.png)
+![The window at the median profile for outcomes judged at the later out-lap (dotted), through three more laps (solid, the primary outcome) and through five (dashed), final model refitted on the same 434 training pairs.](../R/output/figures/horizon_window.png)
 
 **Observed rates agree with the curve.** One-lap undercuts kept the place in 56% of
 pairs that started within 1 s, 31% at 1 to 2 s, 24% at 2 to 3 s and 7% to 12% beyond
@@ -252,14 +253,14 @@ gives the rate for rivals on the same stop cycle.
 **How much the extra terms should help.** Leaving out one training season at a time
 and predicting it from the other five gives an honest expectation for a new season.
 Against the gap-only curve, the final model's log loss is 0.025 lower for the primary
-outcome (difference −0.025, race-bootstrap 95% interval −0.056 to +0.007) and 0.014
-lower at the common lap (−0.044 to +0.015). It is ahead in five of the six seasons on
+outcome (difference −0.025, race-bootstrap 95% interval −0.057 to +0.006) and 0.014
+lower at the common lap (−0.043 to +0.015). It is ahead in five of the six seasons on
 the primary outcome. About a third of that gain comes from the delay terms (0.009),
 half from recent pace and track temperature (0.012), and 0.004 from the circuit and
-traffic terms.^[`analysis/sensitivity/output/season_cv.csv` and
+traffic terms.^[`R/output/sensitivity/season_cv.csv` and
 `season_cv_by_season.csv`.] The out-of-bag check on the bootstrap refits points the
-same way at the common lap (median log loss 0.497 against
-0.500).^[`evaluation/training_runs/common_h3/out_of_bag_intervals.csv`.]
+same way at the common lap (median log loss 0.496 against
+0.500).^[`R/output/training_runs/common_h3/out_of_bag_intervals.csv`.]
 
 ## A.4 Held-out seasons {-}
 
@@ -295,7 +296,7 @@ season-by-season check expected a gain of about 0.025 (0.014 at the common lap),
 2025 delivered 0.028 (0.015). With an interval half-width of about 0.05, a test of
 this size could not have confirmed a gain that small.
 
-![Held-out seasons at a glance: log loss of the final model minus the gap-only curve (left of zero favours the final model). 2025 and 2026 show 95% race-bootstrap intervals (2,000 resamples). 2024 is the season the final model was chosen on, with both models fitted on 2018 to 2023, so its point is optimistic and has no interval. The advantage shrinks after selection and every interval crosses zero.](figures/heldout_scoreboard.png)
+![Held-out seasons at a glance: log loss of the final model minus the gap-only curve (left of zero favours the final model). 2025 and 2026 show 95% race-bootstrap intervals (2,000 resamples). 2024 is the season the final model was chosen on, with both models fitted on 2018 to 2023, so its point is optimistic and has no interval. The advantage shrinks after selection and every interval crosses zero.](../R/output/figures/heldout_scoreboard.png)
 
 **Both models predicted more successes than 2025 delivered, but the sample cannot
 establish it.** Of 114 pairs, 19 kept the place (16.7%, 95% Wilson interval 10.9% to
@@ -307,7 +308,7 @@ final model gave about 45% or more: they kept the place in 39% of cases against 
 predicted 55%. In the lowest bin the final model predicted 8.5%, and 2 of 61 pairs
 (3.3%) kept the place.^[`evaluation/locked_results/test/calibration.csv`.]
 
-![Calibration on 2025 and 2026, three-lap outcome: mean predicted probability against the observed share in five bins, with the number of pairs in each bin and 95% Wilson intervals computed from the committed bin counts. Most bins are consistent with the diagonal. Most pairs sit in the lowest bin, where the final model's 8.5% against 3.3% in 2025 is small in points but a ratio of about 2.6; the bins above 40% hold one to sixteen pairs each.](figures/calibration_2025_2026.png)
+![Calibration on 2025 and 2026, three-lap outcome: mean predicted probability against the observed share in five bins, with the number of pairs in each bin and 95% Wilson intervals computed from the committed bin counts. Most bins are consistent with the diagonal. Most pairs sit in the lowest bin, where the final model's 8.5% against 3.3% in 2025 is small in points but a ratio of about 2.6; the bins above 40% hold one to sixteen pairs each.](../R/output/figures/calibration_2025_2026.png)
 
 **The frozen window.** These crossings are read from the frozen curves, so they
 describe the model fitted on 2018 to 2024, not a 2025 refit. At the common lap, as in
@@ -431,13 +432,14 @@ filters to the training seasons before it converts any outcome. Run it with
 `data/derived/pairs.csv`, `window_grid.csv` and `no_response.csv`.]
 
 **7. Simulation and one-cycle replay (assumption-based).** A Monte Carlo simulator
-turns the window into many simulated pit cycles.^[`models/simulate.py`.] It refits the
+turns the window into many simulated pit cycles.^[`R/11_simulate.R`, a translation of
+`models/simulate.py`.] It refits the
 final model on the 2018 to 2023 core pairs at the common lap, with one extra term: the
 first stopper's pit-lane time over the race median (extension 1). It covers 528
 scenarios (gap 0.25 to 6 s, both delay groups, a stop 0 to 5 s slower than usual) and
 plays 4,000 pit cycles for each. Every cycle draws the coefficients from their
 estimated uncertainty, a real training pit cycle for the other features, a race effect
-and the outcome.^[`models/output/simulation/scenario_grid.csv`.]
+and the outcome.^[`R/output/simulation/scenario_grid.csv`.]
 
 With a normal stop, a 3 s gap gives 17% for a one-lap delay and 31% for two or three
 laps. That is somewhat above the window averaged over real pairs (16% and 27%,
@@ -446,7 +448,7 @@ coefficients and draws the other features from all training pairs rather than fr
 those of the delay group. Replaying the training seasons through the simulator, with
 their own gaps, delays and stop times, puts the observed rate inside the middle 90% of
 simulated seasons in all 12 delay-and-gap bands. This is an in-sample check, not a
-test.^[`models/output/simulation/season_check.csv`.]
+test.^[`R/output/simulation/season_check.csv`.]
 
 The numbers rest on assumptions: the fitted model is the true process, the stop-time
 slope is the same at every gap and delay, a slow stop changes nothing else, and the
@@ -455,7 +457,8 @@ self-contained web page shows the simulated surface, runs the same simulation in
 browser and replays eight real training pit
 cycles.^[`models/output/simulation/undercut_lab.html`.] The two figures in sections 2 and 4.6 are
 print versions of its 500-race run and one of its replays; the replay uses the
-recorded lap times, not the page's interpolated laps.^[`models/simulation_figures.py`.]
+recorded lap times, not the page's interpolated laps.^[`R/12_figures.R`. The web page
+runs the Python simulator, whose 500-race counts differ from R's only by random draws.]
 Because the simulator is built from the fitted window, they show what the window means
 over many races and in one race; they add no evidence for it.
 

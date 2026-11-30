@@ -17,6 +17,10 @@ The Word styles (Times New Roman 12 pt, headings, tables, captions, the shaded
 "In plain terms" boxes and page numbers) come from `report/reference.docx`. To change
 them, edit and rerun `python report/make_reference_docx.py` (needs python-docx).
 
-Every number in the text names the committed file it comes from. Sections that
+Every number in the text names the committed file it comes from. The figures, the
+bootstrap ranges and the simulation counts come from the R version of the analysis
+(`R/output/`, built by `Rscript R/run_all.R`); other numbers cite the Python files,
+which R reproduces cell for cell (`R/README.md`). `report/figures/` keeps the earlier
+Python versions of the figures for reference. Sections that
 depend on the locked 2025 test (#19) say `PENDING #19` and must be filled only from
 `evaluation/locked_results/test/` after that run.
