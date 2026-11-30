@@ -204,8 +204,11 @@ fig_calibration <- function() {
   p <- ggplot(c, aes(mean_prediction, observed_rate, colour = who)) +
     geom_abline(slope = 1, intercept = 0, colour = MUTED, linetype = "dotted") +
     geom_linerange(aes(ymin = lo, ymax = hi), alpha = 0.45, linewidth = 0.8) +
-    geom_point(aes(size = n), alpha = 0.9) + geom_text(aes(label = n), nudge_x = 0.04, nudge_y = 0.04, size = 2.5, show.legend = FALSE) +
-    facet_wrap(~season) + scale_colour_manual(values = c("Final model" = FINAL, "Gap-only curve" = BASE)) +
+    geom_point(aes(size = n, fill = who), shape = 21, colour = "white", stroke = 0.6, alpha = 0.9) +
+    # Each count sits just beyond its marker's edge, so it clears markers of any size.
+    geom_text(aes(x = mean_prediction + 0.03 + 0.007 * sqrt(n), y = observed_rate + 0.025 + 0.005 * sqrt(n), label = n),
+              size = 2.5, hjust = 0, show.legend = FALSE) +
+    facet_wrap(~season) + scale_colour_manual(values = c("Final model" = FINAL, "Gap-only curve" = BASE), aesthetics = c("colour", "fill")) +
     scale_size_area(max_size = 7, guide = "none") + coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
     labs(x = "Mean predicted probability", y = "Observed share",
          caption = "Three-lap outcome, five probability bins. Numbers and marker area give the pairs in each bin;\nvertical lines are 95% Wilson intervals for the observed share.") +
