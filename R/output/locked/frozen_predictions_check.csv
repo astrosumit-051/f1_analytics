@@ -1,0 +1,17 @@
+"split","model_id","outcome","rows","identical_to_6_decimals","largest_difference"
+"test","baseline_gap_v1","success_common_h3",130,130,0
+"test","baseline_gap_v1","success_h3",130,130,0
+"test","final_v1","success_common_h3",130,130,0
+"test","final_v1","success_h3",130,130,0
+"train","baseline_gap_v1","success_common_h3",564,564,0
+"train","baseline_gap_v1","success_h3",564,563,1.000000000001e-06
+"train","final_v1","success_common_h3",564,564,0
+"train","final_v1","success_h3",564,564,0
+"transfer","baseline_gap_v1","success_common_h3",63,63,0
+"transfer","baseline_gap_v1","success_h3",63,62,1.000000000001e-06
+"transfer","final_v1","success_common_h3",63,63,0
+"transfer","final_v1","success_h3",63,63,0
+"tune","baseline_gap_v1","success_common_h3",165,165,0
+"tune","baseline_gap_v1","success_h3",165,165,0
+"tune","final_v1","success_common_h3",165,165,0
+"tune","final_v1","success_h3",165,165,0
