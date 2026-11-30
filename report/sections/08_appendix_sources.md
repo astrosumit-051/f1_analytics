@@ -18,8 +18,11 @@ folder.] Every script that needs the raw files takes their path as an argument.
 folder's README gives the options.
 
 1. *Pairs and features:* `python pipeline/build_pairs.py <raw folder>` writes
-   `data/derived/pairs.csv` and `no_response.csv`; then
-   `python contracts/check_contract.py pairs data/derived/pairs.csv` checks them.
+   `data/derived/pairs.csv` and `no_response.csv`, with the feature columns still
+   blank; `python pipeline/features.py <raw folder>` fills the decision-time features;
+   `python pipeline/candidates.py <raw folder> --write-pairs` adds the two terms chosen
+   on 2024 (recent pace and track temperature); then
+   `python contracts/check_contract.py pairs data/derived/pairs.csv` checks the table.
 2. *Training fits:* `python models/build_outputs.py` writes `models/output/`,
    `data/derived/predictions.csv` and `window_grid.csv`.
 3. *Bootstrap intervals:* `python evaluation/bootstrap.py`, with the options in
