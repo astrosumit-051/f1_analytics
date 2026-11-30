@@ -9,7 +9,7 @@ D-017 records why, and how the held-out seasons are protected.
 ## Run it
 
 ```
-Rscript R/run_all.R <path to F1_Pit_Wall_2018_2026>     # everything, about an hour on four cores
+Rscript R/run_all.R <path to F1_Pit_Wall_2018_2026>     # everything, about 40 minutes on three cores
 Rscript R/verify.R                                       # every R table against the Python one
 ```
 

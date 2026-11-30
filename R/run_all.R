@@ -3,7 +3,7 @@
 #     Rscript R/run_all.R <path to F1_Pit_Wall_2018_2026>
 #
 # The raw folder is never committed (CLAUDE.md); pass its path. Each step is a file
-# in R/ that can also run on its own. Runtime on four cores is about an hour, most
+# in R/ that can also run on its own. A clean run with R_CORES=3 took 40 minutes, most
 # of it whole-race bootstrap refits; set R_CORES to change the number of processes
 # (results do not depend on it, because every random draw is made before fitting).
 #
