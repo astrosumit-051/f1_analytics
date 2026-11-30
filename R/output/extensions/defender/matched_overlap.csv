@@ -1,0 +1,4 @@
+"left","right","common_strata","matched_pairs_per_group","missing_matching_or_outcome","left_rate","right_rate","status","evidence"
+"d1","d23",53,104,115,0.170711233211233,0.303697344322344,"descriptive_overlap_only","training observations, 2018-2023"
+"d1","same_lap",43,74,116,0.174388674388674,0.130630630630631,"descriptive_overlap_only","training observations, 2018-2023"
+"d1","leader_first",69,126,167,0.202532123960695,0.103703703703704,"descriptive_overlap_only","training observations, 2018-2023"

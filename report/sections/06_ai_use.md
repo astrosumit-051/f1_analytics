@@ -33,6 +33,7 @@ and which tool.]
 | Locked 2025 test and 2026 check | An AI session ran each once, after Sumit's written sign-off in the decision log. | Receipts with input hashes are committed; neither run was repeated. |
 | Audit of the whole project (Nov 28) | A separate AI session reviewed the project as a grader would, using training seasons only. | Sumit accepted its fixes, which went through a pull request like any other change. |
 | Simulation | Wrote the simulator, its web page and the two print figures. | Labelled as an assumption-based illustration; an in-sample check against the training seasons. |
+| Port to R | Translated every Python step into R (`R/`), wrote the R Markdown walkthrough and a script that compares each R table with the Python one. | Every deterministic number matches the Python run, with one documented exception; the bootstrap ranges match exactly on the same random draws; the R code reads no 2025 or 2026 outcome (decision D-017). |
 | Report and slides | Drafted the text, tables, figures and formatting, including this restructure. | A script compared every number in the text with the previous version and the committed files it cites. [Sumit and Aiden: add your own read-through.] |
 
 Table: What AI tools did and how we checked it.
@@ -50,6 +51,9 @@ cases, all found before submission:
 - *Promises left out.* Four analyses promised in the proposal were missing: the
   curve at other horizons, the no-response rate, the matched comparison and the
   conditions that shift the window. They were added on the training seasons only.
+- *A rounding slip.* Rebuilding the window table in R showed that the report gave a
+  6% chance at a 5 s gap for a one-lap response, where the model gives 5.47%, which
+  rounds to 5%. It was corrected before submission.
 - *Code faults.* Tests and review caught a model fit that failed to converge on some
   bootstrap resamples, a bootstrap identifier leaking into the prediction grid, a
   wrong evidence label and a package version pin. Each fix is its own commit.

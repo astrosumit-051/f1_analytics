@@ -1,0 +1,17 @@
+"model_id","outcome","delay_group","threshold","crossing_gap_sec","lo_sec","hi_sec","draws_with_crossing","draws"
+"baseline_gap_v1","success_h3","d1",0.5,1.2002,0.7884,1.4876,998,1000
+"baseline_gap_v1","success_h3","d1",0.25,2.3809,1.958,2.8303,1000,1000
+"baseline_gap_v1","success_h3","d23",0.5,1.2002,0.7884,1.4876,998,1000
+"baseline_gap_v1","success_h3","d23",0.25,2.3809,1.958,2.8303,1000,1000
+"baseline_gap_v1","success_common_h3","d1",0.5,1.1496,0.5997,1.5182,993,1000
+"baseline_gap_v1","success_common_h3","d1",0.25,2.45,1.9752,2.9064,1000,1000
+"baseline_gap_v1","success_common_h3","d23",0.5,1.1496,0.5997,1.5182,993,1000
+"baseline_gap_v1","success_common_h3","d23",0.25,2.45,1.9752,2.9064,1000,1000
+"final_v1","success_h3","d1",0.5,1.065,0.6077,1.4097,994,1000
+"final_v1","success_h3","d1",0.25,1.8899,1.5415,2.2637,1000,1000
+"final_v1","success_h3","d23",0.5,1.262,0.5068,1.8405,980,1000
+"final_v1","success_h3","d23",0.25,2.6481,1.7614,4.5029,1000,1000
+"final_v1","success_common_h3","d1",0.5,1.0504,0.4627,1.4553,989,1000
+"final_v1","success_common_h3","d1",0.25,2.0111,1.5425,2.534,999,1000
+"final_v1","success_common_h3","d23",0.5,1.2434,0.4609,1.8466,983,1000
+"final_v1","success_common_h3","d23",0.25,2.7489,1.8148,4.5749,999,1000

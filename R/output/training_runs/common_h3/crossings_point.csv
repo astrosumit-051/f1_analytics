@@ -1,0 +1,9 @@
+"model_id","outcome","delay_group","threshold","crossing_gap_sec"
+"baseline_gap_v1","success_common_h3","d1",0.5,1.09124627156011
+"baseline_gap_v1","success_common_h3","d1",0.25,2.44340812904256
+"baseline_gap_v1","success_common_h3","d23",0.5,1.09124627156011
+"baseline_gap_v1","success_common_h3","d23",0.25,2.44340812904256
+"final_v1","success_common_h3","d1",0.5,0.845508532423208
+"final_v1","success_common_h3","d1",0.25,1.86594110822606
+"final_v1","success_common_h3","d23",0.5,1.27863740427884
+"final_v1","success_common_h3","d23",0.25,2.63447975198605

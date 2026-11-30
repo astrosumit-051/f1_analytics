@@ -1,0 +1,97 @@
+"outcome","scenario","feature","value","delay_group","threshold","crossing_gap_sec","status","p_at_2s"
+"success_common_h3","training medians","",NA,"d1",0.5,0.84550799742793,"crossed",0.227145201561128
+"success_common_h3","training medians","",NA,"d1",0.25,1.86594290893297,"crossed",0.227145201561128
+"success_common_h3","training medians","",NA,"d23",0.5,1.27863931521016,"crossed",0.340522688037864
+"success_common_h3","training medians","",NA,"d23",0.25,2.63448441072122,"crossed",0.340522688037864
+"success_common_h3","one car between","cars_between_at_ref",1,"d1",0.5,1.10308451702249,"crossed",0.284451715189661
+"success_common_h3","one car between","cars_between_at_ref",1,"d1",0.25,2.20274725950489,"crossed",0.284451715189661
+"success_common_h3","one car between","cars_between_at_ref",1,"d23",0.5,1.58443032926434,"crossed",0.410338478270257
+"success_common_h3","one car between","cars_between_at_ref",1,"d23",0.25,3.32215838476132,"crossed",0.410338478270257
+"success_common_h3","two cars between","cars_between_at_ref",2,"d1",0.5,1.37239729331766,"crossed",0.34918077287453
+"success_common_h3","two cars between","cars_between_at_ref",2,"d1",0.25,2.60599547809531,"crossed",0.34918077287453
+"success_common_h3","two cars between","cars_between_at_ref",2,"d23",0.5,1.92071052744785,"crossed",0.483716405353595
+"success_common_h3","two cars between","cars_between_at_ref",2,"d23",0.25,4.27903316743746,"crossed",0.483716405353595
+"success_common_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d1",0.5,0.372477706652106,"crossed",0.140872881299138
+"success_common_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d1",0.25,1.30840839097035,"crossed",0.140872881299138
+"success_common_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d23",0.5,0.742192802523158,"crossed",0.225196642658257
+"success_common_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d23",0.25,1.83926754826851,"crossed",0.225196642658257
+"success_common_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d1",0.5,1.34724324079295,"crossed",0.342992797717592
+"success_common_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d1",0.25,2.5656591926839,"crossed",0.342992797717592
+"success_common_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d23",0.5,1.8881043884094,"crossed",0.476932695504014
+"success_common_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d23",0.25,4.19606228573981,"crossed",0.476932695504014
+"success_common_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d1",0.5,0.631074992800129,"crossed",0.184666675307214
+"success_common_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d1",0.25,1.60508172762211,"crossed",0.184666675307214
+"success_common_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d23",0.5,1.03231134322746,"crossed",0.285419539333902
+"success_common_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d23",0.25,2.23476882607691,"crossed",0.285419539333902
+"success_common_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d1",0.5,1.06552666846917,"crossed",0.27571533089771
+"success_common_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d1",0.25,2.15208753114997,"crossed",0.27571533089771
+"success_common_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d23",0.5,1.53904091789936,"crossed",0.400005735259323
+"success_common_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d23",0.25,3.20049398617442,"crossed",0.400005735259323
+"success_common_h3","track 10 C hotter","track_temp_c",44.3,"d1",0.5,0.598402705348379,"crossed",0.178687413809157
+"success_common_h3","track 10 C hotter","track_temp_c",44.3,"d1",0.25,1.56742732324797,"crossed",0.178687413809157
+"success_common_h3","track 10 C hotter","track_temp_c",44.3,"d23",0.5,0.995225544588216,"crossed",0.27741148572717
+"success_common_h3","track 10 C hotter","track_temp_c",44.3,"d23",0.25,2.18082052673883,"crossed",0.27741148572717
+"success_common_h3","track 10 C cooler","track_temp_c",24.3,"d1",0.5,1.09981145883855,"crossed",0.28369531532637
+"success_common_h3","track 10 C cooler","track_temp_c",24.3,"d1",0.25,2.1982287095105,"crossed",0.28369531532637
+"success_common_h3","track 10 C cooler","track_temp_c",24.3,"d23",0.5,1.58053124085029,"crossed",0.409448092044205
+"success_common_h3","track 10 C cooler","track_temp_c",24.3,"d23",0.25,3.31118639601697,"crossed",0.409448092044205
+"success_common_h3","one projected rejoin car","rejoin_traffic_cars",1,"d1",0.5,0.582275596517743,"crossed",0.175768741622706
+"success_common_h3","one projected rejoin car","rejoin_traffic_cars",1,"d1",0.25,1.54863634677196,"crossed",0.175768741622706
+"success_common_h3","one projected rejoin car","rejoin_traffic_cars",1,"d23",0.5,0.977036614044133,"crossed",0.273478777364495
+"success_common_h3","one projected rejoin car","rejoin_traffic_cars",1,"d23",0.25,2.15508933344258,"crossed",0.273478777364495
+"success_common_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d1",0.5,0.843699937855713,"crossed",0.226765505641093
+"success_common_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d1",0.25,1.86370862180341,"crossed",0.226765505641093
+"success_common_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d23",0.5,1.27654747368611,"crossed",0.340043421829094
+"success_common_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d23",0.25,2.63056520774775,"crossed",0.340043421829094
+"success_common_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d1",0.5,0.822205166016055,"crossed",0.222285103166708
+"success_common_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d1",0.25,1.83697775535546,"crossed",0.222285103166708
+"success_common_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d23",0.5,1.25168992088348,"crossed",0.334370620759722
+"success_common_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d23",0.25,2.58528618110363,"crossed",0.334370620759722
+"success_h3","training medians","",NA,"d1",0.5,0.955917934948237,"crossed",0.210523292173203
+"success_h3","training medians","",NA,"d1",0.25,1.80569504353918,"crossed",0.210523292173203
+"success_h3","training medians","",NA,"d23",0.5,1.34138706302652,"crossed",0.341683468307066
+"success_h3","training medians","",NA,"d23",0.25,2.57797867196969,"crossed",0.341683468307066
+"success_h3","one car between","cars_between_at_ref",1,"d1",0.5,1.19720067958179,"crossed",0.271240576724863
+"success_h3","one car between","cars_between_at_ref",1,"d1",0.25,2.10150194057701,"crossed",0.271240576724863
+"success_h3","one car between","cars_between_at_ref",1,"d23",0.5,1.65530963508544,"crossed",0.419234632375342
+"success_h3","one car between","cars_between_at_ref",1,"d23",0.25,3.23736005979058,"crossed",0.419234632375342
+"success_h3","two cars between","cars_between_at_ref",2,"d1",0.5,1.44905844076217,"crossed",0.341430861086383
+"success_h3","two cars between","cars_between_at_ref",2,"d1",0.25,2.43688692175336,"crossed",0.341430861086383
+"success_h3","two cars between","cars_between_at_ref",2,"d23",0.5,2.00365714350087,"crossed",0.500788294597937
+"success_h3","two cars between","cars_between_at_ref",2,"d23",0.25,4.2499211688552,"crossed",0.500788294597937
+"success_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d1",0.5,0.562676909476194,"crossed",0.131139924711878
+"success_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d1",0.25,1.35629453431403,"crossed",0.131139924711878
+"success_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d23",0.5,0.855081983790613,"crossed",0.228381573466349
+"success_h3","chaser 0.5 s/lap slower","recent_pace_diff_sec",0.665,"d23",0.25,1.87147522618865,"crossed",0.228381573466349
+"success_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d1",0.5,1.35820237543841,"crossed",0.315505753993525
+"success_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d1",0.25,2.31160531969434,"crossed",0.315505753993525
+"success_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d23",0.5,1.87474148984501,"crossed",0.471591802386338
+"success_h3","chaser 0.5 s/lap faster","recent_pace_diff_sec",-0.335,"d23",0.25,3.86614115793948,"crossed",0.471591802386338
+"success_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d1",0.5,0.685962560552599,"crossed",0.153236072053886
+"success_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d1",0.25,1.49340402598514,"crossed",0.153236072053886
+"success_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d23",0.5,1.00502587878938,"crossed",0.261446676372247
+"success_h3","chaser tyres 5 laps older","tyre_age_diff",5,"d23",0.25,2.06934665370877,"crossed",0.261446676372247
+"success_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d1",0.5,1.23542278821467,"crossed",0.281480402610413
+"success_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d1",0.25,2.15108657077126,"crossed",0.281480402610413
+"success_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d23",0.5,1.70602944083338,"crossed",0.431641040480818
+"success_h3","chaser tyres 5 laps younger","tyre_age_diff",-5,"d23",0.25,3.37163345095332,"crossed",0.431641040480818
+"success_h3","track 10 C hotter","track_temp_c",44.3,"d1",0.5,0.783080205169616,"crossed",0.172454341611364
+"success_h3","track 10 C hotter","track_temp_c",44.3,"d1",0.25,1.60385576085425,"crossed",0.172454341611364
+"success_h3","track 10 C hotter","track_temp_c",44.3,"d23",0.5,1.12473392141634,"crossed",0.289206879015096
+"success_h3","track 10 C hotter","track_temp_c",44.3,"d23",0.25,2.23730531291765,"crossed",0.289206879015096
+"success_h3","track 10 C cooler","track_temp_c",24.3,"d1",0.5,1.13256349546872,"crossed",0.254178099454271
+"success_h3","track 10 C cooler","track_temp_c",24.3,"d1",0.25,2.02079543425371,"crossed",0.254178099454271
+"success_h3","track 10 C cooler","track_temp_c",24.3,"d23",0.5,1.56940879792322,"crossed",0.398147488632545
+"success_h3","track 10 C cooler","track_temp_c",24.3,"d23",0.25,3.03032024321345,"crossed",0.398147488632545
+"success_h3","one projected rejoin car","rejoin_traffic_cars",1,"d1",0.5,0.75327150472445,"crossed",0.166371800886707
+"success_h3","one projected rejoin car","rejoin_traffic_cars",1,"d1",0.25,1.57036765427585,"crossed",0.166371800886707
+"success_h3","one projected rejoin car","rejoin_traffic_cars",1,"d23",0.5,1.08770411330287,"crossed",0.280517313556417
+"success_h3","one projected rejoin car","rejoin_traffic_cars",1,"d23",0.25,2.18384627887669,"crossed",0.280517313556417
+"success_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d1",0.5,0.998438988879937,"crossed",0.220655751348378
+"success_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d1",0.25,1.85751168923634,"crossed",0.220655751348378
+"success_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d23",0.5,1.3955376428607,"crossed",0.355126019628804
+"success_h3","pit lane 3 s longer","circuit_pitlane_median_sec",26.192,"d23",0.25,2.67515296845013,"crossed",0.355126019628804
+"success_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d1",0.5,0.996367526428539,"crossed",0.220155048646056
+"success_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d1",0.25,1.85502545248012,"crossed",0.220155048646056
+"success_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d23",0.5,1.3929008711211,"crossed",0.354466685569373
+"success_h3","overtaking 1 SD harder","overtaking_difficulty",0.057682702308981,"d23",0.25,2.67037267777872,"crossed",0.354466685569373

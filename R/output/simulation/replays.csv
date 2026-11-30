@@ -1,0 +1,9 @@
+"battle_id","year","round","circuit","chaser","leader","chaser_stop_lap","leader_stop_lap","delay","delay_group","gap_before_sec","pitlane_median_sec","excess_sec","signed_gap_comparison_sec","outcome","model_p"
+"2023_01:gasly:25:tsunoda:26",2023,1,"bahrain","gasly","tsunoda",25,26,1,"d1",1.199,24.948,-0.374,-0.653,1,0.552534405555837
+"2021_15:tsunoda:13:mazepin:14",2021,15,"sochi","tsunoda","mazepin",13,14,1,"d1",3.285,30.072,-0.638,1.595,1,0.345045984222789
+"2021_10:vettel:18:latifi:19",2021,10,"silverstone","vettel","latifi",18,19,1,"d1",1.156,28.74,-0.259,1.534,0,0.270733327023181
+"2023_13:ocon:43:albon:44",2023,13,"zandvoort","ocon","albon",43,44,1,"d1",4.488,19.969,-1.359,3.17,0,0.173706319538177
+"2021_17:max_verstappen:10:hamilton:13",2021,17,"americas","max_verstappen","hamilton",10,13,3,"d23",0.928,24.304,-0.346,-6.759,1,0.548692577810454
+"2022_20:albon:38:gasly:40",2022,20,"rodriguez","albon","gasly",38,40,2,"d23",4.131,22.658,0,-5.654,1,0.213549852781085
+"2023_13:kevin_magnussen:35:zhou:37",2023,13,"zandvoort","kevin_magnussen","zhou",35,37,2,"d23",1.619,19.969,0.11,1.302,0,0.772320798888228
+"2019_15:raikkonen:15:kevin_magnussen:18",2019,15,"marina_bay","raikkonen","kevin_magnussen",15,18,3,"d23",2.42,29.985,0.615,1.327,0,0.27350719967469

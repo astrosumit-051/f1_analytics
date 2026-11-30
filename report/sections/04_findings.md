@@ -6,7 +6,7 @@
 **In plain terms.** From 1 s behind, an undercut is close to a coin flip. From 3 s behind the model gives it 13% when the rival answers a lap later and 22% when the rival waits longer. A chaser that has been faster in the laps before the stop, or that has other cars between it and the rival, has a wider window.
 :::
 
-![The undercut window, 2018 to 2023 training races. Left: the chance of keeping the place at each starting gap, for a rival who answers one lap later and one who waits two or three laps; the shaded bands show how far the curve moves when the analysis is repeated on resampled races. Middle: what happened to the comparison groups (both cars stopping on the same lap, or the leader stopping first). Right: how often the rival did not answer. Technical note: final model, common-lap outcome, other features at their training medians (no car between the two drivers, equal tyre ages, median recent pace and track temperature); bands are pointwise 95% intervals from 1,000 whole-race bootstrap refits.](figures/undercut_window.png)
+![The undercut window, 2018 to 2023 training races. Left: the chance of keeping the place at each starting gap, for a rival who answers one lap later and one who waits two or three laps; the shaded bands show how far the curve moves when the analysis is repeated on resampled races. Middle: what happened to the comparison groups (both cars stopping on the same lap, or the leader stopping first). Right: how often the rival did not answer. Technical note: final model, common-lap outcome, other features at their training medians (no car between the two drivers, equal tyre ages, median recent pace and track temperature); bands are pointwise 95% intervals from 1,000 whole-race bootstrap refits.](../R/output/figures/undercut_window.png)
 
 **How to read the curve.** Pick the gap on the bottom axis and read up to the curve for
 the response you expect. The chance falls steeply in the first two seconds and
@@ -15,16 +15,15 @@ chaser's fresh tyres have more laps to gain time.
 
 For a plain pair (no car between the two, equal tyre ages, median recent pace and
 track temperature) the final model gives these chances, with 95% bootstrap ranges in
-brackets:^[`figures/training/displayed_grid.csv` and
-`evaluation/training_runs/common_h3/window_grid.csv`.]
+brackets:^[`R/output/training_runs/common_h3/window_point.csv` and `window_grid.csv`.]
 
 | Starting gap | Rival waits 1 lap | Rival waits 2–3 laps |
 | --- | --- | --- |
-| 0.5 s | 60% (39–85%) | 70% (46–90%) |
-| 1.0 s | 46% (30–69%) | 57% (38–79%) |
-| 2.0 s | 23% (13–37%) | 34% (19–53%) |
-| 3.0 s | 13% (6–21%) | 22% (11–37%) |
-| 5.0 s | 5% (1–13%) | 12% (5–23%) |
+| 0.5 s | 60% (37–86%) | 70% (48–90%) |
+| 1.0 s | 46% (29–70%) | 57% (39–79%) |
+| 2.0 s | 23% (13–37%) | 34% (19–54%) |
+| 3.0 s | 13% (6–21%) | 22% (12–37%) |
+| 5.0 s | 5% (2–12%) | 12% (5–23%) |
 
 Table: Chance of keeping the place for a plain pair.
 
@@ -32,7 +31,7 @@ Table: Chance of keeping the place for a plain pair.
 gap of 0.85 s and below 25% at 1.87 s. If the rival waits two or three laps, these
 points move out to 1.28 s and 2.63 s. For this pair, a one-lap undercut from more
 than about 3 s behind has a chance below 15%. The ranges are wide: the one-lap 25%
-point could plausibly sit anywhere from 1.29 to 2.71 s (Appendix A.3).
+point could plausibly sit anywhere from 1.21 to 2.64 s (Appendix A.3).
 
 **For a typical pair the window is wider.** Two thirds of training pairs that start 4
 to 6 s apart have at least one car between them, and a car between raises the
@@ -40,7 +39,7 @@ chance (section 4.2). Averaged over the real 2018 to 2023 pairs, with only the g
 changed, the chance falls below 50% at 0.91 s and below 25% at 2.08 s for a one-lap
 response, and at 1.43 s and 3.29 s for two or three laps. At a 3 s gap the averaged
 chance is 16% for a one-lap response and 27% for two or three
-laps.^[`analysis/sensitivity/output/averaged_crossings.csv`.] We keep the plain-pair
+laps.^[`R/output/sensitivity/averaged_crossings.csv`.] We keep the plain-pair
 curve as the reference, because the frozen model and the locked test were defined on
 it. The averaged curve is the better guide to an average undercut.
 
@@ -167,7 +166,7 @@ final model and 22.6% for the gap-only curve, sit inside that interval, so the
 over-prediction is suggestive, not established. In 2026, 7 of 44 pairs kept the place
 (15.9%), and both models sit inside its interval too.
 
-![Mean predicted success rate against the observed rate in each held-out season, three-lap outcome. In 2024 both models matched the observed 23%; in 2025 undercuts worked less often (16.7%, 95% interval 11% to 25%) than both models predicted (about 23%), a gap the sample cannot establish; in 2026 the final model predicts 17.4% and the gap-only curve 22.5% against an observed 15.9%, and both sit inside the observed share's 95% interval (8% to 29%).](figures/predicted_vs_observed.png)
+![Mean predicted success rate against the observed rate in each held-out season, three-lap outcome. In 2024 both models matched the observed 23%; in 2025 undercuts worked less often (16.7%, 95% interval 11% to 25%) than both models predicted (about 23%), a gap the sample cannot establish; in 2026 the final model predicts 17.4% and the gap-only curve 22.5% against an observed 15.9%, and both sit inside the observed share's 95% interval (8% to 29%).](../R/output/figures/predicted_vs_observed.png)
 
 **What this means for a strategist.** The starting gap and the expected response
 carry most of the information. Recent pace and cars between move the window in a
@@ -182,7 +181,7 @@ The guide uses the frozen model, the version fitted on 2018 to 2024 and tested o
 2025, judged at the common lap so that both responses are compared at the same
 point.^[`evaluation/locked_results/test/crossings.csv`.]
 
-![The frozen undercut window: the chance of keeping the place, with the zones above 50%, between 25% and 50%, and below 25%. Each zone fades into the next across the range where its boundary could plausibly sit (black bars). Technical note: final model refitted on 2018 to 2024, common-lap outcome, other features at training medians; ranges are 95% intervals from 1,000 bootstrap refits. Open triangles show the same boundaries from the 2018 to 2023 fit, so adding 2024 moved the window by at most about 0.2 s; grey diamonds show the 2018 to 2023 boundaries averaged over real pairs.](figures/window_zones.png)
+![The frozen undercut window: the chance of keeping the place, with the zones above 50%, between 25% and 50%, and below 25%. Each zone fades into the next across the range where its boundary could plausibly sit (black bars). Technical note: final model refitted on 2018 to 2024, common-lap outcome, other features at training medians; ranges are 95% intervals from 1,000 bootstrap refits. Open triangles show the same boundaries from the 2018 to 2023 fit, so adding 2024 moved the window by at most about 0.2 s; grey diamonds show the 2018 to 2023 boundaries averaged over real pairs.](../R/output/figures/window_zones.png)
 
 ::: {custom-style="Takeaway"}
 **Reading the window on the pit wall.** For a plain pair:
@@ -199,12 +198,12 @@ Faster recent pace or cars between the two move the boundaries out, and slower p
 A Monte Carlo simulator plays out thousands of pit cycles from the fitted window, to
 show what a given chance looks like over a season. It is an assumption-based
 illustration: it assumes the fitted model is the true process, so it adds no evidence
-for the window.^[`models/simulate.py`; details and assumptions in Appendix A.5.] With
+for the window.^[`R/11_simulate.R`; details and assumptions in Appendix A.5.] With
 a normal stop, a 3 s gap gives 17% for a one-lap response and 31% for two or three
 laps, a little above the averaged window because the simulation also averages over
 the model's uncertainty and draws race situations from all training pairs.
 
-![Five hundred simulated pit cycles at a 1 s gap (top) and a 3 s gap (bottom), with the rival staying out one lap longer and a normal stop; both rows use the same random draws. Each dot is one cycle: blue if the undercut held from the common lap through three more laps, orange if the rival kept the place. The bars show how the predicted chance spreads across the cycles, from the training race situation drawn, the race effect and the uncertainty in the coefficients. At 1 s the call is close to a coin flip (234 of 500 held; 51% in the 4,000-cycle grid), and the middle 90% of cycles have a predicted chance between 12% and 87%. At 3 s, 87 of 500 held (17%). Illustration of the fitted window (final model plus stop time, 2018 to 2023), not evidence for it.](../models/output/simulation/report_monte_carlo_500.png)
+![Five hundred simulated pit cycles at a 1 s gap (top) and a 3 s gap (bottom), with the rival staying out one lap longer and a normal stop; both rows use the same random draws. Each dot is one cycle: blue if the undercut held from the common lap through three more laps, orange if the rival kept the place. The bars show how the predicted chance spreads across the cycles, from the training race situation drawn, the race effect and the uncertainty in the coefficients. At 1 s the call is close to a coin flip (262 of 500 held; 52% in the 4,000-cycle grid), and the middle 90% of cycles have a predicted chance between 11% and 91%. At 3 s, 99 of 500 held (20%; 17% in the 4,000-cycle grid). Illustration of the fitted window (final model plus stop time, 2018 to 2023), not evidence for it.](../R/output/figures/report_monte_carlo_500.png)
 
 The picture a strategist should take from it: even a coin-flip call fails half the
 time, and a season of undercuts from 3 s behind produces mostly failures with the

@@ -15,6 +15,10 @@ Scope decisions made on November 19, 2026:
 
 The planning documents below were written for the earlier pit wall simulator scope (undercut, cover and overcut in R and Shiny). Where they disagree with the revised proposal, the proposal wins.
 
+## The analysis in R
+
+The course requires R, so the whole analysis is reproduced in [R/](R/README.md): pairs and features from the raw snapshot, the models, the window and its bootstrap ranges, the sensitivity checks, extensions 1 to 4, the 2024 selection, the simulation and every report figure. Start with [R/undercut_window_analysis.Rmd](R/undercut_window_analysis.Rmd), which runs top to bottom in a fresh R session; `Rscript R/run_all.R <raw folder>` rebuilds everything, and `Rscript R/verify.R` checks each R table against the Python one. The Python code in `pipeline/`, `models/`, `evaluation/`, `analysis/` and `figures/` stays as the reference for the frozen model and the locked 2025 and 2026 results (DECISIONS D-017).
+
 ## Working on this project
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): who owns what, the week-by-week plan, branch and PR rules, and how we check in.

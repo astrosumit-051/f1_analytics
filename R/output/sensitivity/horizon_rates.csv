@@ -1,0 +1,9 @@
+"scope","pairs","races","rate_success_h0","rate_success_h3","rate_success_h5","held","share","sample"
+"all",434,86,0.264976958525346,0.223502304147465,0.216589861751152,NA,NA,NA
+"d1",247,81,0.214574898785425,0.174089068825911,0.17004048582996,NA,NA,NA
+"d23",187,66,0.331550802139037,0.288770053475936,0.27807486631016,NA,NA,NA
+"held_h3_given_h0",126,NA,NA,NA,NA,108,0.857142857142857,"h0 and h3 known"
+"held_h5_given_h3",97,NA,NA,NA,NA,94,0.969072164948454,"h0, h3 and h5 known"
+"complete_success_h0",564,NA,NA,NA,NA,NA,NA,NA
+"complete_success_h3",473,NA,NA,NA,NA,NA,NA,NA
+"complete_success_h5",434,NA,NA,NA,NA,NA,NA,NA

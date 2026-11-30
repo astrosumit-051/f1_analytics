@@ -1,0 +1,198 @@
+---
+title: "The undercut window in Formula 1: the analysis in R"
+subtitle: "DSC 355 final project, Sumit and Aiden"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    self_contained: true
+params:
+  rerun: false   # TRUE rebuilds every result from the raw snapshot (about an hour)
+  raw: ""        # path to F1_Pit_Wall_2018_2026, needed only when rerun is TRUE
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center", out.width = "100%")
+source(Find(file.exists, file.path(c(".", "..", "../.."), "R", "setup.R")))
+for (f in c("04_window.R", "05_bootstrap.R", "06_sensitivity.R", "07_extensions.R", "09_tune_freeze.R",
+            "10_locked.R", "11_simulate.R", "12_figures.R", "compare.R", "verify.R"))
+  source(file.path(ROOT, "R", f))
+show <- function(d, digits = 3) knitr::kable(d, digits = digits, format.args = list(big.mark = ","))
+```
+
+This document walks through the analysis behind the report in R. It runs top to bottom
+in a fresh R session in under a minute: it refits the models, recomputes every point
+estimate and redraws the figures live, and reads the 1,000-draw bootstrap results that
+`R/run_all.R` wrote to `R/output/`. With `params$rerun = TRUE` and the raw snapshot's
+path in `params$raw` it rebuilds everything from the raw laps first.
+
+```{r rerun, eval = isTRUE(params$rerun), include = isTRUE(params$rerun)}
+stopifnot(nzchar(params$raw))
+system2("Rscript", c(file.path(ROOT, "R", "run_all.R"), shQuote(params$raw)))
+```
+
+# The question
+
+When the car behind pits first, how far behind can it start and still be ahead once the
+rival has pitted too? We call that range of gaps the **undercut window**, and we estimate
+the chance of keeping the place as a function of the starting gap and of how long the
+rival waits to respond.
+
+# Data and the holdout rules
+
+Every pair of cars whose pit stops were at most three laps apart was rebuilt from the
+lap-by-lap timing of the 2018 to 2026 seasons (`R/01_pairs.R`, `R/02_features.R`). The
+core cohort keeps different-team pairs where the car behind stopped one to three laps
+first, from 0 to 6 s behind, with a fully green, dry and well-timed window.
+
+`read_pairs()` blanks every 2025 and 2026 outcome as it reads the file, and every 2024
+outcome unless asked. Counting rows by season is allowed, so this table is safe:
+
+```{r cohort}
+pairs <- read_pairs()
+pairs[in_core == 1, .(pairs = .N, races = uniqueN(event_id), circuits = uniqueN(circuitRef)), keyby = .(split)] |> show()
+stopifnot(all(is.na(pairs[split %in% c("tune", "test", "transfer"), success_h3])))
+```
+
+# The model
+
+The final model (`final_v1`, chosen on 2024 by a rule written down first, DECISIONS
+D-010) is a logistic regression with a natural cubic spline in the starting gap, a shift
+and a gap slope for a rival who waits two or three laps, seven standardised decision-time
+features, and a random intercept for each race. It is fitted by maximum likelihood with
+the race intercept integrated out by 25-node Gauss-Hermite quadrature (`R/03_model.R`).
+
+```{r fit}
+train <- training_core(pairs)
+fit_rows <- train[!is.na(success_common_h3)]
+m <- fit_model(SPECS$final_v1, fit_rows, "success_common_h3")
+c(pairs = m$n, races = m$races, converged = m$converged)
+model_coefficients(m)[, z := estimate / std_error] |> show()
+```
+
+As an independent check of the likelihood, `lme4::glmer` with adaptive quadrature fits
+the same design (here to the three-lap outcome, `success_h3`), and the two fits are
+compared term by term:
+
+```{r lme4}
+chk <- run_lme4_check(pairs)
+chk |> show(digits = 6)
+```
+
+# The window
+
+The chance of keeping the place for a plain pair (no car between the two, equal tyre
+ages, median recent pace and track temperature), with pointwise 95% whole-race bootstrap
+ranges from 1,000 refits:
+
+```{r window}
+win <- run_training_window(pairs, "success_common_h3")
+boot <- fread(file.path(R_OUT, "training_runs", "common_h3", "window_grid.csv"))[model_id == "final_v1"]
+tab <- merge(win$window[model_id == "final_v1", .(delay_group, gap_sec, p_success)],
+             boot[, .(delay_group, gap_sec, p_lo, p_hi)], by = c("delay_group", "gap_sec"))
+tab[gap_sec %in% c(0.5, 1, 2, 3, 5), .(gap_sec, delay_group, chance = sprintf("%.0f%% (%.0f-%.0f%%)", 100 * p_success, 100 * p_lo, 100 * p_hi))] |>
+  dcast(gap_sec ~ delay_group, value.var = "chance") |> show()
+fread(file.path(R_OUT, "training_runs", "common_h3", "crossing_intervals.csv"))[model_id == "final_v1"] |> show()
+```
+
+```{r fig-window, fig.cap = "The undercut window, 2018 to 2023 training races."}
+fig_undercut_window()
+knitr::include_graphics(file.path(FIG_OUT, "undercut_window.png"))
+```
+
+# Do the results hold up?
+
+**Averaged over real pairs.** Holding the other features at their medians describes one
+plain pair. Averaging over the real training pairs, with only the gap changed:
+
+```{r averaged}
+fread(file.path(R_OUT, "sensitivity", "averaged_crossings.csv"))[outcome == "success_common_h3",
+  .(delay_group, threshold, curve, crossing_gap_sec, lo_sec, hi_sec)] |> show()
+```
+
+**What moves the window.** Crossings when one decision-time feature is changed:
+
+```{r shifts}
+shifts <- condition_shifts(train)$shifts
+dcast(shifts[outcome == "success_common_h3"], scenario ~ delay_group + threshold, value.var = "crossing_gap_sec") |> show(2)
+```
+
+**Season-by-season cross-validation** (each training season predicted from the other five):
+
+```{r cv}
+fread(file.path(R_OUT, "sensitivity", "season_cv.csv"))[, .(outcome, model_id, log_loss, brier, log_loss_minus_baseline, diff_lo, diff_hi)] |> show(4)
+```
+
+**Extensions.** A slower stop, the defender's view, tyre choice and safety cars:
+
+```{r extensions}
+fread(file.path(R_OUT, "extensions", "execution", "tolerance.csv"))[gap_sec %in% c(1, 2, 3) & threshold == 0.5] |> show(2)
+fread(file.path(R_OUT, "extensions", "tyre_choice", "crossings.csv")) |> show(2)
+```
+
+# Held-out seasons
+
+**2024 (model choice).** The candidate terms enter only if they lower both log loss and
+Brier score on 2024; recent pace and track temperature both did, and together they beat
+each alone, giving `final_v1`. The R run of that rule (`R/09_tune_freeze.R`) gives the
+same scores and the same choice:
+
+```{r tune}
+fread(file.path(R_OUT, "tuning", "tune_metrics.csv")) |> show(4)
+cat(readLines(file.path(R_OUT, "tuning", "selection.json")), sep = "\n")
+```
+
+**2025 and 2026 (locked).** These were scored once, on 27 November 2026, from predictions
+frozen before any 2025 or 2026 outcome was read, and must never be scored again. R
+therefore computes no score here. It checks that the saved files are unchanged, and that
+its own 2018-2024 refit predicts every pair as the frozen file does, to the sixth decimal
+that both round to:
+
+```{r locked}
+receipts <- rbind(verify_receipt("test"), verify_receipt("transfer"))
+receipts[, .(files = .N, unchanged = sum(unchanged)), by = split] |> show()
+fread(file.path(R_OUT, "locked", "frozen_predictions_check.csv")) |> show(7)
+fread(file.path(R_OUT, "locked", "heldout_scores.csv"))[, .(split, outcome, model_id, scored_pairs, scored_races,
+  log_loss, mean_prediction, observed_rate, log_loss_minus_baseline, ll_diff_lo, ll_diff_hi)] |> show(4)
+```
+
+```{r fig-heldout, fig.cap = "Final model minus gap-only curve, log loss, in each held-out season."}
+fig_scoreboard(); fig_predicted_vs_observed()
+knitr::include_graphics(file.path(FIG_OUT, c("heldout_scoreboard.png", "predicted_vs_observed.png")))
+```
+
+# What the window means for a strategist
+
+```{r fig-zones, fig.cap = "The frozen window as pit-wall zones."}
+fig_window_zones()
+knitr::include_graphics(file.path(FIG_OUT, "window_zones.png"))
+```
+
+A Monte Carlo simulation plays out pit cycles from the fitted model (an illustration that
+assumes the model is the true process, not evidence for it):
+
+```{r simulate}
+sim <- run_simulation(pairs)
+sim$grid[gap_sec %in% c(1, 3) & extra_pit_sec == 0, .(delay_group, gap_sec, success_rate, p05, p95)] |> show()
+fig_monte_carlo(monte_carlo_500(sim$model, sim$train), sim$grid)
+knitr::include_graphics(file.path(FIG_OUT, "report_monte_carlo_500.png"))
+```
+
+# How closely R matches the Python analysis
+
+```{r verify}
+v <- run_verify()
+v[, .(columns = .N, agree = sum(status == "agrees"),
+      largest_difference = suppressWarnings(max(largest_difference, na.rm = TRUE))), by = .(step, kind)] |> show(4)
+```
+
+Deterministic results agree exactly (the exception, four pit-lane excess values 0.001 s
+apart, comes from pandas' fast float parser). Ranges from random draws agree up to
+resampling noise; with the Python run's own draws they agree exactly
+(`R/tools/exact_bootstrap_check.R`).
+
+```{r session}
+sessionInfo()
+```

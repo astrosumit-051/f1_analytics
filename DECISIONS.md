@@ -282,3 +282,49 @@ add a new one that says which entry it supersedes, and change the old one's stat
   undercut chance for them (`analysis/sensitivity/output/no_response_rate.csv`).
 - Affects: `analysis/sensitivity/`, report sections 3 and 5. No outcome of the window
   model, no exclusion and no held-out season changes.
+
+## D-017  The analysis is reproduced in R; the frozen results stay as they are
+- Date: 2026-11-30
+- Status: accepted
+- Decided by: Sumit (Aiden has not reviewed)
+- Issue or PR: #61
+- Decision: The course grades R code, so the analysis is ported to R in a new `R/`
+  folder. This supersedes the language part of D-007 and D-009 for the analysis; the
+  Python code stays as the reference and as an independent check. The port is a
+  translation, not a redesign: the same definitions, cohort, outcomes, features,
+  model (`final_v1` and the gap-only baseline, fitted by the same 25-node
+  Gauss-Hermite likelihood), selection rule and grids. Its target is to reproduce
+  the committed Python numbers. Where R and Python disagree beyond rounding, the cause
+  is found and recorded in a later entry; no definition or model choice is changed to
+  move a result. Holdout rules for the port: training seasons are used freely; 2024
+  outcomes are read only to reproduce the selection scores already in
+  `models/output/tuning/` and to refit the frozen model on 2018-2024; the R loader
+  drops the 2025 and 2026 outcome columns, so no R code reads them; the locked test
+  and the 2026 check are not re-run. R checks instead that its 2025 and 2026
+  predictions equal `data/derived/frozen/predictions.csv`, and shows the locked scores
+  from `evaluation/locked_results/`.
+- Why: the rubric's R code item ("runs top to bottom in a fresh session, commented,
+  reproducible"). This entry is written before any R result exists, because 2025 and
+  2026 have already been seen and a port that made new choices could no longer be
+  tested on them.
+- Affects: new `R/`; `README.md`, `report/` (Appendix B) once the port reproduces the
+  numbers. No handoff table, frozen model or held-out result changes.
+
+## D-018  The report quotes the R runs for ranges, simulation counts and figures
+- Date: 2026-11-30
+- Status: accepted
+- Decided by: Sumit (Aiden has not reviewed)
+- Issue or PR: #61
+- Decision: Point estimates are the same in R and Python, but bootstrap ranges and
+  Monte Carlo counts depend on random draws, and R draws its own. The report quotes
+  R's: the bootstrap ranges (training window, averaged window, horizons, season
+  cross-validation, out-of-bag scores, 2024 differences), the simulation counts and
+  every figure come from `R/output/`. The locked 2025 and 2026 scores and their
+  intervals stay as recorded in `evaluation/locked_results/`, because R does not
+  score those seasons (D-017). Footnotes for deterministic numbers may keep naming the
+  Python files, which R reproduces cell for cell.
+- Why: a reader who runs the R Markdown file should see the numbers in the report.
+  The differences are resampling noise (for example the one-lap 25% range moves from
+  1.29-2.71 s to 1.21-2.64 s, and the 500-cycle count at 1 s from 234 to 262).
+- Affects: `report/` (sections 2, 4, 6, Appendices A and B). No model, definition,
+  point estimate or held-out result changes.

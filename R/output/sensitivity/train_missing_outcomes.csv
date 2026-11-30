@@ -1,0 +1,11 @@
+"quantity","value"
+"training core pairs",564
+"missing 3-lap outcome",91
+"missing but behind at the later out-lap (a known failure)",73
+"missing and ahead at the later out-lap",18
+"missing with no immediate outcome either",0
+"complete-case success rate",0.228329809725159
+"P(ahead at later out-lap), all pairs with it",0.25531914893617
+"P(stays ahead 3 laps | ahead at later out-lap), complete pairs",0.857142857142857
+"two-part success rate (product of the two lines above)",0.218844984802432
+"success rate with known failures recoded to 0",0.197802197802198
