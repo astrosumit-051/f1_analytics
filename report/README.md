@@ -1,8 +1,11 @@
 # Report (issue B7, #22)
 
-Draft assembled on Nov 21, 2026 for Aiden's review. Sumit's sections (data, cohort,
-model) are in `sections/02_data.md`, `03_cohort.md` and `04_model.md`; the rest is a
-draft for Aiden to edit and own.
+Draft assembled on Nov 21, 2026 for Aiden's review and restructured on Nov 29 for
+readers on a pit wall, following the course rubric. Sections 1 to 5
+(`sections/01_introduction.md` to `05_limitations.md`) are the plain-language main
+body; `06_ai_use.md` is the AI-use account, with bracketed parts that only Sumit and
+Aiden can fill in; `07_appendix_technical.md` (Appendix A) keeps the full technical
+detail and `08_appendix_sources.md` (Appendix B) says how to rebuild every number.
 
 Build the Word file (needs pandoc):
 
