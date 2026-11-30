@@ -309,3 +309,22 @@ add a new one that says which entry it supersedes, and change the old one's stat
   tested on them.
 - Affects: new `R/`; `README.md`, `report/` (Appendix B) once the port reproduces the
   numbers. No handoff table, frozen model or held-out result changes.
+
+## D-018  The report quotes the R runs for ranges, simulation counts and figures
+- Date: 2026-11-30
+- Status: accepted
+- Decided by: Sumit (Aiden has not reviewed)
+- Issue or PR: #61
+- Decision: Point estimates are the same in R and Python, but bootstrap ranges and
+  Monte Carlo counts depend on random draws, and R draws its own. The report quotes
+  R's: the bootstrap ranges (training window, averaged window, horizons, season
+  cross-validation, out-of-bag scores, 2024 differences), the simulation counts and
+  every figure come from `R/output/`. The locked 2025 and 2026 scores and their
+  intervals stay as recorded in `evaluation/locked_results/`, because R does not
+  score those seasons (D-017). Footnotes for deterministic numbers may keep naming the
+  Python files, which R reproduces cell for cell.
+- Why: a reader who runs the R Markdown file should see the numbers in the report.
+  The differences are resampling noise (for example the one-lap 25% range moves from
+  1.29-2.71 s to 1.21-2.64 s, and the 500-cycle count at 1 s from 234 to 262).
+- Affects: `report/` (sections 2, 4, 6, Appendices A and B). No model, definition,
+  point estimate or held-out result changes.
