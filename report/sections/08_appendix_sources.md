@@ -94,7 +94,8 @@ byte for byte.
 
 **Interactive view.** The interactive view is an R Shiny app in `demo/`. Run it with
 `Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"` and test it with
-`Rscript --vanilla demo/test_app.R`. It reads only the shared data tables and fits
+`Rscript --vanilla demo/test_app.R`. It reads only the R outputs (the pairs, the
+no-response records and the training window with its bootstrap ranges) and fits
 nothing at start-up.
 
 **Software.** The R code needs R 4.3 or later with `data.table`, `ggplot2`, `patchwork`,

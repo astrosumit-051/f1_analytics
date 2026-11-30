@@ -73,8 +73,11 @@ grid_metadata_valid <- function(metadata_path,window_path,models) {
 }
 load_handoffs <- function(root, mode=Sys.getenv("F1_MODE","real")) {
   if(!mode %in% c("fake","real","provisional")) stop("F1_MODE must be fake, real or provisional")
-  base <- if(mode=="fake") "contracts/fake" else "data/derived"
-  name <- function(table) file.path(root,base,paste0(table,if(mode=="fake") "_fake" else "",".csv"))
+  # Real data come from the R analysis (R/run_all.R): its pairs and no-response tables,
+  # and the training-season window grid with its bootstrap ranges and run.json.
+  real <- c(pairs="R/output/derived/pairs.csv",window_grid="R/output/app/window_grid.csv",
+            no_response="R/output/derived/no_response.csv")
+  name <- function(table) file.path(root,if(mode=="fake") file.path("contracts/fake",paste0(table,"_fake.csv")) else real[[table]])
   pair_path <- Sys.getenv("F1_PAIRS",name("pairs")); window_path <- Sys.getenv("F1_WINDOW_GRID",name("window_grid"))
   nr_path <- Sys.getenv("F1_NO_RESPONSE",name("no_response"))
   pairs <- validate_pairs(read_training(pair_path))

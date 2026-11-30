@@ -33,7 +33,7 @@ figures live, and reads the 1,000-draw bootstrap results from `R/output/` (set
 | `02_features.R` | Decision-time features and the two 2024 candidate terms | `pipeline/features.py`, `pipeline/candidates.py` |
 | `03_model.R` | Spline design, the random-intercept logistic likelihood (25-node Gauss-Hermite), fitting and prediction | `models/core.py` |
 | `04_window.R` | Fits, the training window and its crossings, the `lme4::glmer` cross-check | `models/build_outputs.py`, `evaluation/evaluate.py` |
-| `05_bootstrap.R` | Whole-race bootstrap of the window and out-of-bag scores | `evaluation/bootstrap.py` |
+| `05_bootstrap.R` | Whole-race bootstrap of the window and out-of-bag scores; the window grid the Shiny app in `demo/` reads (`output/app/`) | `evaluation/bootstrap.py` |
 | `06_sensitivity.R` | Averaged window, horizons, season cross-validation, condition shifts, feature support | `analysis/sensitivity/window_checks.py` |
 | `07_extensions.R` | Observed rates by gap, extensions 1 to 4 | `figures/stats.py`, `figures/plot_windows.py`, `analysis/extensions/*` |
 | `08_raw_checks.R` | Exclusion reasons, missing outcomes, traffic proxy, no-response rate | `analysis/sensitivity/raw_checks.py` |

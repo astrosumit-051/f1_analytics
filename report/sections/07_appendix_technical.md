@@ -428,8 +428,9 @@ cannot say why, and the window does not cover these cycles.
 observed tables for a chosen gap, delay and outcome. It reads only the shared data
 tables, fits nothing at start-up, interpolates only inside the supported grid, and
 filters to the training seasons before it converts any outcome. Run it with
-`Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"`.^[`demo/`. It reads
-`data/derived/pairs.csv`, `window_grid.csv` and `no_response.csv`.]
+`Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"`.^[`demo/`. It reads the R
+outputs `R/output/derived/pairs.csv` and `no_response.csv`, and the training window
+with its bootstrap ranges in `R/output/app/window_grid.csv`.]
 
 **7. Simulation and one-cycle replay (assumption-based).** A Monte Carlo simulator
 turns the window into many simulated pit cycles.^[`R/11_simulate.R`, a translation of

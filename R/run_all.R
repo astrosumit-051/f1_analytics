@@ -32,6 +32,7 @@ step("3. Model fits, the training window and the lme4 cross-check", {
 step("4. Whole-race bootstrap of the window (1,000 draws per outcome)", {
   source(file.path(ROOT, "R", "05_bootstrap.R"))
   for (oc in c("success_common_h3", "success_h3")) bootstrap_window(pairs, oc)
+  write_app_window()                                   # the grid the Shiny app in demo/ reads
 })
 step("5. Training-season sensitivity checks", { source(file.path(ROOT, "R", "06_sensitivity.R")); run_sensitivity(pairs) })
 step("6. Observed rates by gap and extensions 1 to 4", { source(file.path(ROOT, "R", "07_extensions.R")); run_extensions(pairs) })

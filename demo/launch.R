@@ -13,10 +13,10 @@ tryCatch({
   .libPaths(c(desktop_lib,user_lib,.libPaths()))
   if(!requireNamespace("shiny",quietly=TRUE)) stop("The R package shiny is missing. Install it in RStudio first.")
   Sys.unsetenv(c("F1_PAIRS","F1_WINDOW_GRID","F1_NO_RESPONSE","F1_GRID_METADATA"))
-  approved <- file.path(root,"data/derived/pairs.csv")
+  approved <- file.path(root,"R/output/derived/pairs.csv")   # written by R/run_all.R
   if(file.exists(approved)) {
-    pairs <- approved; nr <- file.path(root,"data/derived/no_response.csv")
-    grid <- file.path(root,"data/derived/window_grid.csv"); mode <- "real"
+    pairs <- approved; nr <- file.path(root,"R/output/derived/no_response.csv")
+    grid <- file.path(root,"R/output/app/window_grid.csv"); mode <- "real"
   } else {
     pairs <- file.path(root,"evaluation/local_inputs/pairs_train.csv")
     nr <- file.path(root,"evaluation/local_inputs/no_response_train.csv")

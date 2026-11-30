@@ -12,8 +12,10 @@ Install R and shiny (install.packages("shiny")). Run from the repository root:
 Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"
 ```
 
-Approved real handoffs belong in data/derived/pairs.csv, window_grid.csv and
-optional no_response.csv. A missing pairs file shows an explicit setup message;
+Real data come from the R analysis (`Rscript R/run_all.R <raw folder>`, see
+R/README.md): R/output/derived/pairs.csv and no_response.csv, and the training-season
+window grid with its bootstrap ranges in R/output/app/window_grid.csv, next to the
+run.json that the app checks before it draws a curve. A missing pairs file shows an explicit setup message;
 missing model/common-lap outputs leave model calculations unavailable while
 observed tables stay usable. Set F1_PAIRS, F1_WINDOW_GRID and F1_NO_RESPONSE to
 absolute alternative paths. Set F1_MODE=provisional for unmerged real handoffs;
@@ -43,7 +45,7 @@ are chosen deterministically from complete training cycles near the selected gap
 No-response rates wait for an agreed denominator.
 
 Real curves require the training refit's run.json (F1_GRID_METADATA, defaulting
-to the grid directory). Its split, model IDs, evidence and grid fingerprint must
+to the grid directory; R/05_bootstrap.R writes it). Its split, model IDs, evidence and grid fingerprint must
 match. Unknown provenance withholds the model curve with a clear message; observed
 tables remain available. jsonlite is a Shiny dependency. Current development
 permits training-only grids; final frozen-fit integration is pending review.
@@ -73,8 +75,8 @@ never builds/scans protected outcomes or substitutes synthetic predictions.
 Reopening the launcher reuses an existing F1 dashboard on that port. Click Stop
 local app in the sidebar to stop this local session. Startup errors open
  evaluation/results/launcher.log. This launcher is local; it does not publish a
-website or merge the companion simulator. Model outputs remain unavailable until
-real model handoffs and their provenance are supplied.
+website or merge the companion simulator. Model curves show when the R outputs
+and their run.json are present.
 
 Verification: launch.R --check validated 564 core training rows. Windows Script
 Host requires normal desktop access (sandbox settings access was denied); the

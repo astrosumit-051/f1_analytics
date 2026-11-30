@@ -107,6 +107,28 @@ summarise_bootstrap <- function(point, windows, oob_scores, failures, outcome, n
   invisible(list(window = window, crossings = crossings, ranges = ranges, failures = failures))
 }
 
+#' The window grid that the Shiny app in demo/ reads: both outcomes' bootstrap grids in
+#' one file, with the provenance record (run.json) the app checks before it draws a
+#' curve. Training seasons only, like the grids it combines.
+write_app_window <- function(dir = file.path(R_OUT, "app")) {
+  grids <- rbindlist(lapply(c("common_h3", "h3"), function(oc)
+    fread(file.path(R_OUT, "training_runs", oc, "window_grid.csv"))))
+  setcolorder(grids, c("model_id", "outcome", "delay_group", "gap_sec", "p_success", "p_lo", "p_hi"))
+  setorderv(grids, c("model_id", "outcome", "delay_group", "gap_sec"), c(-1L, 1L, 1L, 1L))   # final model first, the app's default
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  path <- file.path(dir, "window_grid.csv")
+  write_table(grids, path)
+  jsonlite::write_json(list(
+    evidence = "2018-2023 training races; whole-race bootstrap refits in R",
+    split = "train", outcomes = unique(grids$outcome), models = unique(grids$model_id),
+    interval_type = "pointwise 95% percentile range over 1,000 whole-race bootstrap refits",
+    entry_point = c("Rscript", "R/05_bootstrap.R"), r_version = R.version.string,
+    window_grid_md5 = unname(tools::md5sum(path))),
+    file.path(dir, "run.json"), auto_unbox = TRUE, pretty = TRUE)
+  msg("app window grid: %d rows in %s", nrow(grids), path)
+  invisible(grids)
+}
+
 if (sys.nframe() == 0) {
   args <- commandArgs(trailingOnly = TRUE)
   draws_dir <- if (length(args)) args[1] else NULL   # optional folder of Python race draws
@@ -115,4 +137,5 @@ if (sys.nframe() == 0) {
     f <- if (!is.null(draws_dir)) file.path(draws_dir, paste0("draws_", sub("success_", "", oc), ".csv"))
     bootstrap_window(pairs, oc, draws_file = f)
   }
+  if (is.null(draws_dir)) write_app_window()
 }
