@@ -24,7 +24,7 @@ brackets:^[`figures/training/displayed_grid.csv` and
 | 1.0 s | 46% (30–69%) | 57% (38–79%) |
 | 2.0 s | 23% (13–37%) | 34% (19–53%) |
 | 3.0 s | 13% (6–21%) | 22% (11–37%) |
-| 5.0 s | 6% (1–13%) | 12% (5–23%) |
+| 5.0 s | 5% (1–13%) | 12% (5–23%) |
 
 Table: Chance of keeping the place for a plain pair.
 
