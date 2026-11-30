@@ -45,7 +45,7 @@ interrupted by another stop, a yellow flag, rain, a retirement or missing timing
 outcome is recorded as missing and set aside, never counted as a failure. In the
 training seasons 108 of the 473 pairs with a complete outcome kept the place (22.8%).
 
-![One real training pit cycle, from the recorded lap times: the 2021 United States Grand Prix. Verstappen was 0.9 s behind Hamilton, stopped on lap 10, and Hamilton stopped three laps later. The line is Verstappen's lead at the end of each lap: it drops by the cost of his stop, closes over the next two laps and jumps when Hamilton stops. Verstappen was ahead at every lap end from the common lap (14) to lap 17, so the undercut held; the simulator's model gave it 55% before the stop. One cycle shows how the outcome is judged, not how often the window is right.](../models/output/simulation/report_replay_cycle.png)
+![One real training pit cycle, from the recorded lap times: the 2021 United States Grand Prix. Verstappen was 0.9 s behind Hamilton, stopped on lap 10, and Hamilton stopped three laps later. The line is Verstappen's lead at the end of each lap: it drops by the cost of his stop, closes over the next two laps and jumps when Hamilton stops. Verstappen was ahead at every lap end from the common lap (14) to lap 17, so the undercut held; the simulator's model gave it 55% before the stop. One cycle shows how the outcome is judged, not how often the window is right.](../R/output/figures/report_replay_cycle.png)
 
 **When the rival does not answer.** Often the rival does not stop within three laps at
 all. Then there is no pair, and the window does not apply. Among training chaser

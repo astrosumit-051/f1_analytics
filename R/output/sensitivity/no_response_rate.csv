@@ -1,0 +1,25 @@
+"scope","cycle","gap_band","records","races","same_lap","d1","d2","d3","no_response","no_response_share","no_response_share_excl_same_lap"
+"all rivals 0-6 s ahead","same","all",1761,111,165,319,171,120,986,0.559909142532652,0.617794486215539
+"all rivals 0-6 s ahead","same","0-2 s",478,100,49,85,33,26,285,0.596234309623431,0.664335664335664
+"all rivals 0-6 s ahead","same","2-4 s",620,109,56,140,64,38,322,0.519354838709678,0.570921985815603
+"all rivals 0-6 s ahead","same","4-6 s",663,105,60,94,74,56,379,0.571644042232277,0.628524046434494
+"all rivals 0-6 s ahead","rival on a later cycle","all",335,91,2,8,6,8,311,0.928358208955224,0.933933933933934
+"all rivals 0-6 s ahead","rival on a later cycle","0-2 s",69,51,0,2,0,1,66,0.956521739130435,0.956521739130435
+"all rivals 0-6 s ahead","rival on a later cycle","2-4 s",158,71,2,6,1,4,145,0.917721518987342,0.92948717948718
+"all rivals 0-6 s ahead","rival on a later cycle","4-6 s",108,64,0,0,5,3,100,0.925925925925926,0.925925925925926
+"all rivals 0-6 s ahead","rival on an earlier cycle","all",71,37,3,10,3,3,52,0.732394366197183,0.764705882352941
+"all rivals 0-6 s ahead","rival on an earlier cycle","0-2 s",28,21,2,1,0,1,24,0.857142857142857,0.923076923076923
+"all rivals 0-6 s ahead","rival on an earlier cycle","2-4 s",18,13,0,4,2,0,12,0.666666666666667,0.666666666666667
+"all rivals 0-6 s ahead","rival on an earlier cycle","4-6 s",25,21,1,5,1,2,16,0.64,0.666666666666667
+"nearest rival only","same","all",816,109,81,186,75,44,430,0.526960784313726,0.585034013605442
+"nearest rival only","same","0-2 s",363,99,39,64,25,18,217,0.597796143250689,0.669753086419753
+"nearest rival only","same","2-4 s",272,93,28,76,29,15,124,0.455882352941176,0.508196721311475
+"nearest rival only","same","4-6 s",181,80,14,46,21,11,89,0.491712707182321,0.532934131736527
+"nearest rival only","rival on a later cycle","all",226,85,2,6,4,6,208,0.920353982300885,0.928571428571429
+"nearest rival only","rival on a later cycle","0-2 s",61,49,0,2,0,1,58,0.950819672131147,0.950819672131147
+"nearest rival only","rival on a later cycle","2-4 s",112,66,2,4,1,4,101,0.901785714285714,0.918181818181818
+"nearest rival only","rival on a later cycle","4-6 s",53,41,0,0,3,1,49,0.924528301886792,0.924528301886792
+"nearest rival only","rival on an earlier cycle","all",32,28,2,6,0,1,23,0.71875,0.766666666666667
+"nearest rival only","rival on an earlier cycle","0-2 s",21,18,2,1,0,0,18,0.857142857142857,0.947368421052632
+"nearest rival only","rival on an earlier cycle","2-4 s",5,5,0,3,0,0,2,0.4,0.4
+"nearest rival only","rival on an earlier cycle","4-6 s",6,6,0,2,0,1,3,0.5,0.5
