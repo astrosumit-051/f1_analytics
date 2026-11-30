@@ -286,6 +286,27 @@ summarise_pairs <- function(pairs, no_resp) {
   msg("no_response: %d rows", nrow(no_resp))
 }
 
+#' The core-scope counts of analysis/coverage (core_scope_*.csv), from the core
+#' cohort: pairs, races and circuits by season role, delays by role, pairs per circuit.
+#' (The rest of the coverage audit was a planning tool run before the pipeline
+#' existed, with its own pair reconstruction; it is not repeated in R.)
+coverage_counts <- function(pairs, out = file.path(R_OUT, "coverage")) {
+  dir.create(out, recursive = TRUE, showWarnings = FALSE)
+  core <- pairs[in_core == 1]
+  core[, role := c(train = "train_2018_2023", tune = "tune_2024", test = "test_2025", transfer = "transfer_2026")[split]]
+  write_table(core[, .(pairs = .N, races = uniqueN(event_id), circuits = uniqueN(circuitRef)), keyby = .(split = role)],
+              file.path(out, "core_scope_races_by_split.csv"))
+  d <- dcast(core[, .N, by = .(split = role, delay)], split ~ delay, value.var = "N", fill = 0L)
+  d[, total := rowSums(.SD), .SDcols = -1]
+  d <- rbind(d, d[, c(list(split = "total"), lapply(.SD, sum)), .SDcols = -1])
+  write_table(d, file.path(out, "core_scope_delay_by_split.csv"))
+  n <- core[, .N, by = circuitRef]$N
+  q <- quantile(n, c(0.25, 0.5, 0.75), type = 7)
+  write_table(data.table(statistic = c("count", "mean", "std", "min", "25%", "50%", "75%", "max"),
+                         pairs_per_circuit = np_round(c(length(n), mean(n), sd(n), min(n), q, max(n)), 1)),
+              file.path(out, "core_scope_pairs_per_circuit.csv"))
+}
+
 #' Step 1: write R/output/derived/pairs.csv and no_response.csv.
 run_pairs <- function(raw) {
   raw_data <- load_raw(raw)
@@ -297,6 +318,7 @@ run_pairs <- function(raw) {
   write_table(pairs, file.path(R_DERIVED, "pairs.csv"))
   write_table(no_resp, file.path(R_DERIVED, "no_response.csv"))
   summarise_pairs(pairs, no_resp)
+  coverage_counts(pairs)
   invisible(list(pairs = pairs, no_response = no_resp))
 }
 

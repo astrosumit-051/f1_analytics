@@ -3,3 +3,8 @@ F1_Pit_Wall_2018_2026/
 __pycache__/
 .Rhistory
 .DS_Store
+# Python's race draws for R/tools/exact_bootstrap_check.R (regenerate with R/tools/python_draws.py)
+R/output/python_draws/
+# R Markdown intermediates
+R/*.knit.md
+R/*_files/
