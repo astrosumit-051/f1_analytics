@@ -4,9 +4,41 @@
 
 # Appendix B: Sources and reproducibility {-}
 
-Every number in this report comes from a file committed to the project repository,
-and the footnotes name it. This appendix says how those files are made and how to
-check them.
+Every number in this report comes from a file committed to the project repository.
+In Appendix A the footnotes name the file. For sections 1 to 6, the table below does.
+The rest of this appendix says how those files are made and how to check them.
+
+| Where in the report | What | File |
+| ---------------------- | ---------------------------------------- | ---------------------------------------- |
+| Section 1 | Proposal and analysis decisions | `Proposal/F1_Undercut_Window_Proposal_v2.docx` (revision 3) and `DECISIONS.md` (D-001 to D-019) |
+| Section 2 | Core pairs by season (922 pairs, 151 races) | `analysis/coverage/output/core_scope_races_by_split.csv`; every exclusion in Appendix A.1 |
+| Section 2 | Training success rate (108 of 473) | `evaluation/TRAINING_INTEGRATION.json` and `models/output/fit_summary.csv` |
+| Section 2 | Replay of the 2021 United States Grand Prix | `R/11_simulate.R` and `R/12_figures.R` (recorded lap times) |
+| Sections 2, 3, 5 | Rival did not answer within three laps (56%) | `analysis/sensitivity/output/no_response_rate.csv`, training seasons only (decision D-016) |
+| Section 3 | Missing outcomes (22.8% against 21.9%) | `analysis/sensitivity/output/train_missing_outcomes.csv` |
+| Section 4.1 | Window table and crossings, plain pair | `R/output/training_runs/common_h3/window_point.csv`, `window_grid.csv` and `crossing_intervals.csv` |
+| Section 4.1 | Window averaged over real pairs | `R/output/sensitivity/averaged_crossings.csv` |
+| Section 4.2 | Where the window closes as the situation changes | `analysis/sensitivity/output/condition_shifts.csv`, common lap, training seasons |
+| Section 4.2 | Slow stop | `analysis/extensions/execution/output/tolerance.csv` and `observed_by_excess.csv` (extension 1) |
+| Section 4.2 | The view from the car ahead | `analysis/extensions/defender/results/train/defender_rates.csv` and `matched_overlap.csv` (extension 2) |
+| Section 4.2 | Tyre choice at the stop | `analysis/extensions/tyre_choice/output/coefficients.csv` (extension 3) |
+| Section 4.2 | Car and driver strength | `R/output/extensions/car_driver/` (`context.csv`, `crossings.csv`, `observed_by_band.csv`, `cv_scores.csv`; extension 8) |
+| Section 4.3 | Raw rates by gap | `figures/training/observed_by_gap.csv`, descriptive |
+| Section 4.3 | Three-lap horizon | `analysis/sensitivity/output/horizon_rates.csv` and `horizon_crossings.csv` |
+| Section 4.3 | Simulator check on the training seasons | `R/output/simulation/season_check.csv` |
+| Section 4.4 | 2024 selection scores | `models/output/tuning/tune_metrics.csv` |
+| Section 4.4 | 2025 locked test | `evaluation/locked_results/test/` (receipt `evaluation/locked_receipts/test.json`) |
+| Section 4.4 | 2026 description | `evaluation/locked_results/transfer/` (receipt `evaluation/locked_receipts/transfer.json`) |
+| Section 4.4 | Expected gain from leaving out one season at a time (0.025) | `R/output/sensitivity/season_cv.csv` |
+| Section 4.5 | Pit-wall guide, frozen window | `evaluation/locked_results/test/crossings.csv`; ranges in `data/derived/frozen/crossing_intervals.csv` |
+| Section 4.6 | Simulation | `R/11_simulate.R`; `R/output/simulation/scenario_grid.csv` |
+| Section 5 | Deleted laps, missing outcomes, extreme predictions | `analysis/sensitivity/output/exclusion_reasons_by_split.csv`, `missing_h3_by_split.csv`, `feature_support.csv` and `extreme_predictions.csv` |
+| Section 6 | Rules for AI sessions | `CLAUDE.md` and `CONTRIBUTING.md` |
+| Section 6 | Commit and pull request counts | `git log` on the main branch |
+| Section 6 | Early look at 2025 by a prototype | Decision D-011 |
+| Section 6 | Scope decisions of November 19, 2026 | `README.md` |
+
+Table: The file behind each number in the main text.
 
 **Raw data.** The raw F1 Pit Wall snapshot (November 12, 2026 export) is not in the
 repository and must never be committed. Its SHA-256 hashes are, so a local copy can be

@@ -138,10 +138,10 @@ against 0.422).^[`models/output/tuning/teammate_sensitivity.csv`.]
 errors in brackets:^[`models/output/coefficients.csv`.]
 
 - shift for a two-to-three-lap delay: 1.00 (0.31);
-- tyre-age difference: −0.26 (0.16);
+- tyre-age difference: -0.26 (0.16);
 - cars between: 0.43 (0.14);
-- recent pace difference: −0.57 (0.16), so a slower chaser has a lower chance;
-- track temperature: −0.20 (0.15);
+- recent pace difference: -0.57 (0.16), so a slower chaser has a lower chance;
+- track temperature: -0.20 (0.15);
 - pit-lane median, rejoin traffic and overtaking difficulty: each within one standard
   error of zero;
 - race SD: 0.50.
@@ -164,12 +164,12 @@ than about 3 s behind has a chance below 15%. The bootstrap ranges are
 wide:^[`R/output/training_runs/common_h3/crossing_intervals.csv`. The one-lap 50%
 crossing was found in 908 of 1,000 refits.]
 
-| Chance falls below | Rival waits 1 lap | Rival waits 2–3 laps |
+| Chance falls below | Rival waits 1 lap | Rival waits 2 or 3 laps |
 | --- | --- | --- |
 | 50% | 0.85 s (0.41 to 1.55) | 1.28 s (0.54 to 2.17) |
 | 25% | 1.87 s (1.21 to 2.64) | 2.63 s (1.66 to 4.66) |
 
-Table: Gaps at which the chance falls below 50% and 25%, median pair, with 95% bootstrap ranges.
+Table: Gaps at which the chance falls below 50% and 25%, plain pair, with 95% bootstrap ranges.
 
 **For a typical pair the window is wider.** Two thirds of training pairs that start 4
 to 6 s apart have at least one car between them (1.3 on average), and a car between
@@ -178,7 +178,7 @@ raises the chance (see below). Averaging the same fitted model over the real 201
 crossings:^[`R/output/sensitivity/averaged_crossings.csv` and
 `averaged_window.csv`, 1,000 whole-race refits.]
 
-| Chance falls below | Rival waits 1 lap | Rival waits 2–3 laps |
+| Chance falls below | Rival waits 1 lap | Rival waits 2 or 3 laps |
 | --- | --- | --- |
 | 50% | 0.91 s (0.39 to 1.42) | 1.43 s (0.73 to 2.04) |
 | 25% | 2.08 s (1.52 to 2.62) | 3.29 s (2.29 to 4.90) |
@@ -186,19 +186,19 @@ crossings:^[`R/output/sensitivity/averaged_crossings.csv` and
 Table: The same crossings averaged over the real training pairs.
 
 At a 3 s gap the averaged chance is 16% (10% to 21%) for a one-lap delay and 27% (19%
-to 37%) for two or three laps, instead of 13% and 22%. The median-profile curve stays
+to 37%) for two or three laps, instead of 13% and 22%. The plain-pair curve stays
 the reference, because the frozen model and the locked test were defined on it. The
 averaged curve is the better guide to an average undercut.
 
-![The window at the median profile (dashed) and averaged over the real 2018 to 2023 pairs of each delay group (solid, with its pointwise 95% bootstrap band). Final model, common-lap outcome, fitted on the training seasons.](../R/output/figures/averaged_window.png)
+![The window for the plain pair (dashed) and averaged over the real 2018 to 2023 pairs of each delay group (solid, with its pointwise 95% bootstrap band). Final model, common-lap outcome, fitted on the training seasons.](../R/output/figures/averaged_window.png)
 
 **What shifts the window.** Two decision-time features move it clearly (common lap,
-other features at the median profile):^[`analysis/sensitivity/output/condition_shifts.csv`.]
+other features as in the plain pair):^[`analysis/sensitivity/output/condition_shifts.csv`.]
 
 - *Recent pace.* If the chaser has been 0.5 s a lap slower than the rival over the
   last three laps, the 25% crossing for a one-lap delay moves in from 1.87 s to 1.31 s.
-  If it has been 0.5 s faster, the crossing moves out to 2.57 s (coefficient −0.61 per
-  standard deviation, z = −3.8).
+  If it has been 0.5 s faster, the crossing moves out to 2.57 s (coefficient -0.61 per
+  standard deviation, z = -3.8).
 - *Cars between.* One car between the two drivers moves it out to 2.20 s, and two cars
   to 2.61 s (+0.39 per standard deviation, z = 2.7).
 
@@ -226,7 +226,7 @@ ahead at five laps). Refitting the final model on each outcome over the same pai
 gives these 25% crossings:^[`analysis/sensitivity/output/horizon_crossings.csv`, which
 also has the bootstrap ranges, and `horizon_rates.csv`.]
 
-| Outcome judged | Rival waits 1 lap | Rival waits 2–3 laps |
+| Outcome judged | Rival waits 1 lap | Rival waits 2 or 3 laps |
 | --- | --- | --- |
 | At the later out-lap | 2.08 s | 2.71 s |
 | Three laps later (primary) | 1.77 s | 2.50 s |
@@ -240,7 +240,7 @@ crossings move more, because few pairs start within 1 s. Only training seasons a
 used here; the held-out seasons were scored on three laps and are not rescored on
 another horizon.
 
-![The window at the median profile for outcomes judged at the later out-lap (dotted), through three more laps (solid, the primary outcome) and through five (dashed), final model refitted on the same 434 training pairs.](../R/output/figures/horizon_window.png)
+![The window for the plain pair for outcomes judged at the later out-lap (dotted), through three more laps (solid, the primary outcome) and through five (dashed), final model refitted on the same 434 training pairs.](../R/output/figures/horizon_window.png)
 
 **Observed rates agree with the curve.** One-lap undercuts kept the place in 56% of
 pairs that started within 1 s, 31% at 1 to 2 s, 24% at 2 to 3 s and 7% to 12% beyond
@@ -253,8 +253,8 @@ gives the rate for rivals on the same stop cycle.
 **How much the extra terms should help.** Leaving out one training season at a time
 and predicting it from the other five gives an honest expectation for a new season.
 Against the gap-only curve, the final model's log loss is 0.025 lower for the primary
-outcome (difference −0.025, race-bootstrap 95% interval −0.057 to +0.006) and 0.014
-lower at the common lap (−0.043 to +0.015). It is ahead in five of the six seasons on
+outcome (difference -0.025, race-bootstrap 95% interval -0.057 to +0.006) and 0.014
+lower at the common lap (-0.043 to +0.015). It is ahead in five of the six seasons on
 the primary outcome. About a third of that gain comes from the delay terms (0.009),
 half from recent pace and track temperature (0.012), and 0.004 from the circuit and
 traffic terms.^[`R/output/sensitivity/season_cv.csv` and
@@ -285,10 +285,10 @@ Receipt: `evaluation/locked_receipts/test.json`.]
 Table: Scores on the 2025 locked test.
 
 **The final model is not clearly better than the gap-only curve on 2025.** Its log
-loss is 0.028 lower for the primary outcome (race-bootstrap 95% interval −0.078 to
-+0.020, 2,000 resamples) and 0.015 lower at the common lap (−0.071 to +0.033). Both
+loss is 0.028 lower for the primary outcome (race-bootstrap 95% interval -0.078 to
++0.020, 2,000 resamples) and 0.015 lower at the common lap (-0.071 to +0.033). Both
 intervals include zero. Brier scores are essentially equal: the differences are
-−0.002 (−0.021 to +0.018) and +0.002 (−0.019 to
+-0.002 (-0.021 to +0.018) and +0.002 (-0.019 to
 +0.021).^[`evaluation/locked_results/test/metric_intervals.csv`.] With 114 pairs from
 19 races, the test cannot separate the two models. The gain seen on 2024 points the
 same way but is not confirmed. Its size is what the training seasons predicted: the
@@ -302,7 +302,7 @@ this size could not have confirmed a gain that small.
 establish it.** Of 114 pairs, 19 kept the place (16.7%, 95% Wilson interval 10.9% to
 24.6%). Both mean predictions, 23.4% for the final model and 22.6% for the gap-only
 curve, sit inside that interval. The final model expected about 26.7 successes
-against 19 observed, z about −1.7 before allowing for pairs in the same race, so the
+against 19 observed, z about -1.7 before allowing for pairs in the same race, so the
 over-prediction is suggestive, not established. It is largest among the 23 pairs the
 final model gave about 45% or more: they kept the place in 39% of cases against a
 predicted 55%. In the lowest bin the final model predicted 8.5%, and 2 of 61 pairs
@@ -327,9 +327,9 @@ refit.^[`evaluation/locked_results/transfer/`; receipt
 are missing and are dropped, not counted as failures.
 
 On the primary outcome the final model's log loss is 0.382 against 0.401 for the
-gap-only curve, a difference of −0.019 (95% race-bootstrap interval −0.148 to
+gap-only curve, a difference of -0.019 (95% race-bootstrap interval -0.148 to
 +0.224). Its Brier score is 0.114 against 0.127. At the common lap the log losses are
-0.389 and 0.394 (difference −0.005, interval −0.133 to +0.214). The final model is
+0.389 and 0.394 (difference -0.005, interval -0.133 to +0.214). The final model is
 again slightly ahead and again not clearly better.
 
 In 2026, 7 of 44 pairs kept the place (15.9%, 95% Wilson interval 7.9% to 29.4%). The
@@ -340,8 +340,8 @@ common lap the predictions are 18.4% and 23.2% against 6 of 36 (16.7%).
 One pair moves the score. The final model gave it 97.8%, and it did not keep the
 place.^[`evaluation/locked_results/transfer/calibration.csv`, bin 5.] That pair alone
 adds 0.087 to the final model's log loss of 0.382, which is why the interval on the
-difference is so wide. Its tyre-age difference was −33 laps (11 against 44), outside
-the training range of −25 to +24.^[`analysis/sensitivity/output/feature_support.csv`
+difference is so wide. Its tyre-age difference was -33 laps (11 against 44), outside
+the training range of -25 to +24.^[`analysis/sensitivity/output/feature_support.csv`
 and `extreme_predictions.csv`, features only.]
 
 Because nothing was refitted, the 2026 window is the frozen one in section 4.5. In 2026
@@ -387,7 +387,7 @@ are:^[`analysis/extensions/defender/results/train/matched_overlap.csv`.]
 
 | One-lap undercut against | Undercut kept the place | Other group | Shared strata | Matched pairs per group |
 | --- | --- | --- | --- | --- |
-| Rival waits 2–3 laps | 17% | 30% | 53 | 104 |
+| Rival waits 2 or 3 laps | 17% | 30% | 53 | 104 |
 | Both stop on the same lap | 17% | 13% | 43 | 74 |
 | Leader stops first | 20% | 10% | 69 | 126 |
 
@@ -491,25 +491,25 @@ difference:^[`R/output/extensions/car_driver/cv_scores.csv`.]
 
 | Added to the final model | 3-lap outcome (473 pairs) | Common lap (449 pairs) |
 | --- | --- | --- |
-| Car race pace, last 5 races | −0.005 (−0.014 to +0.005) | −0.010 (−0.028 to +0.007) |
-| Car grid position, last 5 races | −0.004 (−0.012 to +0.004) | −0.005 (−0.015 to +0.004) |
-| Constructor standings | −0.002 (−0.007 to +0.003) | −0.004 (−0.012 to +0.004) |
-| Driver against teammate, pace | −0.001 (−0.011 to +0.007) | −0.001 (−0.008 to +0.008) |
-| Driver against teammate, grid | 0.000 (−0.004 to +0.004) | 0.000 (−0.003 to +0.005) |
-| Car pace and driver pace together | −0.007 (−0.021 to +0.006) | −0.010 (−0.031 to +0.009) |
+| Car race pace, last 5 races | -0.005 (-0.014 to +0.005) | -0.010 (-0.028 to +0.007) |
+| Car grid position, last 5 races | -0.004 (-0.012 to +0.004) | -0.005 (-0.015 to +0.004) |
+| Constructor standings | -0.002 (-0.007 to +0.003) | -0.004 (-0.012 to +0.004) |
+| Driver against teammate, pace | -0.001 (-0.011 to +0.007) | -0.001 (-0.008 to +0.008) |
+| Driver against teammate, grid | 0.000 (-0.004 to +0.004) | 0.000 (-0.003 to +0.005) |
+| Car pace and driver pace together | -0.007 (-0.021 to +0.006) | -0.010 (-0.031 to +0.009) |
 
 Table: Season cross-validation of car and driver measures (negative is better).
 
 Race-pace measures beat grid position and standings, and resetting at 2022 makes no
-practical difference. Fitted on all training pairs, the car-pace coefficient is −0.35
-per standard deviation (0.66%) at the common lap (z = −2.6) and −0.22 on the 3-lap
-outcome (z = −1.6), and it lowers the estimated race-to-race SD from 0.61 to 0.43,
+practical difference. Fitted on all training pairs, the car-pace coefficient is -0.35
+per standard deviation (0.66%) at the common lap (z = -2.6) and -0.22 on the 3-lap
+outcome (z = -1.6), and it lowers the estimated race-to-race SD from 0.61 to 0.43,
 so part of what looked like a race effect was the car.^[`R/output/extensions/car_driver/coefficients.csv`.]
 At the training medians, a car 0.5% faster moves the common-lap 25% point from 1.83 s
 to 2.11 s for a one-lap response and from 2.65 s to 3.22 s for two or three laps; a
 car 0.5% slower moves them to 1.56 s and 2.24 s.^[`R/output/extensions/car_driver/crossings.csv`.]
-Observed common-lap rates were 33% (38 of 115, Wilson 25–42%) with the faster car,
-21% (43 of 202) when matched and 16% (21 of 128, 11–24%) with the slower
+Observed common-lap rates were 33% (38 of 115, Wilson 25 to 42%) with the faster car,
+21% (43 of 202) when matched and 16% (21 of 128, 11 to 24%) with the slower
 one.^[`R/output/extensions/car_driver/observed_by_band.csv`.] For drivers the raw
 rates are 28% when the chaser had beaten their own teammate by more than 0.2% and
 about 20% otherwise, but the term barely improves forecasts, on its own or beside
@@ -533,14 +533,14 @@ teams chose to run.
 - **Small held-out seasons.** 2024 has 139 scored pairs in 18 races and was used to
   choose the model. 2025 has 114 scored pairs in 19 races. Its observed 16.7% has a 95%
   Wilson interval of 10.9% to 24.6%, and the over-prediction (about 26.7 expected
-  successes against 19, z about −1.7 before allowing for races) is suggestive, not
+  successes against 19, z about -1.7 before allowing for races) is suggestive, not
   established. The partial 2026 season has 44 scored pairs in 12 races (7.9% to
   29.4%). The 2025 log-loss interval has a half-width of about 0.05, so it could not
   have confirmed a gain of the size the training seasons predict (about 0.025,
   Appendix A.3).
 - **Model size.** The final model has 13 fixed effects for 108 training successes,
   more than the proposal's target of about ten. Track temperature entered on a 2024
-  gain inside the noise. Its sign (hotter track, lower chance; z = −1.3 in training)
+  gain inside the noise. Its sign (hotter track, lower chance; z = -1.3 in training)
   runs against the usual tyre warm-up story, so it is a predictive term, not an
   effect.
 - **Lap-boundary outcomes.** Passes and re-passes within a lap are invisible.
@@ -575,8 +575,8 @@ teams chose to run.
   matters.
 - **Extrapolation.** Linear terms are not capped. The two most confident held-out
   predictions both failed: 81% in 2025 and 97.8% in 2026.^[Bin 5 of each season's
-  `calibration.csv`.] The 2026 pair's tyre-age difference of −33 laps is 10.6 training
-  standard deviations from the mean and outside the training range of −25 to
+  `calibration.csv`.] The 2026 pair's tyre-age difference of -33 laps is 10.6 training
+  standard deviations from the mean and outside the training range of -25 to
   +24.^[`analysis/sensitivity/output/feature_support.csv`.] Future work should clip
   features to the training range.
 - **Holdout exposure.** An earlier prototype computed 2025 scores before the model
