@@ -91,6 +91,29 @@ difference.^[Extension 2; Appendix A.5.]
 better than those on the hardest, but the difference is much smaller than its
 uncertainty, so we draw no conclusion from it (Appendix A.5).
 
+**Car and driver strength.** A study of race results from 2014 to 2021 put about 88%
+of the variation in finishing order down to the car and the rest to the
+driver.^[van Kesteren and Bergkamp (2023), *Journal of Quantitative Analysis in
+Sports* 19(4), 273–293; finishers only, rank-ordered logit model.] An undercut is a
+narrower contest. The two cars are already within 6 s of each other on track, and
+their cars are closer than two teams picked at random: over the previous five races
+their race pace differed by a median of 0.36%, against 0.88% for any two teams in the
+same race.^[`R/output/extensions/car_driver/context.csv`.] We measured each car by
+its team's race pace over its previous five races and each driver against their own
+teammate, using only races run before the one in question (extension 8).
+
+The car still shows. When the chaser's car had been more than 0.3% faster (about 0.3 s
+a lap), 33% of undercuts held, against 21% for evenly matched cars and 16% when the
+chaser's car was the slower one. Added to the final model, a car 0.5% faster moves
+the point where a one-lap undercut falls below one in four from 1.83 s to 2.11 s, and a
+car 0.5% slower moves it to 1.56 s. The gain in forecasting a season the model has
+not seen is small, though, and within the noise, because the lap times of the race
+itself already carry much of the same information. The driver, measured against the
+teammate, adds little we can detect once the car is known.^[Extension 8;
+Appendix A.5.]
+
+![Car strength and the undercut, training races 2018 to 2023, judged at the common lap and the three laps after it. Left: observed share of undercuts that held, by how the chaser's car compared with the rival's over the previous five races, with 95% Wilson intervals. Right: the final model plus the car's race-pace gap, at the training medians, when the rival answers after one lap. Model-based, not tested on held-out seasons.](../R/output/figures/car_driver.png)
+
 ## Do the results make sense?
 
 ::: {custom-style="Takeaway"}

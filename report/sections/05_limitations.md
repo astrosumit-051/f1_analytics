@@ -47,3 +47,5 @@ checked and how an earlier prototype's early look at 2025 was handled.
 4. Clip every feature to the range seen in training, so that extreme cases cannot
    produce extreme predictions.
 5. Re-test the window on a full season under the 2026 rules before using it there.
+6. Test the car race-pace term (extension 8) on a season it has not seen before adding
+   it to the model. On the training seasons it helps a little, within the noise.

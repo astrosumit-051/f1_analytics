@@ -132,6 +132,20 @@ fread(file.path(R_OUT, "extensions", "execution", "tolerance.csv"))[gap_sec %in%
 fread(file.path(R_OUT, "extensions", "tyre_choice", "crossings.csv")) |> show(2)
 ```
 
+**Extension 8: car and driver strength.** Each measure uses only earlier races and
+enters as chaser minus leader. `R/13_car_driver.R` builds them from the raw laps (step 6b
+of `run_all.R`); here we read its saved tables. Leave-one-season-out log loss of the
+final model plus each measure, and the paired difference from the final model:
+
+```{r car-driver}
+cd <- file.path(R_OUT, "extensions", "car_driver")
+fread(file.path(cd, "cv_scores.csv"))[, .(outcome, model, log_loss, minus_final_v1, diff_lo, diff_hi)] |> show(4)
+fread(file.path(cd, "crossings.csv"))[outcome == "success_common_h3" & threshold == 0.25,
+  .(scenario, delay_group, crossing_gap_sec, p_at_2s)] |> show(2)
+fread(file.path(cd, "observed_by_band.csv"))[outcome == "success_h3" & band != "missing",
+  .(measure, band, pairs, successes, rate, wilson_lo, wilson_hi)] |> show(3)
+```
+
 # Held-out seasons
 
 **2024 (model choice).** The candidate terms enter only if they lower both log loss and

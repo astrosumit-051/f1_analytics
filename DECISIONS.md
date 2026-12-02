@@ -328,3 +328,31 @@ add a new one that says which entry it supersedes, and change the old one's stat
   1.29-2.71 s to 1.21-2.64 s, and the 500-cycle count at 1 s from 234 to 262).
 - Affects: `report/` (sections 2, 4, 6, Appendices A and B). No model, definition,
   point estimate or held-out result changes.
+
+## D-019  Extension 8: car and driver strength, training seasons only
+- Date: 2026-12-02
+- Status: proposed
+- Decided by: Sumit (Aiden has not reviewed)
+- Issue or PR: #66
+- Decision: Add an eighth extension that measures car and driver strength from races
+  before the one predicted and asks whether it changes the undercut chance. Car
+  strength is the team's race pace over its last five races (headline: restarted at
+  the 2022 rule change), with grid position and constructor standings as
+  alternatives; driver strength is the median gap to the teammate over the last ten
+  races. Each enters as chaser minus leader. They are tested by adding each to
+  `final_v1` and leaving out one training season at a time; results are model-based
+  and from 2018-2023 only. `final_v1`, the frozen predictions, the locked results and
+  the pairs contract do not change: the measures live in the extension's own tables,
+  not in `contracts/`.
+- Why: Sumit asked whether car or driver performance matters (van Kesteren and
+  Bergkamp 2023 attribute about 88% of the variance in finishing order to the car).
+  A new term cannot get a clean held-out test now: 2025 and 2026 are spent and 2024
+  chose `final_v1`, so a second look at 2024 would be inflated by that choice. The
+  raw snapshot has no qualifying times, so grid position stands in for qualifying.
+  Car race pace improves season cross-validated log loss by 0.005 (3-lap outcome) and
+  0.010 (common lap), both within the bootstrap range of zero; driver measures add
+  little.
+- Affects: new `analysis/extensions/car_driver/`, `R/13_car_driver.R` (step 6b of
+  `R/run_all.R`), `R/verify.R`, `R/output/extensions/car_driver/`,
+  `R/output/figures/car_driver.png`, `report/` (section 4, Appendix A.5, limitations,
+  AI-use table), the R Markdown walkthrough.

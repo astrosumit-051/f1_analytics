@@ -1,0 +1,25 @@
+outcome,scenario,d_car_pace5_era,delay_group,threshold,crossing_gap_sec,status,p_at_1s,p_at_2s
+success_h3,cars equal,0.000000,d1,0.500000,0.958153,crossed,0.485370,0.209098
+success_h3,cars equal,0.000000,d1,0.250000,1.799802,crossed,0.485370,0.209098
+success_h3,cars equal,0.000000,d23,0.500000,1.335803,crossed,0.593086,0.341422
+success_h3,cars equal,0.000000,d23,0.250000,2.582181,crossed,0.593086,0.341422
+success_h3,chaser car 0.5% faster,-0.500000,d1,0.500000,1.075515,crossed,0.526051,0.237597
+success_h3,chaser car 0.5% faster,-0.500000,d1,0.250000,1.941559,crossed,0.526051,0.237597
+success_h3,chaser car 0.5% faster,-0.500000,d23,0.500000,1.488592,crossed,0.631773,0.379017
+success_h3,chaser car 0.5% faster,-0.500000,d23,0.250000,2.872404,crossed,0.631773,0.379017
+success_h3,chaser car 0.5% slower,0.500000,d1,0.500000,0.842449,crossed,0.444875,0.183144
+success_h3,chaser car 0.5% slower,0.500000,d1,0.250000,1.665536,crossed,0.444875,0.183144
+success_h3,chaser car 0.5% slower,0.500000,d23,0.500000,1.187873,crossed,0.553245,0.305668
+success_h3,chaser car 0.5% slower,0.500000,d23,0.250000,2.343291,crossed,0.553245,0.305668
+success_common_h3,cars equal,0.000000,d1,0.500000,0.799168,crossed,0.442973,0.221118
+success_common_h3,cars equal,0.000000,d1,0.250000,1.828483,crossed,0.442973,0.221118
+success_common_h3,cars equal,0.000000,d23,0.500000,1.259624,crossed,0.564147,0.341493
+success_common_h3,cars equal,0.000000,d23,0.250000,2.654977,crossed,0.564147,0.341493
+success_common_h3,chaser car 0.5% faster,-0.500000,d1,0.500000,1.026779,crossed,0.507487,0.269435
+success_common_h3,chaser car 0.5% faster,-0.500000,d1,0.250000,2.114706,crossed,0.507487,0.269435
+success_common_h3,chaser car 0.5% faster,-0.500000,d23,0.500000,1.534381,crossed,0.626540,0.402042
+success_common_h3,chaser car 0.5% faster,-0.500000,d23,0.250000,3.221833,crossed,0.626540,0.402042
+success_common_h3,chaser car 0.5% slower,0.500000,d1,0.500000,0.576931,crossed,0.380260,0.179181
+success_common_h3,chaser car 0.5% slower,0.500000,d1,0.250000,1.564911,crossed,0.380260,0.179181
+success_common_h3,chaser car 0.5% slower,0.500000,d23,0.500000,0.998959,crossed,0.499734,0.285555
+success_common_h3,chaser car 0.5% slower,0.500000,d23,0.250000,2.242458,crossed,0.499734,0.285555

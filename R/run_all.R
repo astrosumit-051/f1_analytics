@@ -36,6 +36,7 @@ step("4. Whole-race bootstrap of the window (1,000 draws per outcome)", {
 })
 step("5. Training-season sensitivity checks", { source(file.path(ROOT, "R", "06_sensitivity.R")); run_sensitivity(pairs) })
 step("6. Observed rates by gap and extensions 1 to 4", { source(file.path(ROOT, "R", "07_extensions.R")); run_extensions(pairs) })
+step("6b. Extension 8: car and driver strength (needs the raw laps)", { source(file.path(ROOT, "R", "13_car_driver.R")); run_car_driver(raw, pairs) })
 step("7. Checks that need the raw laps", { source(file.path(ROOT, "R", "08_raw_checks.R")); run_raw_checks(raw, pairs) })
 step("8. Monte Carlo simulation", { source(file.path(ROOT, "R", "11_simulate.R")); run_simulation(pairs) })
 step("9. The 2024 selection and the 2018-2024 freeze refit (reads 2024 outcomes)", {
