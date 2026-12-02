@@ -34,6 +34,7 @@ and which tool.]
 | Audit of the whole project (Nov 28) | A separate AI session reviewed the project as a grader would, using training seasons only. | Sumit accepted its fixes, which went through a pull request like any other change. |
 | Simulation | Wrote the simulator, its web page and the two print figures. | Labelled as an assumption-based illustration; an in-sample check against the training seasons. |
 | Port to R | Translated every Python step into R (`R/`), wrote the R Markdown walkthrough and a script that compares each R table with the Python one. | Every deterministic number matches the Python run, with one documented exception; the bootstrap ranges match exactly on the same random draws; the R code reads no 2025 or 2026 outcome (decision D-017). |
+| Car and driver strength (extension 8) | At Sumit's request, found and checked the 88% study, built the car and driver measures from earlier races only, and wrote the season cross-validation in Python and R. | R and Python agree on every table; only training seasons were read, and the final model was not changed. |
 | Report and slides | Drafted the text, tables, figures and formatting, including this restructure. | A script compared every number in the text with the previous version and the committed files it cites. [Sumit and Aiden: add your own read-through.] |
 
 Table: What AI tools did and how we checked it.

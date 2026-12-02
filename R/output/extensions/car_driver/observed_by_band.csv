@@ -1,0 +1,17 @@
+"outcome","measure","band","pairs","races","successes","rate","wilson_lo","wilson_hi"
+"success_h3","d_car_pace5_era","chaser car faster by more than 0.3%",120,53,37,0.308333333333333,0.232727369889163,0.395829977238007
+"success_h3","d_car_pace5_era","within 0.3%",196,70,44,0.224489795918367,0.171694685171899,0.287876914048151
+"success_h3","d_car_pace5_era","chaser car slower by more than 0.3%",151,59,25,0.165562913907285,0.114730884882453,0.232989029607905
+"success_h3","d_car_pace5_era","missing",6,NA,NA,NA,NA,NA
+"success_h3","d_drv_tm_pace10","chaser beats teammate by 0.2% more",139,68,40,0.287769784172662,0.219015562712233,0.367939089759768
+"success_h3","d_drv_tm_pace10","within 0.2%",158,66,29,0.183544303797468,0.130944209218478,0.251167143900311
+"success_h3","d_drv_tm_pace10","chaser 0.2% worse against teammate",145,67,29,0.2,0.143017144565792,0.272468294173377
+"success_h3","d_drv_tm_pace10","missing",31,NA,NA,NA,NA,NA
+"success_common_h3","d_car_pace5_era","chaser car faster by more than 0.3%",112,52,38,0.339285714285714,0.258231113672582,0.430999319313221
+"success_common_h3","d_car_pace5_era","within 0.3%",189,69,41,0.216931216931217,0.164126058275398,0.281014003128672
+"success_common_h3","d_car_pace5_era","chaser car slower by more than 0.3%",142,57,22,0.154929577464789,0.104594740836862,0.223442699322819
+"success_common_h3","d_car_pace5_era","missing",6,NA,NA,NA,NA,NA
+"success_common_h3","d_drv_tm_pace10","chaser beats teammate by 0.2% more",131,65,37,0.282442748091603,0.21240296867475,0.364878377147858
+"success_common_h3","d_drv_tm_pace10","within 0.2%",150,61,28,0.186666666666667,0.132424154833192,0.256557198304137
+"success_common_h3","d_drv_tm_pace10","chaser 0.2% worse against teammate",137,66,28,0.204379562043796,0.145359314997661,0.27952593769543
+"success_common_h3","d_drv_tm_pace10","missing",31,NA,NA,NA,NA,NA

@@ -463,6 +463,63 @@ runs the Python simulator, whose 500-race counts differ from R's only by random 
 Because the simulator is built from the fitted window, they show what the window means
 over many races and in one race; they add no evidence for it.
 
+**8. Car and driver strength (model-based, training seasons).** Every measure uses only
+races before the one predicted, from the 2018 to 2023 race results and lap
+times, and enters a pair as chaser minus leader, so a negative value means the
+chaser's side has been faster.^[`R/13_car_driver.R`, a translation of
+`analysis/extensions/car_driver/`. Tables in `R/output/extensions/car_driver/`.]
+
+- *Car race pace* (`car_pace5_era`, the headline measure): the team's better driver's
+  median clean lap (green, accurate, not deleted, no pit lap, dry tyres, within 107%
+  of that driver's race median, at least 10 laps) as a percentage slower than the
+  race's fastest driver, averaged over the team's last five races. It carries over
+  from the previous season and restarts at the 2022 rule change; a version that does
+  not restart is reported beside it.
+- *Car grid position* (`car_grid5`): the team's mean grid slot over its last five
+  races. It stands in for qualifying, which the raw snapshot does not have, so grid
+  penalties add noise.
+- *Constructor standings* (`champ_rank`): rank on race points earlier in the season;
+  in a season's first race, the previous season's final rank.
+- *Driver against teammate* (`drv_tm_pace10`, `drv_tm_grid10`): the driver's median
+  gap to the teammate over their last 10 races (at least 3), in clean-lap pace or grid
+  slots. A good driver in a slow car shows up here and not in the car measures.
+
+Each measure was added in turn to the final model and scored by leaving out one
+training season at a time. Pooled log loss on the held-out seasons, minus the final
+model's, with 95% whole-race bootstrap ranges of the paired
+difference:^[`R/output/extensions/car_driver/cv_scores.csv`.]
+
+| Added to the final model | 3-lap outcome (473 pairs) | Common lap (449 pairs) |
+| --- | --- | --- |
+| Car race pace, last 5 races | −0.005 (−0.016 to +0.006) | −0.009 (−0.027 to +0.008) |
+| Car grid position, last 5 races | −0.004 (−0.012 to +0.004) | −0.005 (−0.015 to +0.004) |
+| Constructor standings | −0.002 (−0.007 to +0.003) | −0.004 (−0.012 to +0.004) |
+| Driver against teammate, pace | 0.000 (−0.009 to +0.009) | 0.000 (−0.008 to +0.008) |
+| Driver against teammate, grid | 0.000 (−0.004 to +0.004) | 0.000 (−0.003 to +0.005) |
+| Car pace and driver pace together | −0.006 (−0.020 to +0.008) | −0.010 (−0.030 to +0.010) |
+
+Table: Season cross-validation of car and driver measures (negative is better).
+
+Race-pace measures beat grid position and standings, and resetting at 2022 makes no
+practical difference. Fitted on all training pairs, the car-pace coefficient is −0.36
+per standard deviation (0.67%) at the common lap (z = −2.6) and −0.24 on the 3-lap
+outcome (z = −1.8), and it lowers the estimated race-to-race SD from 0.61 to 0.44,
+so part of what looked like a race effect was the car.^[`R/output/extensions/car_driver/coefficients.csv`.]
+At the training medians, a car 0.5% faster moves the common-lap 25% point from 1.83 s
+to 2.12 s for a one-lap response and from 2.67 s to 3.23 s for two or three laps; a
+car 0.5% slower moves them to 1.57 s and 2.26 s.^[`R/output/extensions/car_driver/crossings.csv`.]
+Observed common-lap rates were 34% (38 of 112, Wilson 26–43%) with the faster car,
+22% (41 of 189) when matched and 15% (22 of 142, 11–22%) with the slower
+one.^[`R/output/extensions/car_driver/observed_by_band.csv`.] For drivers the raw
+rates are 28% when the chaser had beaten their own teammate by more than 0.2% and
+19–20% otherwise, but the term does not improve forecasts on its own.
+
+These results are not tested on held-out seasons. The final model was frozen before
+2025 and 2026 were scored, and both seasons are spent; 2024 already chose the final
+model, so a second look there would be inflated by that choice. The final model is
+unchanged. As with the other features, these are associations within the cycles
+teams chose to run.
+
 ## A.6 Technical limitations {-}
 
 - **Chosen, not assigned.** Every observed undercut was chosen by a team that expected

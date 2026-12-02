@@ -36,6 +36,7 @@ figures live, and reads the 1,000-draw bootstrap results from `R/output/` (set
 | `05_bootstrap.R` | Whole-race bootstrap of the window and out-of-bag scores; the window grid the Shiny app in `demo/` reads (`output/app/`) | `evaluation/bootstrap.py` |
 | `06_sensitivity.R` | Averaged window, horizons, season cross-validation, condition shifts, feature support | `analysis/sensitivity/window_checks.py` |
 | `07_extensions.R` | Observed rates by gap, extensions 1 to 4 | `figures/stats.py`, `figures/plot_windows.py`, `analysis/extensions/*` |
+| `13_car_driver.R` | Extension 8: car and driver strength from earlier races, season cross-validation, window shift, observed rates (run by step 6b of `run_all.R`) | `analysis/extensions/car_driver/` |
 | `08_raw_checks.R` | Exclusion reasons, missing outcomes, traffic proxy, no-response rate | `analysis/sensitivity/raw_checks.py` |
 | `09_tune_freeze.R` | The 2024 selection rule and the 2018-2024 refit | `models/tune.py`, `models/freeze.py` |
 | `10_locked.R` | Hash check of the saved 2025 and 2026 results; frozen-prediction check | (reads `evaluation/locked_results/`) |
