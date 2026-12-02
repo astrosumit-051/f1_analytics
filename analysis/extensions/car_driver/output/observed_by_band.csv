@@ -1,17 +1,17 @@
 outcome,measure,band,pairs,races,successes,rate,wilson_lo,wilson_hi
-success_h3,d_car_pace5_era,chaser car faster by more than 0.3%,120,53.000000,37.000000,0.308333,0.232727,0.395830
-success_h3,d_car_pace5_era,within 0.3%,196,70.000000,44.000000,0.224490,0.171695,0.287877
-success_h3,d_car_pace5_era,chaser car slower by more than 0.3%,151,59.000000,25.000000,0.165563,0.114731,0.232989
-success_h3,d_car_pace5_era,missing,6,,,,,
-success_h3,d_drv_tm_pace10,chaser beats teammate by 0.2% more,139,68.000000,40.000000,0.287770,0.219016,0.367939
-success_h3,d_drv_tm_pace10,within 0.2%,158,66.000000,29.000000,0.183544,0.130944,0.251167
-success_h3,d_drv_tm_pace10,chaser 0.2% worse against teammate,145,67.000000,29.000000,0.200000,0.143017,0.272468
-success_h3,d_drv_tm_pace10,missing,31,,,,,
-success_common_h3,d_car_pace5_era,chaser car faster by more than 0.3%,112,52.000000,38.000000,0.339286,0.258231,0.430999
-success_common_h3,d_car_pace5_era,within 0.3%,189,69.000000,41.000000,0.216931,0.164126,0.281014
-success_common_h3,d_car_pace5_era,chaser car slower by more than 0.3%,142,57.000000,22.000000,0.154930,0.104595,0.223443
-success_common_h3,d_car_pace5_era,missing,6,,,,,
-success_common_h3,d_drv_tm_pace10,chaser beats teammate by 0.2% more,131,65.000000,37.000000,0.282443,0.212403,0.364878
-success_common_h3,d_drv_tm_pace10,within 0.2%,150,61.000000,28.000000,0.186667,0.132424,0.256557
-success_common_h3,d_drv_tm_pace10,chaser 0.2% worse against teammate,137,66.000000,28.000000,0.204380,0.145359,0.279526
-success_common_h3,d_drv_tm_pace10,missing,31,,,,,
+success_h3,d_car_pace5_era,chaser car faster by more than 0.3%,123,54.000000,37.000000,0.300813,0.226807,0.386884
+success_h3,d_car_pace5_era,within 0.3%,210,74.000000,46.000000,0.219048,0.168430,0.279759
+success_h3,d_car_pace5_era,chaser car slower by more than 0.3%,136,56.000000,24.000000,0.176471,0.121552,0.249164
+success_h3,d_car_pace5_era,missing,4,,,,,
+success_h3,d_drv_tm_pace10,chaser beats teammate by 0.2% more,147,73.000000,42.000000,0.285714,0.218873,0.363470
+success_h3,d_drv_tm_pace10,within 0.2%,156,69.000000,30.000000,0.192308,0.138159,0.261246
+success_h3,d_drv_tm_pace10,chaser 0.2% worse against teammate,147,69.000000,29.000000,0.197279,0.141017,0.268960
+success_h3,d_drv_tm_pace10,missing,23,,,,,
+success_common_h3,d_car_pace5_era,chaser car faster by more than 0.3%,115,53.000000,38.000000,0.330435,0.251171,0.420661
+success_common_h3,d_car_pace5_era,within 0.3%,202,73.000000,43.000000,0.212871,0.162054,0.274405
+success_common_h3,d_car_pace5_era,chaser car slower by more than 0.3%,128,54.000000,21.000000,0.164062,0.109883,0.237818
+success_common_h3,d_car_pace5_era,missing,4,,,,,
+success_common_h3,d_drv_tm_pace10,chaser beats teammate by 0.2% more,139,70.000000,39.000000,0.280576,0.212563,0.360391
+success_common_h3,d_drv_tm_pace10,within 0.2%,148,64.000000,29.000000,0.195946,0.140037,0.267239
+success_common_h3,d_drv_tm_pace10,chaser 0.2% worse against teammate,139,68.000000,28.000000,0.201439,0.143207,0.275729
+success_common_h3,d_drv_tm_pace10,missing,23,,,,,

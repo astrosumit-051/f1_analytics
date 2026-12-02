@@ -1,25 +1,25 @@
 outcome,scenario,d_car_pace5_era,delay_group,threshold,crossing_gap_sec,status,p_at_1s,p_at_2s
-success_h3,cars equal,0.000000,d1,0.500000,0.963456,crossed,0.487170,0.209625
-success_h3,cars equal,0.000000,d1,0.250000,1.802978,crossed,0.487170,0.209625
-success_h3,cars equal,0.000000,d23,0.500000,1.339154,crossed,0.594319,0.341853
-success_h3,cars equal,0.000000,d23,0.250000,2.585661,crossed,0.594319,0.341853
-success_h3,chaser car 0.5% faster,-0.500000,d1,0.500000,1.089239,crossed,0.530899,0.240416
-success_h3,chaser car 0.5% faster,-0.500000,d1,0.250000,1.955270,crossed,0.530899,0.240416
-success_h3,chaser car 0.5% faster,-0.500000,d23,0.500000,1.503167,crossed,0.635809,0.382359
-success_h3,chaser car 0.5% faster,-0.500000,d23,0.250000,2.902497,crossed,0.635809,0.382359
-success_h3,chaser car 0.5% slower,0.500000,d1,0.500000,0.839573,crossed,0.443632,0.181774
-success_h3,chaser car 0.5% slower,0.500000,d1,0.250000,1.658967,crossed,0.443632,0.181774
-success_h3,chaser car 0.5% slower,0.500000,d23,0.500000,1.180801,crossed,0.551480,0.303472
-success_h3,chaser car 0.5% slower,0.500000,d23,0.250000,2.329054,crossed,0.551480,0.303472
-success_common_h3,cars equal,0.000000,d1,0.500000,0.807790,crossed,0.445200,0.222084
-success_common_h3,cars equal,0.000000,d1,0.250000,1.834871,crossed,0.445200,0.222084
-success_common_h3,cars equal,0.000000,d23,0.500000,1.272969,crossed,0.567760,0.343595
-success_common_h3,cars equal,0.000000,d23,0.250000,2.668480,crossed,0.567760,0.343595
-success_common_h3,chaser car 0.5% faster,-0.500000,d1,0.500000,1.032554,crossed,0.509137,0.270079
-success_common_h3,chaser car 0.5% faster,-0.500000,d1,0.250000,2.118320,crossed,0.509137,0.270079
-success_common_h3,chaser car 0.5% faster,-0.500000,d23,0.500000,1.544322,crossed,0.629420,0.403707
-success_common_h3,chaser car 0.5% faster,-0.500000,d23,0.250000,3.234491,crossed,0.629420,0.403707
-success_common_h3,chaser car 0.5% slower,0.500000,d1,0.500000,0.588283,crossed,0.382961,0.180345
-success_common_h3,chaser car 0.5% slower,0.500000,d1,0.250000,1.573736,crossed,0.382961,0.180345
-success_common_h3,chaser car 0.5% slower,0.500000,d23,0.500000,1.015831,crossed,0.504013,0.287955
-success_common_h3,chaser car 0.5% slower,0.500000,d23,0.250000,2.257705,crossed,0.504013,0.287955
+success_h3,cars equal,0.000000,d1,0.500000,0.958153,crossed,0.485370,0.209098
+success_h3,cars equal,0.000000,d1,0.250000,1.799802,crossed,0.485370,0.209098
+success_h3,cars equal,0.000000,d23,0.500000,1.335803,crossed,0.593086,0.341422
+success_h3,cars equal,0.000000,d23,0.250000,2.582181,crossed,0.593086,0.341422
+success_h3,chaser car 0.5% faster,-0.500000,d1,0.500000,1.075515,crossed,0.526051,0.237597
+success_h3,chaser car 0.5% faster,-0.500000,d1,0.250000,1.941559,crossed,0.526051,0.237597
+success_h3,chaser car 0.5% faster,-0.500000,d23,0.500000,1.488592,crossed,0.631773,0.379017
+success_h3,chaser car 0.5% faster,-0.500000,d23,0.250000,2.872404,crossed,0.631773,0.379017
+success_h3,chaser car 0.5% slower,0.500000,d1,0.500000,0.842449,crossed,0.444875,0.183144
+success_h3,chaser car 0.5% slower,0.500000,d1,0.250000,1.665536,crossed,0.444875,0.183144
+success_h3,chaser car 0.5% slower,0.500000,d23,0.500000,1.187873,crossed,0.553245,0.305668
+success_h3,chaser car 0.5% slower,0.500000,d23,0.250000,2.343291,crossed,0.553245,0.305668
+success_common_h3,cars equal,0.000000,d1,0.500000,0.799168,crossed,0.442973,0.221118
+success_common_h3,cars equal,0.000000,d1,0.250000,1.828483,crossed,0.442973,0.221118
+success_common_h3,cars equal,0.000000,d23,0.500000,1.259624,crossed,0.564147,0.341493
+success_common_h3,cars equal,0.000000,d23,0.250000,2.654977,crossed,0.564147,0.341493
+success_common_h3,chaser car 0.5% faster,-0.500000,d1,0.500000,1.026779,crossed,0.507487,0.269435
+success_common_h3,chaser car 0.5% faster,-0.500000,d1,0.250000,2.114706,crossed,0.507487,0.269435
+success_common_h3,chaser car 0.5% faster,-0.500000,d23,0.500000,1.534381,crossed,0.626540,0.402042
+success_common_h3,chaser car 0.5% faster,-0.500000,d23,0.250000,3.221833,crossed,0.626540,0.402042
+success_common_h3,chaser car 0.5% slower,0.500000,d1,0.500000,0.576931,crossed,0.380260,0.179181
+success_common_h3,chaser car 0.5% slower,0.500000,d1,0.250000,1.564911,crossed,0.380260,0.179181
+success_common_h3,chaser car 0.5% slower,0.500000,d23,0.500000,0.998959,crossed,0.499734,0.285555
+success_common_h3,chaser car 0.5% slower,0.500000,d23,0.250000,2.242458,crossed,0.499734,0.285555

@@ -42,7 +42,7 @@ HERE = Path(__file__).resolve().parent
 LINEAGE = {"force_india": "aston_martin", "racing_point": "aston_martin", "sauber": "alfa",
            "toro_rosso": "alphatauri", "renault": "alpine"}
 LAST_SEASON = 2023
-DRY = ("SOFT", "MEDIUM", "HARD")
+DRY = ("SOFT", "MEDIUM", "HARD", "SUPERSOFT", "ULTRASOFT", "HYPERSOFT", "SUPERHARD")   # as pipeline/build_pairs.py
 
 
 def load_results(raw: Path) -> pd.DataFrame:

@@ -350,8 +350,8 @@ add a new one that says which entry it supersedes, and change the old one's stat
   chose `final_v1`, so a second look at 2024 would be inflated by that choice. The
   raw snapshot has no qualifying times, so grid position stands in for qualifying.
   Car race pace improves season cross-validated log loss by 0.005 (3-lap outcome) and
-  0.009 (common lap), both within the bootstrap range of zero; driver measures add
-  nothing detectable.
+  0.010 (common lap), both within the bootstrap range of zero; driver measures add
+  little.
 - Affects: new `analysis/extensions/car_driver/`, `R/13_car_driver.R` (step 6b of
   `R/run_all.R`), `R/verify.R`, `R/output/extensions/car_driver/`,
   `R/output/figures/car_driver.png`, `report/` (section 4, Appendix A.5, limitations,

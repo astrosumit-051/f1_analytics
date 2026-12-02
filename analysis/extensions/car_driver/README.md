@@ -34,10 +34,10 @@ Every measure uses only earlier races:
 | `context.csv` | median car-pace gap in undercut pairs vs any two teams in a race | descriptive |
 
 Headline (R run, `R/output/extensions/car_driver/`): car race pace lowers the
-cross-validated log loss by 0.005 on the 3-lap outcome (range −0.016 to +0.006) and by
-0.009 at the common lap (−0.027 to +0.008); grid position and standings do less; the
-driver measures add nothing detectable. Observed common-lap success: 34% when the
-chaser's car had been more than 0.3% faster, 22% when matched, 15% when slower.
+cross-validated log loss by 0.005 on the 3-lap outcome (range −0.014 to +0.005) and by
+0.010 at the common lap (−0.028 to +0.007); grid position and standings do less; the
+driver measures add little. Observed common-lap success: 33% when the chaser's car
+had been more than 0.3% faster, 21% when matched, 16% when slower.
 
 Not tested on held-out seasons: 2025 and 2026 were scored once with the frozen model,
 and 2024 chose that model. Python and R agree on every table (`Rscript R/verify.R`);

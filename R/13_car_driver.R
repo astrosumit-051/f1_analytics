@@ -48,6 +48,7 @@ CD_MEASURES <- c(CD_CAR, CD_DRIVER)
 CD_OUTCOMES <- c("success_h3", "success_common_h3")
 CD_HEADLINE <- "d_car_pace5_era"
 CD_LAST_SEASON <- 2023
+CD_DRY <- c("SOFT", "MEDIUM", "HARD", "SUPERSOFT", "ULTRASOFT", "HYPERSOFT", "SUPERHARD")   # as pipeline/build_pairs.py
 
 # ---------------------------------------------------------------- per-race inputs
 
@@ -77,7 +78,7 @@ cd_driver_pace <- function(raw) {
   laps[, event_id := sprintf("%d_%02d", year, as.integer(round))]
   ok <- laps[TrackStatus %in% "1" & IsAccurate %in% c("True", "TRUE") & !(Deleted %in% c("True", "TRUE")) &
                is.na(PitInTime_sec) & is.na(PitOutTime_sec) & !is.na(LapTime_sec) &
-               Compound %in% c("SOFT", "MEDIUM", "HARD"), .(event_id, DriverId, LapTime_sec)]
+               Compound %in% CD_DRY, .(event_id, DriverId, LapTime_sec)]
   ok[, race_median := median(LapTime_sec), by = .(event_id, DriverId)]
   ok <- ok[LapTime_sec <= 1.07 * race_median]               # drop laps lost to traffic or damage
   pace <- ok[, .(median_lap = median(LapTime_sec), clean_laps = .N), by = .(event_id, DriverId)]

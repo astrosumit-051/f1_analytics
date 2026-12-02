@@ -491,28 +491,29 @@ difference:^[`R/output/extensions/car_driver/cv_scores.csv`.]
 
 | Added to the final model | 3-lap outcome (473 pairs) | Common lap (449 pairs) |
 | --- | --- | --- |
-| Car race pace, last 5 races | −0.005 (−0.016 to +0.006) | −0.009 (−0.027 to +0.008) |
+| Car race pace, last 5 races | −0.005 (−0.014 to +0.005) | −0.010 (−0.028 to +0.007) |
 | Car grid position, last 5 races | −0.004 (−0.012 to +0.004) | −0.005 (−0.015 to +0.004) |
 | Constructor standings | −0.002 (−0.007 to +0.003) | −0.004 (−0.012 to +0.004) |
-| Driver against teammate, pace | 0.000 (−0.009 to +0.009) | 0.000 (−0.008 to +0.008) |
+| Driver against teammate, pace | −0.001 (−0.011 to +0.007) | −0.001 (−0.008 to +0.008) |
 | Driver against teammate, grid | 0.000 (−0.004 to +0.004) | 0.000 (−0.003 to +0.005) |
-| Car pace and driver pace together | −0.006 (−0.020 to +0.008) | −0.010 (−0.030 to +0.010) |
+| Car pace and driver pace together | −0.007 (−0.021 to +0.006) | −0.010 (−0.031 to +0.009) |
 
 Table: Season cross-validation of car and driver measures (negative is better).
 
 Race-pace measures beat grid position and standings, and resetting at 2022 makes no
-practical difference. Fitted on all training pairs, the car-pace coefficient is −0.36
-per standard deviation (0.67%) at the common lap (z = −2.6) and −0.24 on the 3-lap
-outcome (z = −1.8), and it lowers the estimated race-to-race SD from 0.61 to 0.44,
+practical difference. Fitted on all training pairs, the car-pace coefficient is −0.35
+per standard deviation (0.66%) at the common lap (z = −2.6) and −0.22 on the 3-lap
+outcome (z = −1.6), and it lowers the estimated race-to-race SD from 0.61 to 0.43,
 so part of what looked like a race effect was the car.^[`R/output/extensions/car_driver/coefficients.csv`.]
 At the training medians, a car 0.5% faster moves the common-lap 25% point from 1.83 s
-to 2.12 s for a one-lap response and from 2.67 s to 3.23 s for two or three laps; a
-car 0.5% slower moves them to 1.57 s and 2.26 s.^[`R/output/extensions/car_driver/crossings.csv`.]
-Observed common-lap rates were 34% (38 of 112, Wilson 26–43%) with the faster car,
-22% (41 of 189) when matched and 15% (22 of 142, 11–22%) with the slower
+to 2.11 s for a one-lap response and from 2.65 s to 3.22 s for two or three laps; a
+car 0.5% slower moves them to 1.56 s and 2.24 s.^[`R/output/extensions/car_driver/crossings.csv`.]
+Observed common-lap rates were 33% (38 of 115, Wilson 25–42%) with the faster car,
+21% (43 of 202) when matched and 16% (21 of 128, 11–24%) with the slower
 one.^[`R/output/extensions/car_driver/observed_by_band.csv`.] For drivers the raw
 rates are 28% when the chaser had beaten their own teammate by more than 0.2% and
-19–20% otherwise, but the term does not improve forecasts on its own.
+about 20% otherwise, but the term barely improves forecasts, on its own or beside
+the car.
 
 These results are not tested on held-out seasons. The final model was frozen before
 2025 and 2026 were scored, and both seasons are spent; 2024 already chose the final

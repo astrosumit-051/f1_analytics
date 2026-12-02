@@ -97,19 +97,19 @@ driver.^[van Kesteren and Bergkamp (2023), *Journal of Quantitative Analysis in
 Sports* 19(4), 273–293; finishers only, rank-ordered logit model.] An undercut is a
 narrower contest. The two cars are already within 6 s of each other on track, and
 their cars are closer than two teams picked at random: over the previous five races
-their race pace differed by a median of 0.40%, against 0.90% for any two teams in the
+their race pace differed by a median of 0.36%, against 0.88% for any two teams in the
 same race.^[`R/output/extensions/car_driver/context.csv`.] We measured each car by
 its team's race pace over its previous five races and each driver against their own
 teammate, using only races run before the one in question (extension 8).
 
 The car still shows. When the chaser's car had been more than 0.3% faster (about 0.3 s
-a lap), 34% of undercuts held, against 22% for evenly matched cars and 15% when the
+a lap), 33% of undercuts held, against 21% for evenly matched cars and 16% when the
 chaser's car was the slower one. Added to the final model, a car 0.5% faster moves
-the point where a one-lap undercut falls below one in four from 1.83 s to 2.12 s, and a
-car 0.5% slower moves it to 1.57 s. The gain in forecasting a season the model has
+the point where a one-lap undercut falls below one in four from 1.83 s to 2.11 s, and a
+car 0.5% slower moves it to 1.56 s. The gain in forecasting a season the model has
 not seen is small, though, and within the noise, because the lap times of the race
 itself already carry much of the same information. The driver, measured against the
-teammate, adds nothing we can detect once the car is known.^[Extension 8;
+teammate, adds little we can detect once the car is known.^[Extension 8;
 Appendix A.5.]
 
 ![Car strength and the undercut, training races 2018 to 2023, judged at the common lap and the three laps after it. Left: observed share of undercuts that held, by how the chaser's car compared with the rival's over the previous five races, with 95% Wilson intervals. Right: the final model plus the car's race-pace gap, at the training medians, when the rival answers after one lap. Model-based, not tested on held-out seasons.](../R/output/figures/car_driver.png)

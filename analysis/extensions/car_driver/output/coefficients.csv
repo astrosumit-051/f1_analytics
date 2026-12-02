@@ -1,21 +1,21 @@
 outcome,model,term,race_sd,estimate_per_sd,std_error,z,training_sd
 success_h3,final_v1,none,0.500279,,,,
-success_h3,final_v1 + d_car_pace5_era,d_car_pace5_era,0.382569,-0.240260,0.134202,-1.790285,0.666951
-success_h3,final_v1 + d_car_pace5,d_car_pace5,0.384453,-0.236852,0.134307,-1.763515,0.667006
+success_h3,final_v1 + d_car_pace5_era,d_car_pace5_era,0.386225,-0.218748,0.135257,-1.617283,0.651104
+success_h3,final_v1 + d_car_pace5,d_car_pace5,0.388438,-0.214980,0.135371,-1.588084,0.651106
 success_h3,final_v1 + d_car_grid5_era,d_car_grid5_era,0.419664,-0.184891,0.133442,-1.385558,4.182191
 success_h3,final_v1 + d_car_grid5,d_car_grid5,0.417850,-0.189347,0.133598,-1.417293,4.178885
 success_h3,final_v1 + d_champ_rank,d_champ_rank,0.422578,-0.141854,0.138449,-1.024593,2.772231
-success_h3,final_v1 + d_drv_tm_pace10,d_drv_tm_pace10,0.544517,-0.223549,0.135218,-1.653248,0.466017
+success_h3,final_v1 + d_drv_tm_pace10,d_drv_tm_pace10,0.560059,-0.273249,0.142984,-1.911043,0.432363
 success_h3,final_v1 + d_drv_tm_grid10,d_drv_tm_grid10,0.516235,-0.123828,0.137600,-0.899912,3.685907
-success_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_car_pace5_era,0.427619,-0.275587,0.136384,-2.020674,0.666951
-success_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_drv_tm_pace10,0.427619,-0.255378,0.135421,-1.885811,0.466017
+success_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_car_pace5_era,0.451913,-0.249089,0.137334,-1.813748,0.651104
+success_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_drv_tm_pace10,0.451913,-0.295406,0.142952,-2.066468,0.432363
 success_common_h3,final_v1,none,0.608669,,,,
-success_common_h3,final_v1 + d_car_pace5_era,d_car_pace5_era,0.442842,-0.356662,0.137334,-2.597035,0.668314
-success_common_h3,final_v1 + d_car_pace5,d_car_pace5,0.444392,-0.350462,0.137334,-2.551893,0.668320
+success_common_h3,final_v1 + d_car_pace5_era,d_car_pace5_era,0.429989,-0.352930,0.138387,-2.550316,0.655296
+success_common_h3,final_v1 + d_car_pace5,d_car_pace5,0.432176,-0.346264,0.138333,-2.503116,0.655244
 success_common_h3,final_v1 + d_car_grid5_era,d_car_grid5_era,0.517141,-0.236831,0.135654,-1.745844,4.228447
 success_common_h3,final_v1 + d_car_grid5,d_car_grid5,0.515276,-0.241108,0.135888,-1.774309,4.224732
 success_common_h3,final_v1 + d_champ_rank,d_champ_rank,0.512664,-0.213618,0.138486,-1.542533,2.763793
-success_common_h3,final_v1 + d_drv_tm_pace10,d_drv_tm_pace10,0.643303,-0.184231,0.136107,-1.353571,0.467156
+success_common_h3,final_v1 + d_drv_tm_pace10,d_drv_tm_pace10,0.652121,-0.214132,0.142008,-1.507890,0.433726
 success_common_h3,final_v1 + d_drv_tm_grid10,d_drv_tm_grid10,0.622749,-0.105711,0.140032,-0.754908,3.633045
-success_common_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_car_pace5_era,0.485437,-0.387312,0.139879,-2.768911,0.668314
-success_common_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_drv_tm_pace10,0.485437,-0.225574,0.136158,-1.656711,0.467156
+success_common_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_car_pace5_era,0.487467,-0.383231,0.141066,-2.716684,0.655296
+success_common_h3,final_v1 + d_car_pace5_era + d_drv_tm_pace10,d_drv_tm_pace10,0.487467,-0.251889,0.142215,-1.771187,0.433726
