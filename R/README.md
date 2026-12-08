@@ -43,6 +43,7 @@ figures live, and reads the 1,000-draw bootstrap results from `R/output/` (set
 | `12_figures.R` | Every report figure in ggplot2 | `report/figures/make_report_figures.py` and the plots above |
 | `compare.R`, `verify.R` | Cell-by-cell comparison with the Python tables | |
 | `explorer/` | Interactive Shiny app: move the gap, the rival's response and the race situation and see the chance the undercut sticks (refits on the training races at start-up) | |
+| `pitwall/` | Pit Wall Assistant class demo: a self-contained offline page that replays the 2025 pit battles lap by lap with the frozen model's call, then reveals what happened (issue #68) | |
 | `tools/` | `python_draws.py` and `exact_bootstrap_check.R`: the bootstrap on Python's own draws | |
 
 ## Held-out seasons
