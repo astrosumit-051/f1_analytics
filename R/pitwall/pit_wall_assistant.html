@@ -425,7 +425,8 @@ function showResult() {
   let cls, big, text;
   if (res.success === 1) { cls = "good"; big = "UNDERCUT WORKED"; text = `${c} came out ahead of ${l} and stayed there for 3 laps.`; }
   else if (res.success === 0) { cls = "bad"; big = "UNDERCUT FAILED"; text = res.gap_at_comparison > 0
-      ? `${l} came out ${res.gap_at_comparison.toFixed(1)} s ahead and kept the place.` : `${c} got ahead but could not hold it for 3 laps.`; }
+      ? `${l} was ${res.gap_at_comparison.toFixed(1)} s ahead once both had new tyres, so the undercut did not work.`
+      : `${c} came out ahead but did not stay ahead for all 3 laps.`; }
   else { cls = "none"; big = "NO VERDICT"; text = `The 3-lap follow-up was cut short by ${STATUS[res.status] || res.status}, so it is not counted.`; }
   $("result").className = "result show " + cls;
   $("result").innerHTML = `<div class="label">What happened</div><div class="big">${big}</div><div>${text}</div><div class="said">${said}</div><div class="again">← scrub back to replay</div>`;
