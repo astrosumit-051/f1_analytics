@@ -331,8 +331,10 @@ add a new one that says which entry it supersedes, and change the old one's stat
 
 ## D-020  The Pit Wall Assistant demo shows each 2025 battle's recorded result
 - Date: 2026-12-08
-- Status: proposed
-- Decided by: Sumit (Aiden has not reviewed)
+- Status: accepted
+- Decided by: Sumit, 2026-12-08 (Aiden has not reviewed). This is an exception to the CLAUDE.md
+  rule that 2025 outcomes are read only in the locked-test issue. It covers only the
+  per-battle reveal described here.
 - Issue or PR: #68
 - Decision: The class demo in `R/pitwall/` replays the 130 core pit battles of 2025.
   On every lap before the stop it shows the frozen `final_v1` chance (the 2018-2024
