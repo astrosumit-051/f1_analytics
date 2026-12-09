@@ -2,6 +2,14 @@
 
 DSC 355 project on when pitting before a nearby rival produces a sustained positional advantage, and how that depends on the starting gap and on how long the rival waits to stop.
 
+The December 9 validity audit is recorded in issue #70 and D-019. Independent raw
+training calculations passed 6,768 checks. The explorer's outcome clocks, defaults,
+missingness and threshold labels are corrected. The report now distinguishes
+historical association from operational advice and discloses retrospective circuit
+inputs and the 3.1-point missing-outcome sensitivity. Frozen predictions and the
+saved 2025/2026 evaluations are unchanged. This is an educational and retrospective
+tool; live strategy benefit has not been demonstrated.
+
 ## Current plan
 
 Start with [the revised proposal](Proposal/F1_Undercut_Window_Proposal_v2.docx) (revision 3, November 19, 2026). It sets the scope from [the coverage audit](analysis/coverage/README.md), which counts the available data for every planned comparison and extension.

@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-09",
+  "checks": [
+    {
+      "check": "base_r_exit",
+      "command": [
+        "C:\\Program Files (x86)\\R\\R-4.6.1\\bin\\Rscript.exe",
+        "--vanilla",
+        "-e",
+        "cat('BASE R COMPLETED\\n')"
+      ],
+      "returncode": 0,
+      "seconds": 0.48,
+      "stdout": "BASE R COMPLETED\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "check": "contracts_fake",
+      "command": [
+        "C:\\Users\\aehmo\\anaconda3\\python.exe",
+        "contracts/check_contract.py",
+        "--fake"
+      ],
+      "returncode": 0,
+      "seconds": 1.88,
+      "stdout": "pairs: C:\\Users\\aehmo\\OneDrive - Centre College of Kentucky\\DSC_355\\F1_analytics\\02_DEVELOPMENT\\main\\contracts\\fake\\pairs_fake.csv ... OK\nno_response: C:\\Users\\aehmo\\OneDrive - Centre College of Kentucky\\DSC_355\\F1_analytics\\02_DEVELOPMENT\\main\\contracts\\fake\\no_response_fake.csv ... OK\npredictions: C:\\Users\\aehmo\\OneDrive - Centre College of Kentucky\\DSC_355\\F1_analytics\\02_DEVELOPMENT\\main\\contracts\\fake\\predictions_fake.csv ... OK\nwindow_grid: C:\\Users\\aehmo\\OneDrive - Centre College of Kentucky\\DSC_355\\F1_analytics\\02_DEVELOPMENT\\main\\contracts\\fake\\window_grid_fake.csv ... OK\n",
+      "stderr": ""
+    },
+    {
+      "check": "contracts_pairs",
+      "command": [
+        "C:\\Users\\aehmo\\anaconda3\\python.exe",
+        "contracts/check_contract.py",
+        "pairs",
+        "data/derived/pairs.csv"
+      ],
+      "returncode": 0,
+      "seconds": 1.96,
+      "stdout": "pairs: data\\derived\\pairs.csv ... OK\n",
+      "stderr": ""
+    },
+    {
+      "check": "demo",
+      "command": [
+        "C:\\Program Files (x86)\\R\\R-4.6.1\\bin\\Rscript.exe",
+        "--vanilla",
+        "demo/test_app.R"
+      ],
+      "returncode": 3221225727,
+      "seconds": 4.32,
+      "stdout": "ALL SHINY CHECKS PASSED\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "check": "explorer",
+      "command": [
+        "C:\\Program Files (x86)\\R\\R-4.6.1\\bin\\Rscript.exe",
+        "--vanilla",
+        "R/explorer/test_explorer.R"
+      ],
+      "returncode": 3221225727,
+      "seconds": 45.4,
+      "stdout": "PASS: fitted on training races only, success_common_h3 \nPASS: fitted on training races only, success_h3 \nPASS: plain-pair curve matches window_grid.csv (final_v1, success_common_h3, d1) \nPASS: plain-pair curve matches window_grid.csv (final_v1, success_common_h3, d23) \nPASS: plain-pair curve matches window_grid.csv (baseline_gap_v1, success_common_h3, d1) \nPASS: plain-pair curve matches window_grid.csv (baseline_gap_v1, success_common_h3, d23) \nPASS: plain-pair curve matches window_grid.csv (final_v1, success_h3, d1) \nPASS: plain-pair curve matches window_grid.csv (final_v1, success_h3, d23) \nPASS: plain-pair curve matches window_grid.csv (baseline_gap_v1, success_h3, d1) \nPASS: plain-pair curve matches window_grid.csv (baseline_gap_v1, success_h3, d23) \nPASS: 50% and 25% points are 0.85/1.87 s (1 lap) and 1.28/2.63 s (2-3 laps) \nPASS: 1 s behind, rival 2-3 laps later: 57.2% \nPASS: slower recent pace lowers the chance \nPASS: 2-3 lap response is above 1 lap at 1 s \nPASS: gap-only model ignores the situation \nPASS: 3 laps maps to the pooled 2-3 lap group \nPASS: primary outcome never overlays different follow-up clocks \nPASS: nearby counts include missing outcomes and races \nPASS: multiple crossings are labelled ambiguous \nPASS: server: 1 s, 3 laps later gives 57.2% \nPASS: server: plain pair recognised, report range shown \nPASS: server: moving pace changes the chance \nPASS: server: extrapolation warning below the 1-lap support \nPASS: server: switching outcome uses its own exact plain profile \nPASS: server: primary view has one curve and one response in threshold tiles \nPASS: server: primary curve renders with a single legend entry \nPASS: server: missing outcomes and interval caveat are visible \nPASS: server: model explanation renders without a formatting error \nALL 28 EXPLORER CHECKS PASSED\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "check": "minimal_shiny_exit",
+      "command": [
+        "C:\\Program Files (x86)\\R\\R-4.6.1\\bin\\Rscript.exe",
+        "--vanilla",
+        "-e",
+        "library(shiny); cat('MINIMAL SHINY COMPLETED\\n')"
+      ],
+      "returncode": 3221225727,
+      "seconds": 1.2,
+      "stdout": "MINIMAL SHINY COMPLETED\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "check": "packaged_demo",
+      "command": [
+        "C:\\Program Files (x86)\\R\\R-4.6.1\\bin\\Rscript.exe",
+        "--vanilla",
+        "demo/check_local_bundle.R",
+        "evaluation/results/audit_bundle"
+      ],
+      "returncode": 3221225727,
+      "seconds": 2.55,
+      "stdout": "PACKAGED APP ASSERTIONS PASSED: 564 core training pairs, both delays, model curves and observed tables\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "check": "python_regressions",
+      "command": [
+        "C:\\Users\\aehmo\\anaconda3\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "seconds": 49.79,
+      "stdout": "...................................................................      [100%]\n67 passed in 48.13s\n",
+      "stderr": ""
+    },
+    {
+      "check": "r_python_tables",
+      "command": [
+        "C:/Program Files (x86)/R/R-4.6.1/bin/Rscript.exe",
+        "--vanilla",
+        "R/verify.R"
+      ],
+      "returncode": 0,
+      "seconds": 8.89,
+      "stdout": "verify: 69 of 69 table checks passed (documented rounding reported separately)\n     step            r_file                           column   kind differ\n   <char>            <char>                           <char> <char>  <int>\n1:  pairs derived/pairs.csv first_stopper_pitlane_excess_sec  exact      4\n    rows largest_difference              status\n   <int>              <num>              <char>\n1:  7933              0.001 documented rounding\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    },
+    {
+      "check": "r_validity",
+      "command": [
+        "C:/Program Files (x86)/R/R-4.6.1/bin/Rscript.exe",
+        "--vanilla",
+        "R/test_validity.R"
+      ],
+      "returncode": 0,
+      "seconds": 1.01,
+      "stdout": "PASS: protected sentinel is blanked \nPASS: mislabelling a protected year as training fails \nPASS: missing comparison column fails \nPASS: numeric drift fails comparison \nPASS: extra rows fail comparison \nALL 5 VALIDITY CHECKS PASSED\n",
+      "stderr": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n"
+    }
+  ],
+  "heldout_evaluation_rerun": false,
+  "note": "Nonzero Shiny exits remain failures at the process level, even when all assertions pass; minimal Shiny reproduces this environment issue."
+}

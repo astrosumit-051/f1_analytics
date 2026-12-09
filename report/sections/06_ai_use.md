@@ -17,6 +17,12 @@ the decision log, and never merge. [Sumit and Aiden: list any other AI tools you
 for example a chat assistant for reading papers or checking R syntax, or write
 "none".]
 
+On December 9, OpenAI Codex conducted the user-requested validity audit in issue
+#70: independent raw training calculations, automated numerical and interface
+checks, corrections to the explorer and verification scripts, and revisions to
+this report. The work preserves the archived frozen predictions and locked scores;
+it is AI-assisted verification, not independent human or professional validation.
+
 **What the repository record shows.** Between November 19 and 29, 61 commits changed
 files in the project: 44 were made by Claude sessions, 16 under Aiden's account and 1
 under Sumit's, written with Claude's help. All 26 pull requests were merged into the

@@ -52,7 +52,7 @@ make_ui <- function(data) {
         p("Gap is chaser minus leader at the end of ref_lap; positive means behind. Rival delay is leader stop lap minus chaser stop lap."),
         p("Primary success: ahead at comparison_lap and each of the next three boundaries. Common-lap success: ahead at chaser_stop_lap + 4 and each of the next three boundaries."),
         p("Outcomes interrupted by stops, neutralisation, rain, retirement or timing problems are missing, never failures. Cars between the drivers are retained."),
-        p("SC/VSC and defender technical workflows are documented under analysis/extensions. 2026 transfer and the locked 2025 test are unavailable until shared authorization."),
+        p("SC/VSC and defender workflows are documented under analysis/extensions. The saved 2025 evaluation and partial-2026 descriptive check are in the report. This app uses training seasons only; the freeze had Sumit's sign-off, with no recorded approval by Aiden (D-013 and D-014)."),
         tableOutput("sources")))))))
 }
 

@@ -29,7 +29,9 @@ course requires. From the repository root:
    `R/output/`. The knitted copy is `R/undercut_window_analysis.html`.
 3. *The check against Python:* `Rscript R/verify.R` compares every R table with the
    Python one, cell by cell, and writes `R/output/checks/comparison.csv`.
-4. *Report:* `sh report/build.sh` writes `report/build/undercut_window_report.docx`.
+4. *Report:* `python report/build.py` writes `report/build/undercut_window_report.docx`
+   and normalises Word's table grids. It uses the same pandoc source and reference
+   styles as `sh report/build.sh` and locates RStudio's pandoc on Windows.
 
 **How the R and Python versions agree.** The analysis was first built in Python, and
 each R file translates one Python file with the same definitions, models and rules
@@ -91,6 +93,19 @@ sensitivity checks: `python -m pytest -q`
 passed 64 tests and skipped 1 on November 29. A rebuild from the raw snapshot on
 November 28 reproduced `pairs.csv`, `no_response.csv` and `tuning_candidates.csv`
 byte for byte.
+
+The December 9 audit adds `python evaluation/audit_validity.py <raw folder>`:
+6,768 independent training arithmetic checks, no discrepancy. Its JSON includes
+SHA-256 fingerprints for 21 unchanged archived files. `python -m pytest -q` now
+passes 67 tests. `Rscript R/test_validity.R` passes five sentinel and comparison
+checks, and `Rscript R/verify.R` passes 69 table comparisons with the four documented
+0.001-second extension-column differences identified separately. The explorer
+passes all 28 assertions; the desktop app and newly rebuilt bundle also reach all
+assertions. However, their processes crash during shutdown on this Windows R
+installation: a minimal `library(shiny)` script reproduces it while base R exits
+normally. This remains a runtime failure, not a clean process pass. Commands, return
+codes and logs are in `evaluation/audit_checks_2026_12_09.json`. These checks do not
+rerun the locked evaluation or establish observed user performance.
 
 **Interactive view.** The interactive view is an R Shiny app in `demo/`. Run it with
 `Rscript -e "shiny::runApp('demo', launch.browser=TRUE)"` and test it with

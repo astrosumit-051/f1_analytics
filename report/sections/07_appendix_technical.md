@@ -251,7 +251,8 @@ window figure in section 4.1 shows rival no-response records as counts; Appendix
 gives the rate for rivals on the same stop cycle.
 
 **How much the extra terms should help.** Leaving out one training season at a time
-and predicting it from the other five gives an honest expectation for a new season.
+and predicting it from the other five checks generalisation conditional on shared
+precomputed circuit inputs; it is not a fully prospective feature-pipeline test.
 Against the gap-only curve, the final model's log loss is 0.025 lower for the primary
 outcome (difference −0.025, race-bootstrap 95% interval −0.057 to +0.006) and 0.014
 lower at the common lap (−0.043 to +0.015). It is ahead in five of the six seasons on
@@ -298,17 +299,17 @@ this size could not have confirmed a gain that small.
 
 ![Held-out seasons at a glance: log loss of the final model minus the gap-only curve (left of zero favours the final model). 2025 and 2026 show 95% race-bootstrap intervals (2,000 resamples). 2024 is the season the final model was chosen on, with both models fitted on 2018 to 2023, so its point is optimistic and has no interval. The advantage shrinks after selection and every interval crosses zero.](../R/output/figures/heldout_scoreboard.png)
 
-**Both models predicted more successes than 2025 delivered, but the sample cannot
-establish it.** Of 114 pairs, 19 kept the place (16.7%, 95% Wilson interval 10.9% to
-24.6%). Both mean predictions, 23.4% for the final model and 22.6% for the gap-only
-curve, sit inside that interval. The final model expected about 26.7 successes
-against 19 observed, z about −1.7 before allowing for pairs in the same race, so the
-over-prediction is suggestive, not established. It is largest among the 23 pairs the
+**Descriptive calibration.** Of 114 pairs, 19 kept the place (16.7%). The final
+model predicted 23.4% and the gap-only curve 22.6%: calibration errors of +6.7 and
++5.9 percentage points. The saved score intervals do not provide an interval for
+calibration error. A pair-level Wilson interval (10.9% to 24.6%) ignores race
+dependence; inclusion of a mean forecast is not a valid paired calibration test.
+The discrepancy is largest among the 23 pairs the
 final model gave about 45% or more: they kept the place in 39% of cases against a
 predicted 55%. In the lowest bin the final model predicted 8.5%, and 2 of 61 pairs
 (3.3%) kept the place.^[`evaluation/locked_results/test/calibration.csv`.]
 
-![Calibration on 2025 and 2026, three-lap outcome: mean predicted probability against the observed share in five bins, with the number of pairs in each bin and 95% Wilson intervals computed from the committed bin counts. Most bins are consistent with the diagonal. Most pairs sit in the lowest bin, where the final model's 8.5% against 3.3% in 2025 is small in points but a ratio of about 2.6; the bins above 40% hold one to sixteen pairs each.](../R/output/figures/calibration_2025_2026.png)
+![Descriptive calibration on recorded 2025 and partial-2026 outcomes. The pair-level Wilson bars come from saved bin counts and ignore shared races; they are not race-aware calibration tests. Most pairs sit in the lowest bin; higher-probability bins contain few pairs. Prior prototype exposure limits the 2025 test, and the 2026 feature pipeline includes a same-race circuit fallback.](../R/output/figures/calibration_2025_2026.png)
 
 **The frozen window.** These crossings are read from the frozen curves, so they
 describe the model fitted on 2018 to 2024, not a 2025 refit. At the common lap, as in
@@ -333,8 +334,9 @@ gap-only curve, a difference of −0.019 (95% race-bootstrap interval −0.148 t
 again slightly ahead and again not clearly better.
 
 In 2026, 7 of 44 pairs kept the place (15.9%, 95% Wilson interval 7.9% to 29.4%). The
-final model's mean prediction (17.4%) and the gap-only curve's (22.5%) both sit inside
-that interval, so these data cannot tell the two models' calibration apart. At the
+final model's mean prediction is 17.4% and the gap-only curve's 22.5%. These are
+descriptive comparisons; the Wilson interval ignores race dependence and does not
+test either model's calibration. At the
 common lap the predictions are 18.4% and 23.2% against 6 of 36 (16.7%).
 
 One pair moves the score. The final model gave it 97.8%, and it did not keep the
@@ -393,8 +395,9 @@ are:^[`analysis/extensions/defender/results/train/matched_overlap.csv`.]
 
 Table: Matched comparison, sustained common-lap outcome.
 
-Matching on what the data can match leaves the ordering unchanged: an undercut beats
-stopping on the same lap or second, and a slower response helps it. These are
+Matching on recorded variables leaves a similar ordering of observed rates:
+undercuts have higher recorded success than same-lap or leader-first stops, and
+slower responses have higher recorded chaser success. These are
 associations, since stops were chosen, not assigned.
 
 **3. Tyre choice at the stop (model-based, training seasons).** Chasers who fitted the
@@ -465,6 +468,40 @@ over many races and in one race; they add no evidence for it.
 
 ## A.6 Technical limitations {-}
 
+**December 9 validity audit.** An independent calculation from raw training laps
+rechecked reference and comparison clocks, starting and signed gaps, tyre-age
+differences, cars between the drivers, and all five outcomes for all 564 core
+training pairs: 6,768 checks, no disagreement beyond the 0.001 s output rounding.
+This establishes consistency with the specified rules and supplied snapshot,
+not independent verification of every source timing observation.
+The audit did not recompute a held-out score or change a frozen model, prediction,
+cohort, threshold or locked receipt.^[`evaluation/audit_validity.py` and
+`evaluation/audit_2026_12_09.json`.]
+
+Two scientific limitations need fresh prospective evaluation, rather than a
+post-test correction selected for a better result. First, circuit pit-lane medians
+for circuits absent from 2018-2023 use their first later race. Four core 2026
+Sepang pairs are affected; no 2025 core pair is affected. The builder now warns
+explicitly. Second, the training circuit aggregates are precomputed over all
+training seasons and reused in season cross-validation, rather than rebuilt
+inside each fold. Thus that sensitivity check conditions on shared retrospective
+circuit inputs. Pit-lane elapsed time is also not the net loss against a car
+staying on track; the rejoin-traffic proxy requires separate validation.
+
+The explorer now shows only one response in the pair-specific outcome view;
+cross-delay comparisons use the common lap. Switching outcomes resets the
+feature profile for that outcome, and nearby observed rates include the total,
+completed and missing counts and the number of contributing races. Multiple
+threshold crossings are labelled ambiguous. Its approximate fit intervals hold
+the race SD fixed, while the report's pointwise bootstrap bands refit it; neither
+is a simultaneous band or a guarantee for an individual race.
+
+The raw-data audit also bounds the full training cohort's logical sustained-success
+share at 108/564 to 126/564 (19.1% to 22.3%) when the 73 already-failed interrupted
+cases are failures and the other 18 missing outcomes range from all failures to
+all successes. These are missing-outcome sensitivity bounds, not confidence
+intervals or replacements for the pre-specified complete-case target.
+
 - **Chosen, not assigned.** Every observed undercut was chosen by a team that expected
   it to work, and the rival chose its delay. Effects of gap and delay are associations
   within this cohort, not causal effects.
@@ -474,9 +511,9 @@ over many races and in one race; they add no evidence for it.
   window describes the subset of undercut attempts where it did.
 - **Small held-out seasons.** 2024 has 139 scored pairs in 18 races and was used to
   choose the model. 2025 has 114 scored pairs in 19 races. Its observed 16.7% has a 95%
-  Wilson interval of 10.9% to 24.6%, and the over-prediction (about 26.7 expected
-  successes against 19, z about −1.7 before allowing for races) is suggestive, not
-  established. The partial 2026 season has 44 scored pairs in 12 races (7.9% to
+  pair-level Wilson interval of 10.9% to 24.6%, which ignores shared races. The
+  saved evaluation provides no race-aware calibration-error interval. The partial
+  2026 season has 44 scored pairs in 12 races (pair-level interval 7.9% to
   29.4%). The 2025 log-loss interval has a half-width of about 0.05, so it could not
   have confirmed a gain of the size the training seasons predict (about 0.025,
   Appendix A.3).
@@ -493,14 +530,15 @@ over many races and in one race; they add no evidence for it.
   rare.^[`analysis/sensitivity/output/missing_h3_by_split.csv`.] A deleted lap still
   has a valid line-crossing time, but the pipeline treats it as missing timing, which
   also keeps 114 otherwise eligible pairs out of the cohort. In training those pairs
-  were ahead at the later out-lap about as often as core pairs (24% against 26%), so
-  the rule costs precision rather than adding bias. It is the first rule we would
+  were ahead at the later out-lap about as often as core pairs (24% against 26%),
+  but that similarity does not establish the absence of selection bias. It is a rule to
   change. Also, 73 of the 91 missing training outcomes belong to chasers already behind
   at the later out-lap, who have failed whatever happens next. Leaving all missing
   outcomes out gives a training success rate of 22.8%. A two-part estimate that uses
   those known failures gives 21.9%, and recoding them as failures gives
   19.8%.^[`analysis/sensitivity/output/train_missing_outcomes.csv`.] The effect is
-  about one point, and the frozen results keep the rule fixed in advance.
+  3.1 percentage points for the known-failure sensitivity (0.9 points for the
+  two-part estimate), and the frozen results keep the rule fixed in advance.
 - **Fully green cycles only.** A local yellow anywhere in the window excludes a pair
   (192 pairs), and in training those cycles had nearly double the immediate success
   (Appendix A.5). The window applies to fully green cycles, which is narrower than "no
@@ -519,8 +557,8 @@ over many races and in one race; they add no evidence for it.
   predictions both failed: 81% in 2025 and 97.8% in 2026.^[Bin 5 of each season's
   `calibration.csv`.] The 2026 pair's tyre-age difference of −33 laps is 10.6 training
   standard deviations from the mean and outside the training range of −25 to
-  +24.^[`analysis/sensitivity/output/feature_support.csv`.] Future work should clip
-  features to the training range.
+  +24.^[`analysis/sensitivity/output/feature_support.csv`.] Future work should flag
+  unsupported inputs and combinations without silently clipping them to a different scenario.
 - **Holdout exposure.** An earlier prototype computed 2025 scores before the model
   freeze. It used a different model, and none of its numbers enter this
   report.^[Recorded in `DECISIONS.md`, decision D-011.]

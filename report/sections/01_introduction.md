@@ -23,10 +23,13 @@ and how that depends on how quickly the rival answers with its own stop.
   the two, and a slower response all widen the window; a slow stop narrows it fast. A
   leader who answered within a lap lost the place about half as often as one who
   waited three laps.
-- **Tested on unseen seasons.** On the locked 2025 test (114 pairs, 19 races) the full
+- **Evaluated on later seasons.** On the recorded 2025 test (114 pairs, 19 races) the full
   model was not clearly better than a curve that uses the gap alone: log loss 0.028
   lower, 95% interval −0.078 to +0.020. Both predicted about 23% success against 16.7%
-  observed, a gap the sample cannot establish. 2026 (44 pairs) is a description only.
+  observed. No race-aware calibration-error interval was saved. An earlier prototype
+  had already exposed some 2025 outcomes before the freeze, so this is not a pristine
+  untouched test. 2026 (44 pairs) is a description only; four core pairs use a
+  circuit input learned from that same race.
 - **Where it applies.** Fully green, dry cycles where the rival responds within three
   laps. A rival on the same stop cycle did not respond within three laps in 56% of
   training chaser stops.
@@ -54,13 +57,13 @@ answer from the rival is worth. That is what this report measures.
 - *The race strategist before the race*, to set the gaps at which an undercut is
   worth trying, separately for a rival who is likely to answer at once and one who is
   likely to wait.
-- *The race strategist during the race*, to judge whether the car is inside the window
-  this lap, and whether recent pace or cars between the two make it wider.
+- *A strategist exploring scenarios*, to study how the historical window varies with
+  gap and response. Live use would require prospective inputs and further validation.
 - *The team ahead*, to see how much it costs to wait before covering a rival's stop.
 - *The pit crew*, to see how much a slow stop costs the call.
-- *The performance analyst after the race*, to tell a poor call from bad luck. An
-  undercut tried at a 13% chance that fails was a long shot; one tried at 60% that
-  fails is worth a closer look.
+- *The performance analyst after the race*, to place a recorded outcome in context.
+  A failure can occur at any predicted chance; one result cannot establish that a
+  call was poor, and the model does not estimate the outcome of staying out.
 
 **The research question.** **For a car a given number of seconds behind a rival, how
 likely is the undercut to put it ahead and keep it ahead for three laps, and how does

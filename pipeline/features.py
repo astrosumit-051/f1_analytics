@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -98,6 +99,10 @@ def circuit_tables(laps, stops, catalog) -> pd.DataFrame:
     first_event = catalog.sort_values(["year", "round"]).groupby("circuitRef")["event_id"].first()
     for c, ev in first_event.items():
         if c not in pit.index:
+            warnings.warn(
+                f"Historical reproduction only: {c} uses pit-lane times from {ev}; "
+                "these were unavailable before that race. Do not use this fallback "
+                "for a live prediction. See DECISIONS D-019.", RuntimeWarning)
             pit[c] = ms.loc[ms["event_id"].eq(ev), "pitlane_elapsed_sec"].median()
 
     train_laps = laps[laps["year"] <= LAST_TRAIN_YEAR]
