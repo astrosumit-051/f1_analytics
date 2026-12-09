@@ -9,7 +9,7 @@
 # Writes PNGs to R/output/figures/.
 
 if (!exists("ROOT")) source(Find(file.exists, file.path(c(".", "..", "../.."), "R", "setup.R")))
-suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
+suppressPackageStartupMessages(library(ggplot2))
 
 FIG_OUT <- file.path(R_OUT, "figures")
 INK <- "#1f2328"; INK2 <- "#57606a"; MUTED <- "#8c959f"; GRIDC <- "#e5e7eb"
@@ -68,14 +68,18 @@ fig_undercut_window <- function() {
     guides(colour = guide_legend(ncol = 2), shape = guide_legend(ncol = 2)) +
     labs(title = "Observed comparison groups", x = "Starting gap (s)", y = NULL) + theme_report()
   nr[, gap_band := factor(gap_band, levels = gap_band)]
-  note <- "Rate pending an eligible-opportunity denominator"
+  note <- "Counts only; same-cycle rate and denominator in text"
   c <- ggplot(nr, aes(gap_band, no_response_count)) + geom_col(fill = "#48736a", width = 0.8) +
     geom_text(aes(label = no_response_count), vjust = -0.4, size = 2.8, colour = INK2) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
     labs(title = "Rival no response", subtitle = note, x = "Starting gap band (s)", y = "Observed no-response records") +
     theme_report() + theme(plot.subtitle = element_text(colour = INK2, size = 8))
-  p <- (a | b | c) + plot_annotation(title = "F1 undercut window | 2018\u20132023 training races",
-                                     theme = theme(plot.title = element_text(size = 13, colour = INK)))
+  # Base grid composition lets this standalone figure run without patchwork.
+  panels <- lapply(seq_len(3), function(i) grid::grobTree(ggplotGrob(list(a, b, c)[[i]]),
+    vp = grid::viewport(x = (i - 0.5) / 3, y = 0.46, width = 1 / 3, height = 0.89)))
+  p <- do.call(grid::grobTree, c(panels, list(grid::textGrob(
+    "F1 undercut window: 2018\u20132023 training races", x = 0.01, y = 0.99,
+    just = c("left", "top"), gp = grid::gpar(fontsize = 13, col = INK)))))
   save_fig(p, "undercut_window.png", 15, 5.9)
 }
 
@@ -211,7 +215,7 @@ fig_calibration <- function() {
     facet_wrap(~season) + scale_colour_manual(values = c("Final model" = FINAL, "Gap-only curve" = BASE), aesthetics = c("colour", "fill")) +
     scale_size_area(max_size = 7, guide = "none") + coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
     labs(x = "Mean predicted probability", y = "Observed share",
-         caption = "Three-lap outcome, five probability bins. Numbers and marker area give the pairs in each bin;\nvertical lines are 95% Wilson intervals for the observed share.") +
+         caption = "Three-lap outcome; saved bin counts. Pair-level Wilson bars ignore shared races;\nthese are descriptive, not race-aware calibration tests.") +
     theme_report() + theme(panel.grid.major.x = element_line(colour = GRIDC), plot.caption = element_text(colour = MUTED, hjust = 0.5, size = 7.5),
                            strip.text = element_text(hjust = 0, colour = INK))
   save_fig(p, "calibration_2025_2026.png", 7.4, 3.9)
@@ -257,6 +261,7 @@ fig_horizon_window <- function() {
 # ---------------------------------------------------------------- 8-9. simulation
 
 fig_monte_carlo <- function(mc, grid) {
+  suppressPackageStartupMessages(library(patchwork))
   panels <- lapply(names(mc), function(g) {
     r <- mc[[g]]; n <- length(r$y)
     held <- sort(r$y, decreasing = TRUE)

@@ -69,6 +69,9 @@ OUTCOME_COLS <- c("signed_gap_comparison_sec", "horizon3_status", "success_h0", 
 #' `keep_tune = TRUE`, which only the held-out step (issue #61, label `holdout`) uses.
 read_pairs <- function(path = file.path(R_DERIVED, "pairs.csv"), keep_tune = FALSE) {
   p <- fread(path, na.strings = "NA", colClasses = list(character = c("battle_id", "event_id")))
+  if (!all(c("year", "split") %in% names(p)) || anyNA(p$year) || anyNA(p$split) ||
+      any(!p$year %in% 2018:2026) || any(p$split != split_of(p$year)))
+    stop("Invalid year or season split; refusing to load outcomes.")
   locked <- p$split %in% c("test", "transfer") | (!keep_tune & p$split == "tune")
   for (col in intersect(OUTCOME_COLS, names(p))) p[locked, (col) := NA]
   p[]

@@ -328,3 +328,26 @@ add a new one that says which entry it supersedes, and change the old one's stat
   1.29-2.71 s to 1.21-2.64 s, and the 500-cycle count at 1 s from 234 to 262).
 - Affects: `report/` (sections 2, 4, 6, Appendices A and B). No model, definition,
   point estimate or held-out result changes.
+
+## D-019  Validity audit after the freeze
+- Date: 2026-12-09
+- Status: accepted for this user-authorized audit; other partner review pending
+- Decided by: the requesting user; no additional partner sign-off is inferred
+- Issue or PR: #70
+- Decision: Correct interface clocks, outcome-specific profiles, missingness reporting,
+  ambiguous crossing labels and verification failure detection. Correct overstated
+  calibration and causal language and disclose the first-post-training-race circuit
+  fallback and precomputed circuit inputs in season cross-validation. Preserve the
+  historical feature builder for reproducibility, with an explicit warning for its
+  retrospective fallback. No model, feature value, outcome rule, season split,
+  frozen prediction, locked score or receipt is changed; no held-out outcome is
+  rescored. A prospective redesign needs prior-only circuit inputs, fold-specific
+  feature construction and genuinely new validation races.
+- Why: Independent raw training calculations agree on all 6,768 checks over 564
+  core pairs, but the audit found reporting and interface defects. The known-failure
+  sensitivity is 19.8% versus 22.8%, a 3.1-point difference, not about one point.
+  Four core 2026 Sepang pairs use pit-lane information from that race; no 2025 core
+  pair does. Correcting that after looking at test results cannot create a new
+  untouched test. The product is an educational and retrospective tool until its
+  operational value and prospective validity are established.
+- Affects: `R/`, `pipeline/features.py`, `evaluation/`, `demo/`, `report/`, README files.

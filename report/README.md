@@ -11,6 +11,7 @@ Build the Word file (needs pandoc):
 
 ```
 sh report/build.sh          # writes report/build/undercut_window_report.docx
+python report/build.py      # same output; locates RStudio's pandoc on Windows
 ```
 
 The Word styles (Times New Roman 12 pt, headings, tables, captions, the shaded
@@ -21,6 +22,12 @@ Every number in the text names the committed file it comes from. The figures, th
 bootstrap ranges and the simulation counts come from the R version of the analysis
 (`R/output/`, built by `Rscript R/run_all.R`); other numbers cite the Python files,
 which R reproduces cell for cell (`R/README.md`). `report/figures/` keeps the earlier
-Python versions of the figures for reference. Sections that
-depend on the locked 2025 test (#19) say `PENDING #19` and must be filled only from
-`evaluation/locked_results/test/` after that run.
+Python versions of the figures for reference. The saved 2025 evaluation and partial
+2026 check are included from `evaluation/locked_results/`; neither is rerun.
+
+The December 9 validity revision (#70, D-019) corrects calibration inference,
+missing-outcome sensitivity and causal language; documents retrospective circuit
+features; and describes delivered work and remaining operational work.
+`evaluation/audit_2026_12_09.json` records the raw-training checks and fingerprints
+of unchanged archived results. The AI-use section still has author-only fields;
+human review and completion of those fields remain outstanding.

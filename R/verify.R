@@ -36,9 +36,9 @@ CHECKS <- list(
   list("bootstrap", "training_runs/common_h3/crossing_intervals.csv", "evaluation/training_runs/common_h3/crossing_intervals.csv", c("model_id", "delay_group", "threshold"), c("conditional_gap_lo_sec", "conditional_gap_hi_sec"), "noise", 0.15),
   list("bootstrap", "training_runs/h3/crossing_intervals.csv", "evaluation/training_runs/h3/crossing_intervals.csv", c("model_id", "delay_group", "threshold"), c("conditional_gap_lo_sec", "conditional_gap_hi_sec"), "noise", 0.15),
   list("bootstrap (Python draws)", "checks/exact_bootstrap/common_h3/window_grid.csv", "evaluation/training_runs/common_h3/window_grid.csv", c("model_id", "delay_group", "gap_sec"), c("p_success", "p_lo", "p_hi"), "exact", 2e-6),
-  list("bootstrap (Python draws)", "checks/exact_bootstrap/common_h3/crossing_intervals.csv", "evaluation/training_runs/common_h3/crossing_intervals.csv", c("model_id", "delay_group", "threshold"), NULL, "exact", 1e-6),
+  list("bootstrap (Python draws)", "checks/exact_bootstrap/common_h3/crossing_intervals.csv", "evaluation/training_runs/common_h3/crossing_intervals.csv", c("model_id", "delay_group", "threshold"), c("crossing_gap_sec", "conditional_gap_lo_sec", "conditional_gap_hi_sec", "draws_with_crossing", "draws"), "exact", 1e-6),
   list("bootstrap (Python draws)", "checks/exact_bootstrap/h3/window_grid.csv", "evaluation/training_runs/h3/window_grid.csv", c("model_id", "delay_group", "gap_sec"), c("p_success", "p_lo", "p_hi"), "exact", 2e-6),
-  list("bootstrap (Python draws)", "checks/exact_bootstrap/h3/crossing_intervals.csv", "evaluation/training_runs/h3/crossing_intervals.csv", c("model_id", "delay_group", "threshold"), NULL, "exact", 1e-6),
+  list("bootstrap (Python draws)", "checks/exact_bootstrap/h3/crossing_intervals.csv", "evaluation/training_runs/h3/crossing_intervals.csv", c("model_id", "delay_group", "threshold"), c("crossing_gap_sec", "conditional_gap_lo_sec", "conditional_gap_hi_sec", "draws_with_crossing", "draws"), "exact", 1e-6),
   list("sensitivity", "sensitivity/averaged_window.csv", "analysis/sensitivity/output/averaged_window.csv", c("outcome", "delay_group", "gap_sec"), c("p_medians", "p_averaged"), "exact", 1e-6),
   list("sensitivity", "sensitivity/averaged_crossings.csv", "analysis/sensitivity/output/averaged_crossings.csv", c("outcome", "delay_group", "threshold", "curve"), c("pairs", "races", "crossing_gap_sec"), "exact", 1e-6),
   list("sensitivity", "sensitivity/averaged_crossings.csv", "analysis/sensitivity/output/averaged_crossings.csv", c("outcome", "delay_group", "threshold", "curve"), c("lo_sec", "hi_sec"), "noise", 0.3),
@@ -108,11 +108,30 @@ run_verify <- function(checks = CHECKS) {
     s[, .(step, r_file, python_file, kind, column, rows, differ, largest_difference, tolerance, status)]
   }))
   dir.create(file.path(R_OUT, "checks"), recursive = TRUE, showWarnings = FALSE)
+  # D-017's documented CSV rounding exception is confined to this extension column.
+  # It is reported explicitly; it does not excuse differences in any model feature.
+  known_ids <- paste0("2023_13:", c("hamilton:3", "norris:3", "russell:4", "stroll:4"), ":max_verstappen:2")
+  fields <- c("battle_id", "first_stopper_pitlane_excess_sec")
+  a <- fread(file.path(R_DERIVED, "pairs.csv"), select = fields)
+  b <- fread(file.path(ROOT, "data/derived/pairs.csv"), select = fields)
+  rounding <- merge(a, b, by = "battle_id", suffixes = c(".r", ".py"))
+  rounding[, delta := abs(first_stopper_pitlane_excess_sec.r - first_stopper_pitlane_excess_sec.py)]
+  changed <- rounding[xor(is.na(first_stopper_pitlane_excess_sec.r), is.na(first_stopper_pitlane_excess_sec.py)) |
+                        (!is.na(delta) & delta > 1e-9)]
+  known_rounding_only <- all(changed$battle_id %in% known_ids) &&
+    all(is.finite(changed$delta) & changed$delta >= 0.000999999 & changed$delta <= 0.001000001)
+  rows[kind == "exact" & r_file == "derived/pairs.csv" &
+         column == "first_stopper_pitlane_excess_sec" & status == "values differ" &
+         differ <= 4 & largest_difference <= 0.001000001 & known_rounding_only,
+       status := "documented rounding"]
   write_table(rows, file.path(R_OUT, "checks", "comparison.csv"))
-  by_file <- rows[, .(columns = .N, agree = sum(status == "agrees")), by = .(step, r_file, kind)]
-  msg("verify: %d of %d table checks agree in every column", sum(by_file$agree == by_file$columns), nrow(by_file))
+  by_file <- rows[, .(columns = .N, agree = sum(status %in% c("agrees", "documented rounding"))), by = .(step, r_file, kind)]
+  msg("verify: %d of %d table checks passed (documented rounding reported separately)", sum(by_file$agree == by_file$columns), nrow(by_file))
   print(rows[status != "agrees", .(step, r_file, column, kind, differ, rows, largest_difference = signif(largest_difference, 3), status)])
   invisible(rows)
 }
 
-if (sys.nframe() == 0) invisible(run_verify())
+if (sys.nframe() == 0) {
+  result <- run_verify()
+  if (any(!result$status %in% c("agrees", "documented rounding"))) quit(status = 1L)
+}

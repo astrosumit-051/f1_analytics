@@ -45,7 +45,7 @@ if(grepl("<title>F1 undercut window</title>",existing,fixed=TRUE)) {
     if(!requireNamespace("shiny",quietly=TRUE)) stop("Install the R package shiny in RStudio first.")
     source("data.R",local=TRUE)
     checked <- load_handoffs(root,"provisional")
-    cat("READY:",nrow(checked$core),"core training pairs. Historical analysis; real model pending.\n")
+    cat("READY:",nrow(checked$core),"core training pairs. Historical analysis;",nrow(checked$window),"validated model-grid rows.\n")
     flush(con)
     if(!check) shiny::runApp(root,host="127.0.0.1",port=3855,launch.browser=TRUE)
   },error=function(e) {
@@ -65,17 +65,39 @@ def digest(path):
 
 def build(out):
     source = Path(__file__).resolve().parents[1]
-    inputs = source / "evaluation/local_inputs"
-    for name in ("pairs_train.csv", "no_response_train.csv"):
-        with (inputs/name).open(encoding="utf-8-sig",newline="") as handle:
-            for row in csv.DictReader(handle):
-                if row["split"]!="train" or row["year"] not in map(str,range(2018,2024)):
-                    raise ValueError("Bundle accepts training-only handoffs")
+    inputs = source / "R/output/derived"
+    training = {}
+    for name in ("pairs", "no_response"):
+        with (inputs/f"{name}.csv").open(encoding="utf-8-sig",newline="") as handle:
+            reader = csv.DictReader(handle)
+            fields = reader.fieldnames
+            rows = []
+            for row in reader:
+                # Treat outcomes as uninterpreted strings; filter before copying.
+                year = int(row["year"])
+                expected = "train" if 2018 <= year <= 2023 else {2024:"tune",2025:"test",2026:"transfer"}.get(year)
+                if expected is None or row["split"] != expected:
+                    raise ValueError("Year and season split disagree")
+                if expected == "train":
+                    rows.append(row)
+            if not rows:
+                raise ValueError("Training handoff is empty")
+            if any("fake" in row.get("battle_id", row.get("chaser", "")).lower() for row in rows):
+                raise ValueError("A real desktop bundle cannot contain synthetic rows")
+            training[name] = fields, rows
+    grid = source / "R/output/app/window_grid.csv"
+    metadata = source / "R/output/app/run.json"
+    info = json.loads(metadata.read_text(encoding="utf-8"))
+    if info.get("split") != "train" or info.get("window_grid_md5") != hashlib.md5(grid.read_bytes()).hexdigest() or "synthetic" in info.get("evidence", "").lower():
+        raise ValueError("Training grid provenance or fingerprint is invalid")
     out.mkdir() # Never overwrite an existing user folder.
     (out/"data").mkdir();(out/"logs").mkdir()
-    for name in ("pairs_train.csv","no_response_train.csv","provenance.json"):
-        shutil.copy2(inputs/name,out/"data"/name)
-        assert digest(inputs/name)==digest(out/"data"/name)
+    for name, (fields, rows) in training.items():
+        with (out/"data"/f"{name}_train.csv").open("w",encoding="utf-8",newline="") as handle:
+            writer=csv.DictWriter(handle,fieldnames=fields); writer.writeheader(); writer.writerows(rows)
+    for file in (grid, metadata):
+        shutil.copy2(file,out/"data"/file.name)
+        assert digest(file)==digest(out/"data"/file.name)
     shutil.copy2(source/"demo/data.R",out/"data.R")
     shutil.copy2(source/"demo/Open F1 Analytics.vbs",out/"Open F1 Analytics.vbs")
     app=(source/"demo/app.R").read_text(encoding="utf-8-sig")
@@ -92,11 +114,12 @@ def build(out):
         "Alternatively open F1 Analytics.Rproj in RStudio, open app.R, and click Run App.\n"
         "Keep every file and the data folder together. No tests or raw datasets are needed here.\n"
         "A Shiny app keeps running until you click Stop local app; that is normal.\n"
-        "This snapshot uses provisional real 2018-2023 training data. The fitted model is still pending.\n"
-        "Response comparisons and Recorded examples work; unavailable model probabilities are expected.\n"
+        "This snapshot uses real 2018-2023 training data and validated model curves. Review is pending.\n"
+        "It is an educational historical analysis, conditional on the rival responding; not live pit/stay advice.\n"
         "Errors are written to logs/launcher.log. R and the shiny package must be installed.\n",encoding="utf-8")
     manifest={"source_commit":subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip(),
-        "status":"provisional training-only desktop bundle; model pending",
+        "status":"training-only desktop bundle with validated model curves; audit review pending",
+        "source_dirty":bool(subprocess.check_output(["git","-C",str(source),"status","--porcelain"],text=True).strip()),
         "transformations":["self-contained paths","default observed-comparison tab; calculations unchanged"],
         "sha256":{str(p.relative_to(out)):digest(p) for p in out.rglob("*") if p.is_file()}}
     (out/"bundle_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")

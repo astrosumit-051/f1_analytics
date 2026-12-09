@@ -12,8 +12,8 @@ source(file.path(ROOT, "R", "04_window.R"))
 EXPLORER_MODELS <- c(final_v1 = "Final model (all inputs)",
                      primary_v1 = "Primary model (no pace or temperature)",
                      baseline_gap_v1 = "Gap only")
-EXPLORER_OUTCOMES <- c(success_common_h3 = "Ahead for 3 laps after both have stopped (common lap)",
-                       success_h3 = "Ahead for 3 laps after the rival's stop (own lap)")
+EXPLORER_OUTCOMES <- c(success_common_h3 = "Ahead from your stop lap + 4 through 3 more laps (common lap)",
+                       success_h3 = "Ahead from the later out-lap through 3 more laps (primary)")
 
 # The inputs a person can move, in the words the app shows. `step` is the slider step;
 # `integer` inputs take whole numbers. Plain-pair values and slider ranges come from the data.
@@ -28,7 +28,7 @@ FEATURES <- data.table(
            "Your median lap time minus the rival's over the last three laps. Positive: you have been slower.",
            "Cars crossing the line between you and the rival on the lap before you stop.",
            "Cars projected to be within 2 s ahead of where you rejoin after your stop (rival not counted).",
-           "Median time lost driving through the pit lane at this circuit.",
+           "Median elapsed time between pit entry and exit, including the stop. This is not net time lost against staying on track.",
            "Green-flag position changes per car-lap at this circuit. Higher means passing is easier.",
            "Track temperature on the lap before you stop."),
   step = c(1, 0.05, 1, 1, 0.1, 0.001, 1),
@@ -67,7 +67,7 @@ build_explorer <- function(pairs = read_pairs()) {
       models = lapply(setNames(names(EXPLORER_MODELS), names(EXPLORER_MODELS)),
                       function(id) fit_model(SPECS[[id]], rows, oc)),
       plain = plain, ranges = ranges, support = support,
-      observed = rows[, c("gap_before_sec", "delay_group", oc), with = FALSE],
+      observed = training_core(pairs)[, c("gap_before_sec", "delay_group", "event_id", oc), with = FALSE],
       n_pairs = nrow(rows), n_races = uniqueN(rows$event_id))
   }
   fits
@@ -110,7 +110,9 @@ scenario_curve <- function(ex, outcome, model_id, group, values = list()) {
   m <- ex[[outcome]]$models[[model_id]]
   out <- cbind(data.table(gap_sec = gaps, delay_group = group),
                predict_with_range(m, scenario_rows(ex, outcome, gaps, group, values)))
-  attr(out, "crossings") <- c(p50 = crossing(gaps, out$p, 0.50), p25 = crossing(gaps, out$p, 0.25))
+  statuses <- lapply(c(p50 = 0.50, p25 = 0.25), function(t) crossing_status(gaps, out$p, t))
+  attr(out, "crossings") <- vapply(statuses, function(s) s$x, numeric(1))
+  attr(out, "crossing_status") <- vapply(statuses, function(s) s$status, character(1))
   out
 }
 
@@ -140,5 +142,26 @@ feature_swings <- function(ex, outcome, model_id, gap, group, values) {
 observed_near <- function(ex, outcome, gap, group, width = 0.5) {
   o <- ex[[outcome]]$observed
   near <- o[delay_group == group & abs(gap_before_sec - gap) <= width]
-  list(n = nrow(near), kept = sum(near[[outcome]] == 1), lo = gap - width, hi = gap + width)
+  known <- !is.na(near[[outcome]])
+  list(n = sum(known), total = nrow(near), missing = sum(!known),
+       races = uniqueN(near$event_id[known]), kept = sum(near[[outcome]][known] == 1),
+       lo = gap - width, hi = gap + width)
+}
+
+# A threshold has a simple verbal interpretation only if the entire curve supports it.
+crossing_description <- function(curve, key) {
+  x <- attr(curve, "crossings")[[key]]
+  if (is.finite(x)) return(sprintf("%.2f s", x))
+  status <- attr(curve, "crossing_status")[[key]]
+  threshold <- c(p50 = 0.5, p25 = 0.25)[[key]]
+  if (identical(status, "flat_at_threshold")) return("flat at threshold")
+  if (identical(status, "multiple_downward_crossings")) return("ambiguous: multiple crossings")
+  if (all(curve$p < threshold)) return("below throughout support")
+  if (all(curve$p > threshold)) return("above throughout support")
+  "no unique downward crossing"
+}
+
+# This controls both plots and threshold tiles: delay comparisons require one clock.
+comparison_groups <- function(outcome, selected_group) {
+  if (outcome == "success_common_h3") c("d1", "d23") else selected_group
 }

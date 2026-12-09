@@ -1,0 +1,96 @@
+{
+  "training_core_pairs": 564,
+  "arithmetic": {
+    "reference_clock": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "comparison_clock": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "common_clock": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "reference_gap_sec": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "tyre_age_difference": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "cars_between": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "comparison_signed_gap_sec": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "success_h0": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "success_h3": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "success_h5": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "success_common_h0": {
+      "checked": 564,
+      "mismatches": 0
+    },
+    "success_common_h3": {
+      "checked": 564,
+      "mismatches": 0
+    }
+  },
+  "censoring": {
+    "total": 564,
+    "complete": 473,
+    "missing": 91,
+    "successes": 108,
+    "missing_already_behind": 73,
+    "missing_not_known_failed": 18,
+    "complete_case_rate": 0.22832980972515857,
+    "known_failure_sensitivity": 0.1978021978021978,
+    "logical_lower_bound": 0.19148936170212766,
+    "logical_upper_bound": 0.22340425531914893
+  },
+  "post_training_circuits": [
+    "madring",
+    "sepang"
+  ],
+  "affected_core_feature_rows": {
+    "transfer/sepang": 4
+  },
+  "archived_file_sha256": {
+    "data/derived/frozen/crossing_intervals.csv": "a03a0186f01226086467d39e3c601380869a93627bb25b481387de662194b6e2",
+    "data/derived/frozen/fitting_failures.csv": "90326af41e3024ae476d5b4c86df9792ae1e1b14d048086a2cb5c5e3819ff528",
+    "data/derived/frozen/freeze.json": "0cd2ec445940bb81d317c11c94b77a03ea6472a9026bde0e6e0d3eace01c9087",
+    "data/derived/frozen/predictions.csv": "c0e9bc302165d514da468fa360fdeeae1c93062b9c652a8a8018038aae53657a",
+    "data/derived/frozen/window_grid.csv": "01691489fbf9bad55d3c2727ccd3bf27c7955deddce7ec4a126efb2f207d6274",
+    "evaluation/locked_results/test/calibration.csv": "adeae0c00c804d9c27a8e0725c73795c6d96bae238d19154d19cf0b4db6d5e06",
+    "evaluation/locked_results/test/calibration.png": "a7592f9a13a11efeaa715c80953cdbdf8834276f847e38df705e5d597b07e0b0",
+    "evaluation/locked_results/test/crossings.csv": "72828475db9eb2a10db14a42f3689388504ce3888f5871c3990de57895da0dbf",
+    "evaluation/locked_results/test/metric_intervals.csv": "86c3ec96604fb2f91a7977a03f4b8b8bd11e8c2238fb6d4814a7fa50075b84c9",
+    "evaluation/locked_results/test/metrics.csv": "d8197604d44fd1e175abaedfbb9638d4432ba2574675a42e830e063946885156",
+    "evaluation/locked_results/test/run.json": "961da2549d33a7d6e8356030443d6fa21346371da0ece7cc2ba67f40a9046b64",
+    "evaluation/locked_results/test/supported_window_grid.csv": "b1d3b1dc3aee3b4cb581ca112fe557f882187ba1826050265f2086de0ffa1f24",
+    "evaluation/locked_results/transfer/calibration.csv": "c904e893b752da09389092ff281d09d6ddf4c5aa45cb55a68f0e9dda232c7252",
+    "evaluation/locked_results/transfer/calibration.png": "1722f76c8e988e3ea9bd984a4d5eca8e0d10fe022bce33b87512bf4b3ab87117",
+    "evaluation/locked_results/transfer/crossings.csv": "bc92f1f6cc03b0b02c800f6d66949fc01875ebf6bd79198ff7eb2bcc025e4169",
+    "evaluation/locked_results/transfer/metric_intervals.csv": "31e40688147482a3bd612eb9a990e6778e25ca70a37f24f78d3d78d5096553ab",
+    "evaluation/locked_results/transfer/metrics.csv": "4d3e7356715624249d63fcb71bd809f5da4b537c3331d76be6a4d730ac307bbb",
+    "evaluation/locked_results/transfer/run.json": "c73cbe0dd7ed7ad60092f919b9c7180c611487132d3e24f6f6b35356c847b968",
+    "evaluation/locked_results/transfer/supported_window_grid.csv": "550b9f3ebff14e5ecb1a7629ad5eaf3dab4f034b5b3b9e640a6c06f00ce51c8d",
+    "evaluation/locked_receipts/test.json": "7d2089688b9f13e4f0ffdb0999cfaa67c58296f67098a352e3438d530bfed0b5",
+    "evaluation/locked_receipts/transfer.json": "f075a02b6848f88cb619505921de1bd7f8dcef38904f9fcbc04e11dc2a4af343"
+  },
+  "heldout_outcomes_scored": false
+}

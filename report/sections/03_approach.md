@@ -1,7 +1,7 @@
 # How we estimate the window
 
 ::: {custom-style="Takeaway"}
-**In plain terms.** The model turns the starting gap and the race situation into a chance of success. Each race gets its own baseline, so one unusual race cannot drive the result. The 2024 season was used like a practice exam to choose which extra features to keep, under a rule written down beforehand, and 2025 was kept locked until the model was frozen.
+**In plain terms.** The model turns the starting gap and the race situation into a conditional chance of success. Race baselines and resampling account for shared race conditions, though influential races can still matter. The 2024 season selected extra features under a rule written down beforehand. An earlier prototype had exposed some 2025 outcomes before the freeze (D-011); the recorded evaluation therefore has a holdout-exposure caveat.
 :::
 
 **Why a model and not just a table.** The simplest answer would be a table of how
@@ -24,11 +24,13 @@ us ask what happens when one thing changes and the rest stays fixed.
   so we show a separate curve for each delay rather than treating it as a feature.
 - *A baseline for each race.* Pairs in the same race share the track, the weather and
   the tyre behaviour. Each race therefore gets its own baseline (a random intercept),
-  so twenty pairs from one odd race count as one race's worth of evidence, not twenty
-  independent ones. Predictions are made for a new race, averaging over race
+  to model correlation among pairs within a race. Whole-race resampling also keeps
+  that clustering intact. Predictions are made for a new race, averaging over race
   baselines.
-- *Only what the pit wall knows.* Every feature is measured at the end of the lap
-  before the first stop, the moment the call is made.
+- *Decision-time features, with an important exception.* Pair-specific inputs use the
+  lap before the first stop. Circuit summaries pool 2018-2023 races; for circuits
+  absent from training, the builder uses their first later race's pit-lane times.
+  That exception is retrospective information, not a prospective input (section 5).
 
 | Feature | Why a strategist would care |
 | ---------------------------------------- | -------------------------------------------------- |
@@ -85,13 +87,15 @@ means in practice, and where we check it.
    changes both the level and the slope over the gap; every other feature shifts the
    log-odds by a fixed amount per unit, the same at every gap. A slow stop, in the
    extension that adds it, is assumed to have the same effect at every gap and delay.
-6. **Decision-time features only.** Nothing measured after the chaser's stop enters
-   the model. Where recent pace is missing (about 3% of core pairs) it is filled with
-   the training median.
+6. **Prospective availability is not fully met.** Pair-specific inputs use the
+   reference lap, but circuit aggregates and the unseen-circuit fallback have the
+   retrospective limitations above. Missing recent pace (about 3% of core pairs)
+   is filled with the training median.
 7. **Missing outcomes are set aside.** Pairs whose follow-up was interrupted are
    dropped, not counted as failures. This assumes the dropped pairs are not very
-   different from the rest. Appendix A.6 checks it: counting the known failures among
-   them moves the training success rate by about one point (22.8% against 21.9%).
+   different from the rest. Including known failures lowers the training success
+   rate from 22.8% to 19.8%; a separate two-part estimate is 21.9% (Appendix A.6).
+   Neither sensitivity calculation rules out selection bias.
 8. **Association, not cause.** Every undercut in the data was chosen by a team that
    expected it to work, and the rival chose its delay. The window says how often
    these chosen undercuts worked. Applying it to a new call assumes that call looks

@@ -110,10 +110,11 @@ what a strategist would expect and against the raw outcomes.
   chaser's fresh tyres have to gain time, so the window should widen with the delay,
   and it does. Among the pairs the leader conceded at the common lap more often when
   it waited three laps than two (39% against 25%).
-- **An undercut beats the alternatives.** Stopping first should be better than stopping
-  on the same lap or second. At a 1 to 2 s gap, same-lap stops kept the place in 18%
+- **Undercuts had higher observed success in some comparisons.** At a 1 to 2 s gap, same-lap stops kept the place in 18%
   of cases and stops where the rival went first in 19%, against 31% for one-lap
-  undercuts, and undercuts did better in every gap band up to 3 s.
+  undercuts. The pattern appeared in every gap band up to 3 s, but the teams selected
+  their strategies. These rates do not identify what the same driver would have
+  achieved by choosing a different action.
 - **A faster chaser does better.** A chaser that has been slower than the rival over
   the last three laps has a narrower window, and a faster one a wider window.
 - **Cars between help.** This one is less obvious. A plausible reason is that a chaser
@@ -138,7 +139,7 @@ what a strategist would expect and against the raw outcomes.
 ## How it held up on new seasons
 
 ::: {custom-style="Takeaway"}
-**In plain terms.** On a season the model had never seen, the extra features may have helped a little, but one season of races is too few to prove it. Both models also expected undercuts to work somewhat more often than they did in 2025, and that difference could be chance.
+**In plain terms.** The recorded 2025 scores do not establish a gain from the extra features. Both models predicted more successes than occurred. Prior prototype exposure limits the independence of this test, and no race-aware interval for calibration error was saved.
 :::
 
 The test for a strategist is simple: on races the model never saw, does it forecast
@@ -161,12 +162,16 @@ small. The 2024 gain is larger because 2024 was used to choose the model, so it 
 optimistic.
 
 **Both models predicted more successes than 2025 delivered.** Of 114 pairs, 19 kept
-the place (16.7%, 95% interval 10.9% to 24.6%). Both mean predictions, 23.4% for the
-final model and 22.6% for the gap-only curve, sit inside that interval, so the
-over-prediction is suggestive, not established. In 2026, 7 of 44 pairs kept the place
-(15.9%), and both models sit inside its interval too.
+the place (16.7%). The final model predicted 23.4%, an over-prediction of 6.7
+percentage points; the gap-only curve predicted 22.6%, a difference of 5.9 points.
+These are descriptive calibration errors. The saved evaluation has race-bootstrap
+intervals for model scores, but no such interval for calibration error. The
+pair-level Wilson interval for the observed share (10.9% to 24.6%) ignores shared
+races, and a prediction lying inside it is not a calibration test. In 2026, 7 of 44
+pairs kept the place (15.9%); that partial-season description also has the circuit
+input limitation described in section 5.
 
-![Mean predicted success rate against the observed rate in each held-out season, three-lap outcome. In 2024 both models matched the observed 23%; in 2025 undercuts worked less often (16.7%, 95% interval 11% to 25%) than both models predicted (about 23%), a gap the sample cannot establish; in 2026 the final model predicts 17.4% and the gap-only curve 22.5% against an observed 15.9%, and both sit inside the observed share's 95% interval (8% to 29%).](../R/output/figures/predicted_vs_observed.png)
+![Mean predicted success rate against the recorded observed rate in each later season, three-lap outcome. The final model predicts 23.4% against 16.7% observed in 2025, and 17.4% against 15.9% in partial 2026. These are descriptive calibration comparisons, not significance tests. 2024 selected the model; 2025 had prior prototype exposure; four 2026 core pairs use a circuit input from that same race.](../R/output/figures/predicted_vs_observed.png)
 
 **What this means for a strategist.** The starting gap and the expected response
 carry most of the information. Recent pace and cars between move the window in a
