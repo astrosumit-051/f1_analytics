@@ -36,11 +36,11 @@ slider_plain <- function(col, outcome = DEFAULT_OUTCOME) {
 # How each slider's value is written next to its name, and the words at its two ends.
 SLIDER_STYLE <- data.table(
   column = c("gap", FEATURES$column),
-  unit = c(" s", " laps", " s/lap", "", "", " s", "", " &deg;C"),
-  digits = c(2, 0, 2, 0, 0, 1, 3, 0),
-  sign = c(FALSE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE),
-  left = c("Right behind", "Yours newer", "You faster", "None", "Clear air", "Short lane", "Hard to pass", "Cool"),
-  right = c("Far back", "Yours older", "You slower", "More", "Traffic", "Long lane", "Easy to pass", "Hot"))
+  unit = c(" s", " laps", " s/lap", "", " s", "", " &deg;C"),
+  digits = c(2, 0, 2, 0, 1, 3, 0),
+  sign = c(FALSE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE),
+  left = c("Right behind", "Yours newer", "You faster", "Clear air", "Short lane", "Hard to pass", "Cool"),
+  right = c("Far back", "Yours older", "You slower", "Traffic", "Long lane", "Easy to pass", "Hot"))
 
 #' A value written the way the app's JavaScript writes it (keep the two in step).
 format_value <- function(col, v) {
@@ -170,9 +170,9 @@ ui <- fluidPage(
             radioButtons("response", NULL, choices = RESPONSES, selected = 1, inline = TRUE, width = "100%"))),
       div(class = "card",
         h3("The race situation"),
-        p(class = "sub", "Starts at the plain pair: no car between, average pace, tyres, circuit and weather."),
+        p(class = "sub", "Starts at the plain pair: average pace, tyres, circuit and weather. Cars between is held at none, as in the report."),
         h4("Backed by past races"),
-        lapply(c("recent_pace_diff_sec", "cars_between_at_ref"), feature_slider),
+        feature_slider("recent_pace_diff_sec"),
         h4("Weak evidence: effect not confirmed in past races"),
         p(class = "sub", "The model uses these, but their effects are small next to their uncertainty. Read any change they make as a guess."),
         lapply(c("tyre_age_diff", "rejoin_traffic_cars", "circuit_pitlane_median_sec", "overtaking_difficulty", "track_temp_c"),
@@ -256,19 +256,6 @@ server <- function(input, output, session) {
     if (input$model == "baseline_gap_v1")
       notes <- c(notes, list(div(class = "note", "The gap-only model ignores the race situation sliders.")))
     unsupported <- FALSE
-    if ("cars_between_at_ref" %in% used) {
-      cars <- values()$cars_between_at_ref
-      most <- max_cars_near(EX, input$outcome, input$gap)
-      if (!is.na(most) && cars > most) {
-        unsupported <- TRUE
-        notes <- c(notes, list(div(class = "note strong", sprintf(paste(
-          "No past pit cycle within 0.5 s of this gap had %d cars between (the most was %d), so this number has no data behind it.",
-          "Several cars rarely fit inside a small gap."), round(cars), most))))
-      } else if (cars >= 1)
-        notes <- c(notes, list(div(class = "note", paste(
-          "Cars between: in past races one car made no clear difference, and two or more helped, mostly at gaps above 3 s.",
-          "The model adds the same step for every car, so read this change as rough."))))
-    }
     if (input$model != "baseline_gap_v1") {
       nn <- nearest_pair(EX, input$outcome, input$model, input$gap, values())
       if (nn$distance > nn$limit) {
@@ -389,8 +376,8 @@ server <- function(input, output, session) {
         "the app also shows them when the inputs match the selected outcome's plain-pair grid point."),
         e$n_pairs, e$n_races)),
       p("Only the gap, the rival's delay and recent pace hold up when the model is tested on seasons it did not see.",
-        "Cars between matters as a step at two cars, not as a steady trend, and the inputs marked 'weak evidence' are not",
-        "confirmed. In those checks the model's chances were also somewhat too extreme, and undercuts worked less often in",
+        "The inputs marked 'weak evidence' are not confirmed. Cars between is held at none, as in the report's window:",
+        "in past races it mattered only as a step at two cars, mostly from far back, so it is not a control here. In those checks the model's chances were also somewhat too extreme, and undercuts worked less often in",
         "2022 and 2023 (about 18% to 20%) than in 2018 to 2021 (about 26%), which the model does not account for."),
       p("The chance is an association learnt from past races, not a promise: it cannot see tyre compounds, team orders or a",
         "safety car later in the stint. Held-out 2024 to 2026 results are not used here."))

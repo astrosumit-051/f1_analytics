@@ -20,9 +20,9 @@
   too extreme (calibration slope 0.74).
 - **Straight-line effects.** Every input except the gap shifts the chance by a fixed
   amount per unit. For cars between, this misses a step at two cars and gives
-  impossible answers for many cars at a small gap. Other inputs can also be pushed to
-  combinations no past race had. The explorer and the Pit Wall Assistant now flag
-  both.
+  impossible answers for many cars at a small gap, so the explorer no longer offers it
+  as a control. Other inputs can also be pushed to combinations no past race had. The
+  explorer and the Pit Wall Assistant flag these.
 - **Undercuts got harder.** Success fell from about 26% in 2018 to 2021 to 18% in 2023
   and 16.7% in 2025. The model pools all seasons, so its window is probably somewhat
   too wide for current cars.
@@ -35,6 +35,6 @@
 
 **Next steps.** Model whether the rival answers at all, so the window can be combined
 with that chance; keep the 114 pairs with deleted laps; fit a smaller model (the gap,
-the delay, recent pace, and two or more cars between as a single step) and allow for
-the change over seasons; and test it on a full season under the 2026 rules, since the
+the delay and recent pace), test whether cars between or the chaser's race position
+adds anything to it, and allow for the change over seasons; and test it on a full season under the 2026 rules, since the
 2025 test cannot be repeated.

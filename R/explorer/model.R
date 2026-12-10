@@ -18,29 +18,33 @@ EXPLORER_OUTCOMES <- c(success_common_h3 = "Ahead from your stop lap + 4 through
 # The inputs a person can move, in the words the app shows. `step` is the slider step;
 # `integer` inputs take whole numbers. Plain-pair values and slider ranges come from the data.
 FEATURES <- data.table(
-  column = c("tyre_age_diff", "recent_pace_diff_sec", "cars_between_at_ref", "rejoin_traffic_cars",
+  column = c("tyre_age_diff", "recent_pace_diff_sec", "rejoin_traffic_cars",
              "circuit_pitlane_median_sec", "overtaking_difficulty", "track_temp_c"),
   label = c("Tyre age difference (laps)", "Recent pace difference (s per lap)",
-            "Cars between you and the rival", "Cars you would rejoin into",
+            "Cars you would rejoin into",
             "Pit-lane time at the circuit (s)", "Passes per car-lap at the circuit",
             "Track temperature (deg C)"),
   help = c("Your tyre age minus the rival's. Positive: your tyres are older.",
            "Your median lap time minus the rival's over the last three laps. Positive: you have been slower.",
-           "Cars crossing the line between you and the rival on the lap before you stop.",
            "Cars projected to be within 2 s ahead of where you rejoin after your stop (rival not counted).",
            "Median elapsed time between pit entry and exit, including the stop. This is not net time lost against staying on track.",
            "Green-flag position changes per car-lap at this circuit. Higher means passing is easier.",
            "Track temperature on the lap before you stop."),
-  step = c(1, 0.05, 1, 1, 0.1, 0.001, 1),
-  integer = c(TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, FALSE),
+  step = c(1, 0.05, 1, 0.1, 0.001, 1),
+  integer = c(TRUE, FALSE, TRUE, FALSE, FALSE, FALSE),
   # Train-only checks (analysis/sensitivity/model_checks.py, issue #76): the rival's
-  # delay, recent pace and the gap hold up; cars between is real but a step at 2 cars;
-  # the other five are not confirmed (95% intervals cross zero).
-  evidence = c("weak", "supported", "step", "weak", "weak", "weak", "weak"),
-  # Highest value a slider offers. Training pairs with 4 to 9 cars between are few (23)
-  # and the model's straight-line effect runs away there (93% at 9 cars, 1 s).
-  cap = c(NA, NA, 3, NA, NA, NA, NA)
+  # delay, recent pace and the gap hold up; the other five are not confirmed (95%
+  # intervals cross zero).
+  evidence = c("weak", "supported", "weak", "weak", "weak", "weak"),
+  # Highest value a slider offers (none capped now).
+  cap = c(NA, NA, NA, NA, NA, NA)
 )
+
+# Cars between is not a control (D-023). final_v1 still uses it, and the app holds it at
+# the plain pair's value, no car between, which is how the report draws the window. Its
+# straight-line term ran away at small gaps (93% with nine cars at 1 s), and in the
+# training data it shows as a step at two cars, mostly at gaps of 4 to 6 s.
+HIDDEN_AT_PLAIN <- "cars_between_at_ref"
 
 #' Label shown next to an input whose effect the training data do not confirm.
 WEAK_TAG <- "weak evidence"
@@ -64,7 +68,7 @@ build_explorer <- function(pairs = read_pairs()) {
       v <- as.numeric(rows[[column]]); v <- v[!is.na(v)]
       # Counts of cars run over everything seen; the rest over the middle 98%, so a
       # handful of extreme pairs (tyre gaps of 25 laps) do not stretch the slider.
-      whole <- column %in% c("cars_between_at_ref", "rejoin_traffic_cars")
+      whole <- column %in% "rejoin_traffic_cars"
       lo <- if (whole) min(v) else quantile(v, 0.01, names = FALSE)
       hi <- if (whole) max(v) else quantile(v, 0.99, names = FALSE)
       if (!is.na(cap)) hi <- min(hi, cap)
@@ -81,7 +85,6 @@ build_explorer <- function(pairs = read_pairs()) {
       plain = plain, ranges = ranges, support = support,
       neighbours = lapply(models, function(m) neighbour_reference(rows, m$spec$numeric)),
       observed = training_core(pairs)[, c("gap_before_sec", "delay_group", "event_id", oc), with = FALSE],
-      observed_all = rows[, .(gap_before_sec, cars_between_at_ref)],
       n_pairs = nrow(rows), n_races = uniqueN(rows$event_id))
   }
   fits
@@ -111,13 +114,6 @@ nearest_pair <- function(ex, outcome, model_id, gap, values = list()) {
   }, numeric(1))
   z <- (x - ref$centre) / ref$scale
   list(distance = sqrt(min(colSums((t(ref$Z) - z)^2))), limit = ref$limit)
-}
-
-#' Most cars between seen in training pairs within `width` seconds of a gap.
-max_cars_near <- function(ex, outcome, gap, width = 0.5) {
-  o <- ex[[outcome]]$observed_all
-  v <- o[abs(gap_before_sec - gap) <= width, cars_between_at_ref]
-  if (length(v)) max(v) else NA_integer_
 }
 
 #' A scenario row: the plain pair with the given gap, delay group and feature values.

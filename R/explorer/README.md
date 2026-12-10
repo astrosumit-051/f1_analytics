@@ -29,15 +29,13 @@ Packages: `shiny`, `ggplot2`, `data.table`. It needs only the committed
 Train-only checks (`analysis/sensitivity/model_checks.py`) found where the final model
 stops being trustworthy. The app now:
 
-* groups the inputs: recent pace and cars between are "backed by past races"; tyre-age
-  difference, rejoin traffic, pit-lane time, passing rate and track temperature are
-  marked **weak evidence** (their 95% intervals cross zero), here and in the swing chart;
-* stops the cars-between slider at 3 (it used to reach 9, where the straight-line term
-  gave 93% at a 1 s gap from a single training pair);
-* shows a red note and fades the big number when the cars between exceed the most seen
-  in any training pair within 0.5 s of the gap (at a 1 s gap that is 1 car);
-* explains, whenever cars between is 1 or more, that past races show a step at 2 cars,
-  mostly at gaps above 3 s, while the model adds the same step per car;
+* has no cars-between control (D-023). `final_v1` still uses cars between, and the app
+  holds it at none, the plain pair's value, as the report's window does. Its
+  straight-line term gave 93% with nine cars at a 1 s gap, and in past races it shows
+  only as a step at two cars, mostly at gaps of 4 to 6 s;
+* groups the inputs: recent pace is "backed by past races"; tyre-age difference,
+  rejoin traffic, pit-lane time, passing rate and track temperature are marked
+  **weak evidence** (their 95% intervals cross zero), here and in the swing chart;
 * shows a red note and fades the big number when the whole combination of settings is
   further from the nearest training pair (gap and the model's inputs, each in training
   SDs) than 99% of training pairs are from theirs, even if each slider is in range.
@@ -73,7 +71,7 @@ The primary outcome shows only the selected response because its comparison lap
 differs between delays. Changing outcome resets the feature defaults to that
 outcome's plain profile. Nearby historical rates include completed, missing and
 total pairs and contributing races. Multiple threshold crossings are labelled
-ambiguous. Inputs are never silently clipped; the cars-between slider simply stops at 3. The approximate 95% fit interval
+ambiguous. Inputs are never silently clipped. The approximate 95% fit interval
 holds the race SD fixed; it is not a prediction interval or simultaneous band.
 
 This is an educational and retrospective tool. Circuit inputs are retrospective

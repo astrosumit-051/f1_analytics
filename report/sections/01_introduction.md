@@ -20,9 +20,9 @@ fitted a model on 2018 to 2023, chose its final form on 2024, and tested it once
   chance falls below 25% at 2.63 s instead of 1.87 s.
 - Only three inputs hold up when the model is tested on seasons it did not see: the
   gap, how long the rival waits, and the chaser's recent pace. A faster chaser has a
-  wider window, and a slow pit stop narrows it quickly. Two or more cars between the
-  two drivers also helped, but mostly from far back, and the model's other five
-  inputs are not confirmed.
+  wider window, and a slow pit stop narrows it quickly. The model's other five inputs
+  are not confirmed. Cars between the two drivers is a side finding: two or more
+  helped, but mostly from far back, so we do not use it to move the window.
 - The full model is best read as a gap curve with a pace adjustment. On the training
   seasons, a model with only the gap, the delay and recent pace scored as well as the
   full model, and the full model's chances were too extreme.
