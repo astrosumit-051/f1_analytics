@@ -9,13 +9,17 @@ happened.
 
 ![Pit Wall Assistant](screenshot.png)
 
+It is also the **Pit Wall tab** of the dashboard (`R/dashboard`, issue #79), which shows
+this same file. Since #79 the page is light (better on a projector), has one chart with a
+Chance / Gap switch, and keeps the caveats in hover text; `?theme=dark` gives the dark look.
+
 ## Open it in class
 
 Double-click `pit_wall_assistant.html`. It is one file with the data inside, no
 external scripts, fonts or network calls, so it works offline in any browser. No R is
 needed to present it.
 
-Keys: `←` `→` step a lap, `Space` play, `R` reveal, `N` next battle, `S` random battle.
+Keys: `←` `→` step a lap, `Space` play, `R` reveal, `N` next battle, `S` random battle (`?` lists them).
 Click a chart to jump to a lap. `pit_wall_assistant.html?battle=2025_22:hamilton:29:hulkenberg:30`
 opens one battle directly.
 
