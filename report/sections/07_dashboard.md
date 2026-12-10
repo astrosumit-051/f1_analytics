@@ -7,7 +7,7 @@ people who would use it. It has three tabs, each answering one question (Table 1
 
 | Tab | Question it answers | What it shows |
 | ------------- | ------------------------------- | ------------------------------------------------------------ |
-| Pit Wall | Box now or stay out? | Real 2025 battles replayed lap by lap, with the chance and the call: *box now* at 50% or more, *marginal* at 25% to 50%, *stay out* below 25%. "Reveal what happened" shows the result of that battle only. |
+| Pit Wall | Box now or stay out? | Real 2025 battles replayed lap by lap, with the chance and the call: *box now* at 50% or more, *marginal* at 25% to 50%, *stay out* below 25%. Reveal shows what happened in that battle. |
 | What-if | How do the gap and the rival's answer change the odds? | Set the gap, the rival's response and recent pace; see the chance, its likely range, how many past cases near that gap held, and the curve. Unconfirmed inputs are folded away and marked as weak. |
 | Accuracy | Did the model hold up on races it never saw? | The saved 2025 and 2026 results against the gap-only curve, with a calibration chart. It scores nothing new. |
 
@@ -18,9 +18,9 @@ report's window does, so its numbers match Section 5. The Pit Wall and Accuracy 
 use the version frozen on 2018 to 2024, so the two can differ by a point or two. There
 is no cars-between control (Section 6.3).
 
-![Figure 5. The What-if tab. A chaser 1 s behind a rival that pits the next lap has a 46% chance, as in Table 7. Below the number are its likely range, how often similar past cases held, and where the chance falls below 50% and 25%. The chart shows the chance at every gap for both rival responses, with a switch under it for the rival's response; the gap and pace controls sit in the panel on the right.](figures/dashboard_whatif.png){width=5in}
+![Figure 5. The What-if tab. A chaser 1 s behind a rival that pits the next lap has a 46% chance, as in Table 7. Below the number are its likely range, how often similar past cases held, and where the chance falls below 50%; the chart shows the chance at every gap for both rival responses.](figures/dashboard_whatif.png){width=5in}
 
-![Figure 6. The Pit Wall tab on a 2025 battle (Las Vegas, lap 28, Hamilton 0.8 s behind Hülkenberg). The model gives 82%, a "box now" call, and the chart shows how the chance rose over the previous laps. The result stays hidden until "Reveal what happened" is pressed.](figures/dashboard_pitwall.png){width=5in}
+![Figure 6. The Pit Wall tab on a 2025 battle (Las Vegas, lap 28, Hamilton 0.8 s behind Hülkenberg). The model gives 82%, a "box now" call, and the chart shows how the chance rose over the previous laps. The result stays hidden until Reveal is pressed.](figures/dashboard_pitwall.png){width=5in}
 
 [Check: the dashboard is in pull request #80 and is not merged yet. Update these two
 screenshots and this section if the tabs change before submission.]{.mark}
