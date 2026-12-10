@@ -328,3 +328,28 @@ add a new one that says which entry it supersedes, and change the old one's stat
   1.29-2.71 s to 1.21-2.64 s, and the 500-cycle count at 1 s from 234 to 262).
 - Affects: `report/` (sections 2, 4, 6, Appendices A and B). No model, definition,
   point estimate or held-out result changes.
+
+## D-020  The Pit Wall Assistant demo shows each 2025 battle's recorded result
+- Date: 2026-12-08
+- Status: accepted
+- Decided by: Sumit, 2026-12-08 (Aiden has not reviewed). This is an exception to the CLAUDE.md
+  rule that 2025 outcomes are read only in the locked-test issue. It covers only the
+  per-battle reveal described here.
+- Issue or PR: #68
+- Decision: The class demo in `R/pitwall/` replays the 130 core pit battles of 2025.
+  On every lap before the stop it shows the frozen `final_v1` chance (the 2018-2024
+  refit of D-012, never refitted) from the features known at the end of that lap.
+  After a "reveal" it shows that one battle's recorded `success_h3`, follow-up status
+  and comparison-lap gap. The demo computes no rate, score, calibration or summary of
+  2025 outcomes, and the only 2025 summary it quotes is the recorded locked result
+  (about 23% predicted against 16.7% observed, `evaluation/locked_results/test/`).
+  The headline chance blends the one-lap and two-to-three-lap responses with the
+  share of one-lap responses among the 2018-2023 core pairs (0.566, a count, not an
+  outcome). The decision-lap chance must equal `R/output/frozen/predictions.csv`;
+  `R/pitwall/test_pitwall.R` checks it.
+- Why: the locked test ran once on 27 November (D-013) and its scores are published,
+  so showing a single battle's result changes nothing that could still be tested.
+  2025 is the honest season for a demo because the model never saw it. 2026 is left
+  out, because its transfer check (D-014) is descriptive only.
+- Affects: new `R/pitwall/`, one row in `R/README.md`. No handoff table, model, frozen
+  prediction or held-out score changes.
