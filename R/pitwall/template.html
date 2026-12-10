@@ -3,224 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pit Wall Assistant: 2025 undercut calls</title>
-<!-- Built by R/pitwall/build_page.R from R/pitwall/data/pitwall_2025.json (issue #68).
-     Self-contained: no external scripts, fonts or network calls, so it runs offline. -->
+<title>Pit Wall: 2025 undercut calls</title>
+<!-- Built by R/pitwall/build_page.R from R/pitwall/data/pitwall_2025.json (issues #68, #79).
+     Self-contained: no external scripts, fonts or network calls, so it runs offline.
+     ?embed=1 hides the brand (the dashboard's Pit Wall tab), ?theme=dark switches to dark. -->
 <style>
 :root {
-  color-scheme: dark;
-  --page: #0f0f10;
-  --surface-1: #191919;
-  --surface-2: #222224;
-  --line: #333336;
-  --grid: #2a2a2d;
-  --text-primary: #efefef;
-  --text-secondary: #9c9c9c;
-  --chaser: #338ced;     /* categorical slot 1 (dark) */
-  --leader: #e76624;     /* categorical slot 2 (dark) */
-  --good: #0aac23;
-  --warning: #fbb315;
-  --critical: #dc3c3d;
+  --page: #f7f7f8; --card: #ffffff; --soft: #f1f1f3; --line: #e4e4e7; --grid: #ececef;
+  --text: #18181b; --muted: #71717a; --faint: #a1a1aa;
+  --chaser: #2563eb; --leader: #ea580c; --accent: #e10600;
+  --good: #15803d; --warning: #b45309; --critical: #b91c1c;
+  --good-bg: #dcfce7; --warning-bg: #fef3c7; --critical-bg: #fee2e2;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f0f10; --card: #19191b; --soft: #232326; --line: #333336; --grid: #2a2a2d;
+  --text: #efefef; --muted: #a1a1aa; --faint: #6b6b72;
+  --chaser: #4b96f3; --leader: #f07a3c;
+  --good: #22c55e; --warning: #f5b324; --critical: #f05252;
+  --good-bg: #22c55e22; --warning-bg: #f5b32422; --critical-bg: #f0525222;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body {
-  background: var(--page); color: var(--text-primary); font-family: var(--sans);
-  font-size: clamp(13px, 1.05vw, 17px); line-height: 1.35;
-}
-.app { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 12px; height: 100vh;
-       padding: 14px 18px; max-width: 1680px; margin: 0 auto; }
-header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.brand { display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
-.brand h1 { font-size: 1.45em; letter-spacing: 0.12em; margin: 0; font-weight: 800; }
-.brand h1 span { color: var(--warning); }
-.brand .sub { color: var(--text-secondary); font-size: 0.9em; }
-.pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 0.8em;
-        color: var(--text-secondary); white-space: nowrap; }
-select, button {
-  font: inherit; color: var(--text-primary); background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: 8px; padding: 7px 10px; cursor: pointer;
-}
-select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--chaser); outline-offset: 2px; }
-button:hover { border-color: #55555a; }
-button.primary { background: var(--warning); color: #111; border-color: var(--warning); font-weight: 700; }
-button.primary:disabled { opacity: 0.35; cursor: default; }
-#race { max-width: 16em; } #battle { max-width: 30em; }
+body { background: var(--page); color: var(--text); font-family: var(--sans);
+       font-size: clamp(13px, 1.05vw, 17px); line-height: 1.4; -webkit-font-smoothing: antialiased; }
+.app { display: grid; grid-template-rows: auto auto minmax(180px, 1fr) auto auto; gap: 14px; height: 100vh;
+       padding: 16px 22px 12px; max-width: 1600px; margin: 0 auto; }
+.embed .app { padding: 10px 22px 6px; gap: 12px; grid-template-rows: auto auto minmax(140px, 1fr) auto auto; }
 
-.card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
-.label { color: var(--text-secondary); font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.brand .mark { width: 10px; height: 22px; background: var(--accent); border-radius: 2px; }
+.brand b { font-size: 1.35em; letter-spacing: -0.01em; }
+.brand span.sub { color: var(--muted); }
+.embed .brand { display: none; }
+.embed header { justify-content: flex-start; }
+select, button {
+  font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 7px 12px; cursor: pointer;
+}
+select:hover, button:hover { border-color: var(--faint); }
+select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--chaser); outline-offset: 2px; }
+#race { max-width: 15em; } #battle { max-width: 24em; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; padding: 9px 18px; }
+button.primary:disabled { opacity: 0.3; cursor: default; }
+button.ghost { background: transparent; }
+.help { width: 2.1em; height: 2.1em; padding: 0; border-radius: 50%; color: var(--muted); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.eyebrow { color: var(--muted); font-size: 0.9em; }
 
 /* row 1: the call and the track */
-.top { display: grid; grid-template-columns: minmax(320px, 0.95fr) 1.6fr; gap: 12px; }
-.call { display: grid; grid-template-rows: auto auto auto auto 1fr; gap: 6px; position: relative; overflow: hidden; }
-.call .lapline { display: flex; justify-content: space-between; align-items: baseline; }
-.call .lapnum { font-family: var(--mono); font-size: 1.05em; }
-.verdict { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
-.verdict .icon { width: 2.6em; height: 2.6em; border-radius: 50%; display: grid; place-items: center;
-                 font-weight: 900; font-size: 1.1em; color: #111; flex: none; }
-.verdict .word { font-size: 2.2em; font-weight: 900; letter-spacing: 0.04em; line-height: 1; }
-.verdict .why { color: var(--text-secondary); font-size: 0.9em; }
-.trust { font-size: 0.82em; line-height: 1.35; border-radius: 8px; padding: 6px 9px; display: none; }
-.trust.show { display: block; }
-.trust.rough { background: #f5c54222; color: var(--warning); border: 1px solid #f5c54255; }
-.trust.none { background: #e5484d22; color: var(--critical); border: 1px solid #e5484d55; }
-.feat.weak .k::after { content: " · weak"; opacity: 0.7; }
-.chance { display: flex; align-items: baseline; gap: 10px; }
-.chance .big { font-family: var(--mono); font-size: 3.6em; font-weight: 700; line-height: 1; }
-.chance .of { color: var(--text-secondary); max-width: 15em; }
-.meter { position: relative; height: 14px; background: var(--surface-2); border-radius: 7px; margin: 8px 0 18px; }
-.meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; transition: width .35s ease, background .35s; }
-.meter .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text-secondary); }
-.meter .tick span { position: absolute; top: 20px; transform: translateX(-50%); font-size: 0.72em; color: var(--text-secondary); white-space: nowrap; }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.split div { background: var(--surface-2); border-radius: 8px; padding: 6px 9px; }
-.split b { font-family: var(--mono); font-size: 1.25em; }
-.call.dim .verdict, .call.dim .chance, .call.dim .meter { opacity: 0.35; }
-.call .stamp { position: absolute; right: -58px; top: 30px; width: 230px; text-align: center; transform: rotate(35deg); background: var(--warning); color: #111;
-               font-weight: 900; font-size: 0.7em; letter-spacing: 0.1em; padding: 4px 0; display: none; }
-.call.decided .stamp { display: block; }
+.top { display: grid; grid-template-columns: minmax(320px, 0.8fr) 1.6fr; gap: 14px; }
+.call { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.call .eyebrow b { color: var(--text); }
+.verdict { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.verdict .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.verdict .word { font-size: 1.5em; font-weight: 800; letter-spacing: 0.02em; }
+.chance { display: flex; align-items: baseline; gap: 12px; }
+.chance .big { font-size: 4.6em; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.chance .of { color: var(--muted); max-width: 9em; line-height: 1.25; }
+.bullet { position: relative; height: 10px; border-radius: 5px; margin-top: 10px; overflow: hidden;
+          background: linear-gradient(to right, var(--critical-bg) 0 25%, var(--warning-bg) 25% 50%, var(--good-bg) 50% 100%); }
+.bullet .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; transition: width .35s ease, background .35s; }
+.scale { position: relative; height: 1.2em; font-size: 0.72em; color: var(--muted); }
+.scale span { position: absolute; transform: translateX(-50%); }
+.split { color: var(--muted); font-size: 0.85em; margin-top: 4px; }
+.split b { color: var(--text); font-variant-numeric: tabular-nums; }
+.trust { font-size: 0.8em; border-radius: 999px; padding: 3px 10px; align-self: flex-start; display: none; cursor: help; font-weight: 600; }
+.trust.show { display: inline-block; }
+.trust.rough { background: var(--warning-bg); color: var(--warning); }
+.trust.none { background: var(--critical-bg); color: var(--critical); }
+.call.dim .verdict, .call.dim .chance, .call.dim .bullet, .call.dim .split { opacity: 0.35; }
+.realcall { position: absolute; right: 16px; top: 16px; font-size: 0.72em; font-weight: 700; letter-spacing: 0.06em;
+            text-transform: uppercase; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 2px 9px; display: none; }
+.call.decided .realcall { display: block; }
 
-.track { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; }
-.trackhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.phase { font-size: 1.15em; font-weight: 700; min-height: 1.4em; }
-#strip { width: 100%; height: 170px; display: block; }
-.feats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.feat { background: var(--surface-2); border-radius: 8px; padding: 5px 8px; }
-.feat .v { font-family: var(--mono); font-size: 1.1em; }
-.feat .k { color: var(--text-secondary); font-size: 0.72em; }
+.track { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
+.phase { font-size: 1.2em; font-weight: 700; letter-spacing: -0.01em; min-height: 1.4em; }
+#strip { width: 100%; height: 150px; display: block; }
+.feats { display: flex; gap: 22px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; }
+.feat .k { color: var(--muted); font-size: 0.75em; }
+.feat .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.feat.weak .v { color: var(--muted); font-weight: 500; }
+.feat.weak .k::after { content: " · weak"; color: var(--faint); }
 
-/* row 2: charts */
-.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; }
-.chart { display: grid; grid-template-rows: auto 1fr; min-height: 0; }
-.chart h3 { margin: 0 0 4px; font-size: 0.95em; font-weight: 600; }
-.chart h3 small { color: var(--text-secondary); font-weight: 400; }
-.chart { overflow: hidden; }
-.chart svg { width: 100%; height: 100%; min-height: 0; display: block; }
-.axis text { fill: var(--text-secondary); font-size: 11px; font-family: var(--mono); }
+/* row 2: one chart, two views */
+.chart { display: grid; grid-template-rows: auto 1fr; min-height: 0; overflow: hidden; padding-bottom: 10px; }
+.chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.chart-head h3 { margin: 0; font-size: 1em; font-weight: 700; }
+.chart-head h3 small { color: var(--muted); font-weight: 400; }
+.seg { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 4px 14px; border-radius: 8px; color: var(--muted); }
+.seg button.on { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px #0000001f; }
+#chart { width: 100%; height: 100%; min-height: 0; display: block; }
+.axis text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .gridline { stroke: var(--grid); stroke-width: 1; }
-.tip { position: fixed; pointer-events: none; background: #000d; border: 1px solid var(--line); border-radius: 8px;
-       padding: 6px 9px; font-size: 0.85em; display: none; z-index: 10; white-space: nowrap; }
+.tip { position: fixed; pointer-events: none; background: var(--text); color: var(--page); border-radius: 8px;
+       padding: 5px 9px; font-size: 0.82em; display: none; z-index: 10; white-space: nowrap; }
 
 /* row 3: controls */
 .controls { display: grid; grid-template-columns: auto auto auto 1fr auto; gap: 10px; align-items: center; }
-#lap { width: 100%; accent-color: var(--warning); }
-.keys { color: var(--text-secondary); font-size: 0.75em; }
-.keys kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+#lap { width: 100%; accent-color: var(--text); }
 
-/* the result */
-.result { display: none; position: absolute; inset: 0; z-index: 3; border-radius: 14px; padding: 18px 20px; font-size: 1.05em; border: 2px solid; background: var(--surface-1); }
-.result.show { display: flex; flex-direction: column; justify-content: center; gap: 10px; animation: pop .4s ease; }
-.result .big { font-size: 2.1em; font-weight: 900; letter-spacing: 0.04em; line-height: 1.05; }
-.result .said { color: var(--text-secondary); }
-.result .again { position: absolute; right: 12px; bottom: 10px; font-size: 0.75em; color: var(--text-secondary); }
-.result.good { border-color: var(--good); background: linear-gradient(#0aac2322, #0aac2322), var(--surface-1); }
-.result.good .big { color: var(--good); }
-.result.bad { border-color: var(--critical); background: linear-gradient(#dc3c3d22, #dc3c3d22), var(--surface-1); }
-.result.bad .big { color: var(--critical); }
-.result.none { border-color: var(--text-secondary); }
-@keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
-footer { color: var(--text-secondary); font-size: 0.75em; display: flex; gap: 18px; flex-wrap: wrap; }
-footer b { color: var(--text-primary); font-weight: 600; }
-@media (max-width: 1000px) { .top, .charts { grid-template-columns: 1fr; } .feats { grid-template-columns: repeat(3, 1fr); } .app { height: auto; } }
+/* the result, shown only after Reveal, for this battle only */
+.result { display: none; position: absolute; inset: 0; z-index: 3; padding: 20px; border-radius: 14px; background: var(--card); }
+.result.show { display: flex; flex-direction: column; justify-content: center; gap: 8px; animation: pop .35s ease; }
+.result .big { font-size: 1.9em; font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }
+.result .said { color: var(--muted); font-size: 0.9em; }
+.result .again { color: var(--faint); font-size: 0.75em; margin-top: 6px; }
+.result.good { box-shadow: inset 0 0 0 2px var(--good); } .result.good .big { color: var(--good); }
+.result.bad { box-shadow: inset 0 0 0 2px var(--critical); } .result.bad .big { color: var(--critical); }
+.result.none { box-shadow: inset 0 0 0 2px var(--faint); }
+@keyframes pop { from { transform: scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+
+footer { color: var(--muted); font-size: 0.75em; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+footer b { color: var(--text); font-weight: 600; }
+.keys { display: none; position: fixed; right: 22px; top: 60px; z-index: 20; background: var(--card); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 16px; font-size: 0.85em; box-shadow: 0 8px 24px #0000001f; line-height: 1.9; }
+.keys.show { display: block; }
+.keys kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin-right: 4px; }
+@media (max-width: 1000px) { .top { grid-template-columns: 1fr; } .app { height: auto; } #chart { height: 260px; } }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="brand">
-      <h1>PIT WALL <span>ASSISTANT</span></h1>
-      <div class="sub">Real 2025 pit battles &middot; races the model never saw</div>
-    </div>
+    <div class="brand"><span class="mark"></span><b>Pit Wall</b><span class="sub">2025 races the model never saw</span></div>
     <select id="race" aria-label="Race"></select>
     <select id="battle" aria-label="Pit battle"></select>
-    <button id="surprise" title="Pick a random battle (S)">Surprise me</button>
+    <button id="surprise" class="ghost" title="Pick a random battle (S)">Shuffle</button>
+    <button id="keysBtn" class="help ghost" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
   </header>
 
   <section class="top">
     <div class="card call" id="callCard" aria-live="polite">
-      <div class="stamp">TEAM BOXED HERE</div>
+      <div class="realcall">Real call</div>
       <div class="result" id="result" aria-live="polite"></div>
-      <div class="lapline"><span class="label">If <span id="chCode">chaser</span> boxes at the end of <span id="lapText">lap 0</span></span></div>
-      <div class="verdict"><div class="icon" id="vIcon">!</div><div><div class="word" id="vWord">STAY OUT</div><div class="why" id="vWhy"></div></div></div>
-      <div class="chance"><div class="big" id="pBig">0%</div><div class="of">chance the undercut sticks: ahead after both stops and for 3 more laps</div></div>
-      <div class="meter" aria-hidden="true"><div class="fill" id="pFill"></div>
-        <div class="tick" style="left:25%"><span>25%</span></div><div class="tick" style="left:50%"><span>50%</span></div></div>
+      <div class="eyebrow">If <b id="chCode">chaser</b> boxes after <span id="lapText">lap 0</span></div>
+      <div class="verdict"><span class="dot" id="vDot"></span><span class="word" id="vWord">STAY OUT</span></div>
+      <div class="chance"><div class="big" id="pBig">0%</div><div class="of">chance the undercut sticks</div></div>
+      <div class="bullet" aria-hidden="true"><div class="fill" id="pFill"></div></div>
+      <div class="scale" aria-hidden="true"><span style="left:12.5%">stay out</span><span style="left:37.5%">marginal</span><span style="left:75%">box now</span></div>
+      <div class="split" id="split">Rival pits next lap <b id="pD1">0%</b> &middot; waits 2&ndash;3 laps <b id="pD23">0%</b></div>
       <div class="trust" id="trust"></div>
-      <div class="split">
-        <div><span class="label">Rival covers next lap</span><br><b id="pD1">0%</b></div>
-        <div><span class="label">Rival waits 2 to 3 laps</span><br><b id="pD23">0%</b></div>
-      </div>
     </div>
 
     <div class="card track">
-      <div class="trackhead"><div class="phase" id="phase"></div><div class="label" id="raceText"></div></div>
+      <div class="phase" id="phase"></div>
       <svg id="strip" role="img" aria-label="Gap between the two cars"></svg>
       <div class="feats" id="feats"></div>
     </div>
   </section>
 
-  <section class="charts">
-    <div class="card chart">
-      <h3>Undercut chance, lap by lap <small>&middot; if the chaser boxed at the end of that lap</small></h3>
-      <svg id="chanceChart" role="img" aria-label="Chance by lap"></svg>
+  <section class="card chart">
+    <div class="chart-head">
+      <h3 id="chartTitle"></h3>
+      <div class="seg" role="tablist"><button data-mode="chance" class="on">Chance</button><button data-mode="gap">Gap</button></div>
     </div>
-    <div class="card chart">
-      <h3>Chaser's margin <small>&middot; seconds ahead (+) or behind (&minus;) the rival</small></h3>
-      <svg id="gapChart" role="img" aria-label="Margin by lap"></svg>
-    </div>
+    <svg id="chart" role="img" aria-label="Chart by lap"></svg>
   </section>
 
   <section class="controls">
-    <button id="prev" title="Previous lap (Left arrow)">&#9664;</button>
+    <button id="prev" title="Previous lap (Left arrow)" aria-label="Previous lap">&#9664;</button>
     <button id="play" title="Play or pause (Space)">&#9654; Play</button>
-    <button id="next" title="Next lap (Right arrow)">&#9654;</button>
+    <button id="next" title="Next lap (Right arrow)" aria-label="Next lap">&#9654;</button>
     <input type="range" id="lap" min="0" max="0" value="0" aria-label="Lap">
-    <button class="primary" id="reveal" title="Play out what happened (R)">Reveal what happened</button>
+    <button class="primary" id="reveal" title="Play out what happened (R)">Reveal</button>
   </section>
 
-
   <footer>
-    <span><b>Model:</b> final_v1, frozen 27 Nov 2026 before any 2025 race was scored; fitted on <span id="fitN"></span>.</span>
-    <span><b>Call:</b> 50% or more = box now, 25 to 50% = marginal, under 25% = stay out. Main number blends the two rival responses as often as they happen in 2018 to 2023 (<span id="shareD1"></span> next lap).</span>
-    <span><b>Honest caveat:</b> in the one locked 2025 test the model predicted about 23% on average and 16.7% of undercuts stuck, so it runs a little optimistic. The gap, the rival's response and recent pace hold up in past seasons; inputs marked <i>weak</i> are not confirmed.</span>
-    <span class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> lap &middot; <kbd>Space</kbd> play &middot; <kbd>R</kbd> reveal &middot; <kbd>N</kbd> next battle &middot; <kbd>S</kbd> surprise</span>
+    <span><b>final_v1</b>, frozen before 2025, fitted on <span id="fitN"></span></span>
+    <span>Box now &ge; 50% &middot; marginal 25&ndash;50% &middot; stay out &lt; 25%</span>
+    <span title="Locked 2025 test, primary outcome. The gap, the rival's response and recent pace hold up in past seasons; inputs marked weak are not confirmed.">Ran optimistic in 2025: about 23% predicted, 16.7% happened</span>
   </footer>
 </div>
+<div class="keys" id="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> step a lap<br><kbd>Space</kbd> play<br><kbd>R</kbd> reveal<br><kbd>N</kbd> next battle<br><kbd>S</kbd> shuffle</div>
 <div class="tip" id="tip"></div>
 
 <script id="pitwall-data" type="application/json">/*__DATA__*/</script>
 <script id="pitwall-support" type="application/json">/*__SUPPORT__*/</script>
 <script>
 "use strict";
+const PARAMS = new URLSearchParams(location.search);
+if (PARAMS.get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+if (PARAMS.get("embed") === "1") document.body.classList.add("embed");
 const DATA = JSON.parse(document.getElementById("pitwall-data").textContent);
 const B = DATA.battles;
 const SUPPORT = JSON.parse(document.getElementById("pitwall-support").textContent);
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const C = { chaser: css("--chaser"), leader: css("--leader"), good: css("--good"), warning: css("--warning"),
-            critical: css("--critical"), text: css("--text-primary"), text2: css("--text-secondary"),
-            grid: css("--grid"), surface2: css("--surface-2"), line: css("--line") };
+const C = {};
+function readColours() {
+  for (const k of ["chaser", "leader", "good", "warning", "critical", "text", "muted", "faint", "grid", "line", "card", "soft", "accent"])
+    C[k] = css("--" + k);
+}
+readColours();
 const pct = p => p == null ? "n/a" : Math.round(p * 100) + "%";
-const sec = v => v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(1) + " s";
-const CMP = { SOFT: ["S", "#e5484d"], MEDIUM: ["M", "#f5c542"], HARD: ["H", "#e6e6e6"],
-              INTERMEDIATE: ["I", "#2fbf71"], WET: ["W", "#3e8ed0"] };
+const CMP = { SOFT: ["S", "#e5484d"], MEDIUM: ["M", "#eab308"], HARD: ["H", "#a1a1aa"],
+              INTERMEDIATE: ["I", "#16a34a"], WET: ["W", "#2563eb"] };
 const STATUS = { stop: "another pit stop in the follow-up laps", neutralised: "a safety car or virtual safety car",
                  wet: "rain", retired: "a retirement", missing_timing: "missing timing" };
 
-let bi = 0, lap = 0, revealed = false, timer = null;
+let bi = 0, lap = 0, revealed = false, timer = null, mode = "chance";
 const st = () => B[bi];
 
-/* ------------------------------------------------------------ pickers */
+/* ------------------------------------------------------------ pickers (ordered by race and lap, never by result) */
 const races = [...new Map(B.map(b => [b.event_id, b])).values()].sort((a, b) => a.round - b.round);
 function battleLabel(b) {
   const r = b.laps.find(l => l.lap === b.ref_lap);
-  return `Lap ${b.ref_lap}: ${b.chaser.code} (P${r.pos_c}) chasing ${b.leader.code} (P${r.pos_l}), ${r.gap.toFixed(1)} s behind`;
+  return `Lap ${b.ref_lap} · ${b.chaser.code} behind ${b.leader.code} · ${r.gap.toFixed(1)} s`;
 }
 function fillRaces() {
-  $("race").innerHTML = races.map(r => `<option value="${r.event_id}">R${r.round} ${r.race.replace(" Grand Prix", " GP")}</option>`).join("");
+  $("race").innerHTML = races.map(r => `<option value="${r.event_id}">${r.race.replace(" Grand Prix", " GP")}</option>`).join("");
 }
 function fillBattles(eventId) {
   const opts = B.map((b, i) => [b, i]).filter(([b]) => b.event_id === eventId);
@@ -244,27 +242,27 @@ function setRange() {
 
 /* ------------------------------------------------------------ the call */
 function callFor(p) {
-  if (p == null) return { word: "NO CALL", color: C.text2, icon: "?", why: "" };
-  if (p >= 0.5) return { word: "BOX NOW", color: C.good, icon: "✓", why: "Undercut more likely to work than not" };
-  if (p >= 0.25) return { word: "MARGINAL", color: C.warning, icon: "~", why: "A gamble: between a 1 in 4 and a 1 in 2 shot" };
-  return { word: "STAY OUT", color: C.critical, icon: "✕", why: "Rival very likely keeps the place" };
+  if (p == null) return { word: "NO CALL", color: C.faint };
+  if (p >= 0.5) return { word: "BOX NOW", color: C.good };
+  if (p >= 0.25) return { word: "MARGINAL", color: C.warning };
+  return { word: "STAY OUT", color: C.critical };
 }
 const lapRow = k => st().laps.find(l => l.lap === k);
 
 function phaseText(b, k) {
   const c = b.chaser.code, l = b.leader.code;
-  if (k < b.ref_lap) return `Lap ${k}: ${c} is stuck behind ${l}. Box or stay out?`;
-  if (k === b.ref_lap) return `Lap ${k}: the real call. ${c}'s team boxed at the end of this lap.`;
-  if (k === b.chaser_stop_lap) return `Lap ${k}: ${c} dives into the pits (in-lap).`;
-  if (k === b.chaser_stop_lap + 1 && k < b.leader_stop_lap) return `Lap ${k}: ${c} on fresh tyres, pushing. ${l} stays out.`;
-  if (k < b.leader_stop_lap) return `Lap ${k}: ${l} still out on old tyres.`;
-  if (k === b.leader_stop_lap) return `Lap ${k}: ${l} responds and boxes (${b.delay} lap${b.delay > 1 ? "s" : ""} later).`;
-  if (k === b.comparison_lap) return `Lap ${k}: both on new tyres. Who is ahead?`;
-  return `Lap ${k}: holding on? (${k - b.comparison_lap} of 3 laps)`;
+  if (k < b.ref_lap) return `Lap ${k} · ${c} stuck behind ${l}. Box or stay out?`;
+  if (k === b.ref_lap) return `Lap ${k} · The real call: ${c}'s team boxed.`;
+  if (k === b.chaser_stop_lap) return `Lap ${k} · ${c} dives into the pits.`;
+  if (k === b.chaser_stop_lap + 1 && k < b.leader_stop_lap) return `Lap ${k} · ${c} on fresh tyres. ${l} stays out.`;
+  if (k < b.leader_stop_lap) return `Lap ${k} · ${l} still out on old tyres.`;
+  if (k === b.leader_stop_lap) return `Lap ${k} · ${l} responds and boxes, ${b.delay} lap${b.delay > 1 ? "s" : ""} later.`;
+  if (k === b.comparison_lap) return `Lap ${k} · Both on new tyres. Who is ahead?`;
+  return `Lap ${k} · Holding on? (${k - b.comparison_lap} of 3 laps)`;
 }
 function inPit(b, who, k) {
   const s = who === "c" ? b.chaser_stop_lap : b.leader_stop_lap;
-  return k === s ? "IN-LAP" : (k === s + 1 ? "OUT-LAP" : "");
+  return k === s ? "in-lap" : (k === s + 1 ? "out-lap" : "");
 }
 
 /* ------------------------------------------------------------ svg helpers */
@@ -281,84 +279,77 @@ function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); co
 function drawStrip() {
   const svg = $("strip"), b = st(), r = lapRow(lap);
   const [W, H] = clear(svg); if (!W) return;
-  const pad = 46, y = H * 0.52, maxGap = 8;
+  const pad = 40, y = H * 0.5, maxGap = 8;
   const x = s => pad + (W - 2 * pad) * (1 - Math.max(-2, Math.min(maxGap, s)) / maxGap) * (maxGap / (maxGap + 2));
-  el("line", { x1: pad, x2: W - pad, y1: y, y2: y, stroke: C.line, "stroke-width": 6, "stroke-linecap": "round" }, svg);
-  for (let s = 0; s <= maxGap; s += 2) {
-    el("line", { x1: x(s), x2: x(s), y1: y + 8, y2: y + 14, stroke: C.text2 }, svg);
-    el("text", { x: x(s), y: y + 28, "text-anchor": "middle", fill: C.text2, "font-size": 11, "font-family": "monospace" }, svg,
-       `${s} s`);
-  }
-  el("text", { x: pad - 30, y: 12, fill: C.text2, "font-size": 11 }, svg, "← seconds behind the car ahead");
-  el("text", { x: W - pad + 30, y: 12, fill: C.text2, "font-size": 11, "text-anchor": "end" }, svg, "direction of travel →");
+  el("line", { x1: pad, x2: W - pad, y1: y, y2: y, stroke: C.line, "stroke-width": 4, "stroke-linecap": "round" }, svg);
+  for (let s = 0; s <= maxGap; s += 2)
+    el("text", { x: x(s), y: y + 20, "text-anchor": "middle", fill: C.faint, "font-size": 11 }, svg, `${s} s`);
+  el("text", { x: W - pad, y: 12, fill: C.faint, "font-size": 11, "text-anchor": "end" }, svg, "direction of travel →");
   const pitC = inPit(b, "c", lap), pitL = inPit(b, "l", lap);
   // The gap means something before the first stop and from the comparison lap (the later out-lap) on.
   const timed = r.gap != null && (lap < b.chaser_stop_lap || lap >= b.comparison_lap);
   const gap = timed ? r.gap : null;
-  // leader sits at 0 s if ahead, otherwise at the chaser's margin
   // In a pit-stop lap the timing gap is not comparable: place the cars by race position only.
   const cAhead = (r.pos_c ?? 99) < (r.pos_l ?? 99);
   const lx = gap == null ? W * (cAhead ? 0.4 : 0.6) : (gap >= 0 ? x(0) : x(-gap));
   const cx = gap == null ? W * (cAhead ? 0.6 : 0.4) : (gap >= 0 ? x(gap) : x(0));
   const car = (cxp, color, code, pos, tyre, cmp, tag, above, extra) => {
     const g = el("g", {}, svg);
-    el("circle", { cx: cxp, cy: y, r: 13, fill: color, stroke: "#191919", "stroke-width": 2 }, g);
-    const ty = above ? y - 24 : y + 46;
-    el("text", { x: cxp, y: ty, "text-anchor": "middle", fill: C.text, "font-weight": 800, "font-size": 15 }, g, `${code}  P${pos ?? "?"}${extra || ""}`);
-    const [ch, cc] = CMP[cmp] || ["?", C.text2];
-    el("text", { x: cxp, y: ty + (above ? -18 : 18), "text-anchor": "middle", fill: C.text2, "font-size": 12 }, g,
-       `${ch} tyre, ${tyre ?? "?"} lap${tyre === 1 ? "" : "s"} old${tag ? "  ·  " + tag : ""}`);
-    el("circle", { cx: cxp, cy: y, r: 5, fill: cc }, g);
+    el("circle", { cx: cxp, cy: y, r: 11, fill: color, stroke: C.card, "stroke-width": 3 }, g);
+    const [ch, cc] = CMP[cmp] || ["?", C.faint];
+    el("circle", { cx: cxp, cy: y, r: 4, fill: cc }, g);
+    const ty = above ? y - 34 : y + 44;
+    el("text", { x: cxp, y: ty, "text-anchor": "middle", fill: C.text, "font-weight": 700, "font-size": 14 }, g, `${code} P${pos ?? "?"}${extra || ""}`);
+    el("text", { x: cxp, y: ty + 16, "text-anchor": "middle", fill: C.muted, "font-size": 11.5 }, g,
+       `${ch} · ${tyre ?? "?"} lap${tyre === 1 ? "" : "s"}${tag ? " · " + tag : ""}`);
   };
   car(lx, C.leader, b.leader.code, r.pos_l, r.tyre_l, r.cmp_l, pitL, true);
   car(cx, C.chaser, b.chaser.code, r.pos_c, r.tyre_c, r.cmp_c, pitC, false,
-      gap == null ? "" : `  ·  ${Math.abs(gap).toFixed(1)} s ${gap >= 0 ? "behind" : "ahead"}`);
-  if (gap == null) el("text", { x: W / 2, y: 12, "text-anchor": "middle", fill: C.warning, "font-weight": 700, "font-size": 13 }, svg,
-       "pit stops this lap: gap not comparable");
+      gap == null ? "" : ` · ${Math.abs(gap).toFixed(1)} s ${gap >= 0 ? "behind" : "ahead"}`);
+  if (gap == null) el("text", { x: pad, y: 12, fill: C.warning, "font-weight": 600, "font-size": 12 }, svg, "Pit stops this lap: gap not comparable");
 }
 
-/* line chart over laps: series = [{lap, v}], one y-scale */
+/* line chart over laps: series = [{k, v}], one y-scale */
 function lineChart(svg, opts) {
   const [W, H] = clear(svg); if (!W) return;
-  const m = { l: 42, r: 12, t: 10, b: 24 }, b = st();
+  const m = { l: 40, r: 70, t: 12, b: 22 }, b = st();
   const lo = b.laps[0].lap, hi = b.laps[b.laps.length - 1].lap;
   const X = k => m.l + (W - m.l - m.r) * (k - lo) / Math.max(1, hi - lo);
   const Y = v => m.t + (H - m.t - m.b) * (1 - (v - opts.ymin) / (opts.ymax - opts.ymin));
   const axis = el("g", { class: "axis" }, svg);
   opts.ticks.forEach(t => {
     el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "gridline" }, axis);
-    el("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }, axis, opts.fmt(t));
+    el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, axis, opts.fmt(t));
   });
   for (let k = lo; k <= hi; k++) if ((k - lo) % Math.ceil((hi - lo + 1) / 12) === 0)
-    el("text", { x: X(k), y: H - 6, "text-anchor": "middle" }, axis, k);
+    el("text", { x: X(k), y: H - 4, "text-anchor": "middle" }, axis, k);
   (opts.bands || []).forEach(bd => {
-    el("rect", { x: X(bd.a) - 0.5 * (X(lo + 1) - X(lo)), y: m.t, width: (X(bd.b) - X(bd.a)) + (X(lo + 1) - X(lo)),
-                 height: H - m.t - m.b, fill: bd.fill }, svg);
-    if (bd.label) el("text", { x: (X(bd.a) + X(bd.b)) / 2, y: m.t + 13, "text-anchor": "middle", fill: C.text2, "font-size": 11 }, svg, bd.label);
+    const w = X(lo + 1) - X(lo);
+    el("rect", { x: X(bd.a) - 0.5 * w, y: m.t, width: (X(bd.b) - X(bd.a)) + w, height: H - m.t - m.b, fill: C.soft }, svg);
+    el("text", { x: (X(bd.a) + X(bd.b)) / 2, y: m.t + 14, "text-anchor": "middle", fill: C.muted, "font-size": 11 }, svg, bd.label);
   });
   (opts.refs || []).forEach(rf => {
-    el("line", { x1: m.l, x2: W - m.r, y1: Y(rf.v), y2: Y(rf.v), stroke: rf.color, "stroke-dasharray": "4 4", "stroke-width": 1.5 }, svg);
-    el("text", { x: W - m.r - 2, y: Y(rf.v) - 4, "text-anchor": "end", fill: rf.color, "font-size": 11 }, svg, rf.label);
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(rf.v), y2: Y(rf.v), stroke: rf.color, "stroke-dasharray": "3 4", "stroke-width": 1.2 }, svg);
+    el("text", { x: W - m.r + 6, y: Y(rf.v) + 4, fill: rf.color, "font-size": 11, "font-weight": 600 }, svg, rf.label);
   });
-  // the decision lap
-  el("line", { x1: X(b.ref_lap), x2: X(b.ref_lap), y1: m.t, y2: H - m.b, stroke: C.warning, "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+  // the real decision lap
+  el("line", { x1: X(b.ref_lap), x2: X(b.ref_lap), y1: m.t, y2: H - m.b, stroke: C.accent, "stroke-width": 1, "stroke-dasharray": "2 3", opacity: 0.7 }, svg);
   // series, broken at gaps
   let d = "", open = false;
+  const clamp = v => Math.max(opts.ymin, Math.min(opts.ymax, v));
   opts.pts.forEach(p => {
     if (p.v == null || p.k > opts.until) { open = false; return; }
-    d += (open ? "L" : "M") + X(p.k).toFixed(1) + "," + Y(Math.max(opts.ymin, Math.min(opts.ymax, p.v))).toFixed(1);
+    d += (open ? "L" : "M") + X(p.k).toFixed(1) + "," + Y(clamp(p.v)).toFixed(1);
     open = true;
   });
-  el("path", { d, fill: "none", stroke: opts.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  el("path", { d, fill: "none", stroke: opts.color, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
   opts.pts.forEach(p => {
     if (p.v == null || p.k > opts.until) return;
     const cur = p.k === lap;
-    el("circle", { cx: X(p.k), cy: Y(Math.max(opts.ymin, Math.min(opts.ymax, p.v))), r: cur ? 7 : 4,
-                   fill: cur ? C.text : opts.color, stroke: "#191919", "stroke-width": 2 }, svg);
+    el("circle", { cx: X(p.k), cy: Y(clamp(p.v)), r: cur ? 6.5 : 3, fill: cur ? C.text : opts.color, stroke: C.card, "stroke-width": cur ? 2.5 : 1 }, svg);
   });
-  // current lap cursor
-  el("line", { x1: X(lap), x2: X(lap), y1: m.t, y2: H - m.b, stroke: C.text, "stroke-width": 1, opacity: 0.5 }, svg);
-  // hover layer: crosshair tooltip, click to jump
+  el("line", { x1: X(lap), x2: X(lap), y1: m.t, y2: H - m.b, stroke: C.text, "stroke-width": 1, opacity: 0.25 }, svg);
+  // hover layer: tooltip, click to jump
   const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent", style: "cursor:pointer" }, svg);
   const toK = ev => { const r = svg.getBoundingClientRect(); return Math.round(lo + (ev.clientX - r.left - m.l) / (W - m.l - m.r) * (hi - lo)); };
   hit.addEventListener("mousemove", ev => {
@@ -371,25 +362,31 @@ function lineChart(svg, opts) {
   hit.addEventListener("click", ev => { const k = toK(ev); if (k >= +$("lap").min && k <= +$("lap").max) { stop(); lap = k; render(); } });
 }
 
-function drawCharts() {
-  const b = st(), maxShown = revealed ? lap : Math.min(lap, b.ref_lap);
-  lineChart($("chanceChart"), {
-    pts: b.laps.filter(l => l.lap <= b.ref_lap).map(l => ({ k: l.lap, v: l.p ?? null, note: l.note })),
-    until: Math.min(lap, b.ref_lap), ymin: 0, ymax: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: pct, fmtTip: pct,
-    color: C.chaser,
-    refs: [{ v: 0.5, color: C.good, label: "box now" }, { v: 0.25, color: C.warning, label: "marginal" }]
-  });
+function drawChart() {
+  const b = st(), svg = $("chart");
+  if (mode === "chance") {
+    $("chartTitle").innerHTML = "Chance, lap by lap <small>&middot; if the chaser boxed after that lap</small>";
+    lineChart(svg, {
+      pts: b.laps.filter(l => l.lap <= b.ref_lap).map(l => ({ k: l.lap, v: l.p ?? null, note: l.note })),
+      until: Math.min(lap, b.ref_lap), ymin: 0, ymax: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: pct, fmtTip: pct,
+      color: C.chaser, refs: [{ v: 0.5, color: C.good, label: "box now" }, { v: 0.25, color: C.warning, label: "marginal" }]
+    });
+    return;
+  }
+  $("chartTitle").innerHTML = "Gap <small>&middot; seconds ahead (+) or behind (&minus;) the rival</small>";
+  const maxShown = revealed ? lap : Math.min(lap, b.ref_lap);
   const cyc = { a: b.chaser_stop_lap, b: b.comparison_lap - 1 };
   const pts = b.laps.map(l => ({ k: l.lap, v: (l.gap == null || (l.lap >= cyc.a && l.lap <= cyc.b)) ? null : -l.gap }));
   const vals = pts.filter(p => p.v != null && p.k <= maxShown).map(p => p.v);
   const lo = Math.min(-2, Math.floor(Math.min(...vals, 0))), hi = Math.max(2, Math.ceil(Math.max(...vals, 0)));
   const step = (hi - lo) > 8 ? 2 : 1, ticks = [];
   for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) ticks.push(t);
-  lineChart($("gapChart"), {
-    pts, until: maxShown, ymin: lo, ymax: hi, ticks, fmt: v => (v > 0 ? "+" : "") + v, fmtTip: v => (v >= 0 ? "ahead by " : "behind by ") + Math.abs(v).toFixed(2) + " s",
+  lineChart(svg, {
+    pts, until: maxShown, ymin: lo, ymax: hi, ticks, fmt: v => (v > 0 ? "+" : "") + v,
+    fmtTip: v => (v >= 0 ? "ahead by " : "behind by ") + Math.abs(v).toFixed(2) + " s",
     color: C.chaser,
-    bands: revealed && lap >= cyc.a ? [{ a: cyc.a, b: Math.min(cyc.b, lap), fill: "#ffffff0a", label: "pit stops" }] : [],
-    refs: [{ v: 0, color: C.text2, label: "level: above = chaser ahead" }]
+    bands: revealed && lap >= cyc.a ? [{ a: cyc.a, b: Math.min(cyc.b, lap), label: "pit stops" }] : [],
+    refs: [{ v: 0, color: C.muted, label: "level" }]
   });
 }
 
@@ -406,19 +403,19 @@ function trustNote(row) {
   const i = Math.max(0, Math.min(SUPPORT.gap_grid.length - 1, Math.round(row.gap * 10)));
   const most = SUPPORT.max_cars_near_gap[i];
   if (cars != null && cars > most)
-    return { level: "none", text: `No 2018 to 2024 pit cycle this close had ${cars} cars between (the most was ${most}), so this chance has no data behind it.` };
+    return { level: "none", short: "No data behind this",
+             text: `No 2018 to 2024 pit cycle this close had ${cars} cars between (the most was ${most}), so this chance has no data behind it.` };
   const out = Object.keys(LABEL).filter(k => f[k] != null && (f[k] < SUPPORT.range[k][0] || f[k] > SUPPORT.range[k][1]));
   const bits = [];
   if (cars != null && cars >= 3) bits.push(`it leans on ${cars} cars between, and past races show a step at 2 cars rather than a steady rise`);
   if (out.length) bits.push(`the ${out.map(k => LABEL[k]).join(" and ")} ${out.length > 1 ? "are" : "is"} outside 98% of past pit cycles`);
-  return bits.length ? { level: "rough", text: "Read this chance as rough: " + bits.join("; ") + "." } : null;
+  return bits.length ? { level: "rough", short: "Rough estimate", text: "Read this chance as rough: " + bits.join("; ") + "." } : null;
 }
 
 /* ------------------------------------------------------------ render */
 function render() {
   const b = st(), r = lapRow(lap);
   $("lap").value = lap; $("chCode").textContent = b.chaser.code;
-  $("raceText").textContent = `${b.race} · lap ${lap}`;
   $("phase").textContent = phaseText(b, lap);
   const decisionLap = lap <= b.ref_lap;
   const show = decisionLap ? r : lapRow(b.ref_lap);
@@ -426,41 +423,42 @@ function render() {
   $("lapText").textContent = "lap " + show.lap;
   $("callCard").classList.toggle("dim", !decisionLap);
   $("callCard").classList.toggle("decided", lap === b.ref_lap || !decisionLap);
-  $("vWord").textContent = call.word; $("vWord").style.color = call.color;
-  $("vIcon").textContent = call.icon; $("vIcon").style.background = call.color;
-  $("vWhy").textContent = show.p == null ? (show.note ? `Model not used: ${show.note}` : "")
-    : call.why + (show.note === "not green" ? " (flags out this lap: the model knows green-flag laps only)" : "");
+  $("vWord").textContent = call.word; $("vWord").style.color = call.color; $("vDot").style.background = call.color;
+  $("vWord").title = show.p == null ? (show.note ? `Model not used: ${show.note}` : "")
+    : (show.note === "not green" ? "Flags out this lap: the model knows green-flag laps only" : "");
   $("pBig").textContent = pct(show.p);
   $("pFill").style.width = (show.p == null ? 0 : show.p * 100) + "%"; $("pFill").style.background = call.color;
   $("pD1").textContent = pct(show.p_d1); $("pD23").textContent = pct(show.p_d23);
   const f = show.feat || {};
   const trust = trustNote(show);
-  $("trust").className = "trust" + (trust ? " show " + trust.level : ""); $("trust").textContent = trust ? trust.text : "";
+  $("trust").className = "trust" + (trust ? " show " + trust.level : "");
+  $("trust").textContent = trust ? trust.short + " ⓘ" : ""; $("trust").title = trust ? trust.text : "";
+  const sign = v => (v > 0 ? "+" : "");
   const feats = [
-    ["Gap", show.gap == null ? "n/a" : show.gap.toFixed(2) + " s"],
-    ["Tyre age diff", f.tyre_age_diff == null ? "n/a" : (f.tyre_age_diff > 0 ? "+" : "") + f.tyre_age_diff + " laps"],
-    ["Cars between", f.cars_between_at_ref ?? "n/a"],
-    ["Traffic after stop", f.rejoin_traffic_cars == null ? "n/a" : f.rejoin_traffic_cars + " cars"],
-    ["Pace, last 3 laps", f.recent_pace_diff_sec == null ? "n/a" : (f.recent_pace_diff_sec > 0 ? "+" : "") + f.recent_pace_diff_sec.toFixed(2) + " s"],
-    ["Track temp", f.track_temp_c == null ? "n/a" : f.track_temp_c.toFixed(0) + " °C"]];
-  const WEAK = ["Tyre age diff", "Traffic after stop", "Track temp"];   // effects not confirmed (issue #76)
-  $("feats").innerHTML = feats.map(([k, v]) => `<div class="feat${WEAK.includes(k) ? " weak" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
-  drawStrip(); drawCharts();
+    ["Gap", show.gap == null ? "n/a" : show.gap.toFixed(2) + " s", false],
+    ["Pace, last 3 laps", f.recent_pace_diff_sec == null ? "n/a" : sign(f.recent_pace_diff_sec) + f.recent_pace_diff_sec.toFixed(2) + " s", false],
+    ["Cars between", f.cars_between_at_ref ?? "n/a", false],
+    ["Tyre age diff", f.tyre_age_diff == null ? "n/a" : sign(f.tyre_age_diff) + f.tyre_age_diff + " laps", true],
+    ["Traffic after stop", f.rejoin_traffic_cars == null ? "n/a" : f.rejoin_traffic_cars + " cars", true],
+    ["Track temp", f.track_temp_c == null ? "n/a" : f.track_temp_c.toFixed(0) + " °C", true]];
+  // weak: effects not confirmed in past seasons (issue #76)
+  $("feats").innerHTML = feats.map(([k, v, weak]) => `<div class="feat${weak ? " weak" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  drawStrip(); drawChart();
   if (revealed && lap === b.laps[b.laps.length - 1].lap) showResult();
   else $("result").className = "result";
 }
 
 function showResult() {
   const b = st(), res = b.result, ref = lapRow(b.ref_lap), c = b.chaser.code, l = b.leader.code;
-  const said = `At the call the model said <b>${pct(ref.p)}</b> (${callFor(ref.p).word.toLowerCase()}); with ${l} actually waiting ${b.delay} lap${b.delay > 1 ? "s" : ""}, <b>${pct(b.frozen_p)}</b>.`;
+  const said = `The model said <b>${pct(ref.p)}</b> at the call (${callFor(ref.p).word.toLowerCase()}); with ${l} waiting ${b.delay} lap${b.delay > 1 ? "s" : ""}, <b>${pct(b.frozen_p)}</b>.`;
   let cls, big, text;
-  if (res.success === 1) { cls = "good"; big = "UNDERCUT WORKED"; text = `${c} came out ahead of ${l} and stayed there for 3 laps.`; }
-  else if (res.success === 0) { cls = "bad"; big = "UNDERCUT FAILED"; text = res.gap_at_comparison > 0
-      ? `${l} was ${res.gap_at_comparison.toFixed(1)} s ahead once both had new tyres, so the undercut did not work.`
+  if (res.success === 1) { cls = "good"; big = "Undercut worked"; text = `${c} came out ahead of ${l} and stayed there for 3 laps.`; }
+  else if (res.success === 0) { cls = "bad"; big = "Undercut failed"; text = res.gap_at_comparison > 0
+      ? `${l} was ${res.gap_at_comparison.toFixed(1)} s ahead once both had new tyres.`
       : `${c} came out ahead but did not stay ahead for all 3 laps.`; }
-  else { cls = "none"; big = "NO VERDICT"; text = `The 3-lap follow-up was cut short by ${STATUS[res.status] || res.status}, so it is not counted.`; }
+  else { cls = "none"; big = "No verdict"; text = `The 3-lap follow-up was cut short by ${STATUS[res.status] || res.status}, so it is not counted.`; }
   $("result").className = "result show " + cls;
-  $("result").innerHTML = `<div class="label">What happened</div><div class="big">${big}</div><div>${text}</div><div class="said">${said}</div><div class="again">← scrub back to replay</div>`;
+  $("result").innerHTML = `<div class="eyebrow">What happened</div><div class="big">${big}</div><div>${text}</div><div class="said">${said}</div><div class="again">Scrub back to replay</div>`;
 }
 
 /* ------------------------------------------------------------ controls */
@@ -482,6 +480,11 @@ function reveal() {
   $("play").innerHTML = "&#10074;&#10074; Pause";
   timer = setInterval(() => { if (!step(1)) stop(); }, 1100);
 }
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x.dataset.mode === m));
+  drawChart();
+}
 $("race").addEventListener("change", e => choose(B.findIndex(b => b.event_id === e.target.value)));
 $("battle").addEventListener("change", e => choose(+e.target.value));
 $("surprise").addEventListener("click", () => choose(Math.floor(Math.random() * B.length)));
@@ -490,6 +493,8 @@ $("next").addEventListener("click", () => { stop(); step(1); });
 $("play").addEventListener("click", play);
 $("reveal").addEventListener("click", reveal);
 $("lap").addEventListener("input", e => { stop(); lap = +e.target.value; render(); });
+$("keysBtn").addEventListener("click", () => $("keys").classList.toggle("show"));
+document.querySelectorAll(".seg button").forEach(x => x.addEventListener("click", () => setMode(x.dataset.mode)));
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "SELECT") return;
   const k = e.key.toLowerCase();
@@ -499,13 +504,14 @@ document.addEventListener("keydown", e => {
   else if (k === "r") reveal();
   else if (k === "n") choose((bi + 1) % B.length);
   else if (k === "s") choose(Math.floor(Math.random() * B.length));
+  else if (k === "escape") $("keys").classList.remove("show");
 });
 window.addEventListener("resize", render);
 
-$("fitN").textContent = `${DATA.meta.fit_pairs} pit battles from ${DATA.meta.fit_races} races, 2018 to 2024`;
-$("shareD1").textContent = Math.round(DATA.meta.share_d1 * 100) + "% of rivals respond";
+$("fitN").textContent = `${DATA.meta.fit_pairs} pit battles, 2018 to 2024`;
+$("split").title = `The big number blends the two as often as they happened in 2018 to 2023 (${Math.round(DATA.meta.share_d1 * 100)}% of rivals pitted the next lap).`;
 fillRaces();
-const start = new URLSearchParams(location.search).get("battle");
+const start = PARAMS.get("battle");
 choose(Math.max(0, start ? B.findIndex(b => b.id === start) : 0));
 </script>
 </body>

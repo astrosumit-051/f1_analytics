@@ -71,36 +71,35 @@ nn_plain <- nearest_pair(ex, "success_common_h3", "final_v1", 1, list())
 check("all-favourable corner is flagged as unlike any past cycle, the plain pair is not",
       nn_corner$distance > nn_corner$limit && nn_plain$distance < nn_plain$limit)
 
-# 4. The Shiny server reacts to the controls.
+# 4. The What-if tab of the dashboard (R/dashboard/app.R) reacts to the controls.
 app <- new.env(parent = globalenv())
-local({ owd <- setwd(file.path(ROOT, "R", "explorer")); on.exit(setwd(owd)); sys.source("app.R", envir = app) })
+local({ owd <- setwd(file.path(ROOT, "R", "dashboard")); on.exit(setwd(owd)); sys.source("app.R", envir = app) })
+html_of <- function(x) paste(unlist(x), collapse = " ")
 testServer(app$server, {
   plain <- setNames(lapply(FEATURES$column, app$slider_plain), FEATURES$column)
-  do.call(session$setInputs, c(list(gap = 1, response = "3", model = "final_v1", outcome = "success_common_h3"), plain))
-  check("server: 1 s, 3 laps later gives 57.2%", abs(point()$p - 0.571632) < 5e-6)
-  check("server: plain pair recognised, report range shown", is_plain() && grepl("39%", paste(output$headline, collapse = " ")))
+  do.call(session$setInputs, c(list(gap = 1, response = "2", model = "final_v1", outcome = "success_common_h3",
+                                    acc_outcome = "success_h3", acc_season = "test"), plain))
+  check("server: 1 s, rival 2-3 laps later gives 57.2%", abs(wi$point()$p - 0.571632) < 5e-6)
+  check("server: plain pair recognised, report range shown", wi$is_plain() && grepl("39%", html_of(output$hero)))
   session$setInputs(recent_pace_diff_sec = 0.8)
-  check("server: moving pace changes the chance", point()$p < 0.5716 && !is_plain())
+  check("server: moving pace changes the chance", wi$point()$p < 0.5716 && !wi$is_plain())
   session$setInputs(gap = 0.15, response = "1")
-  check("server: extrapolation warning below the 1-lap support", grepl("extrapolation", paste(output$headline, collapse = " ")))
+  check("server: extrapolation warning below the 1-lap support", grepl("extrapolation", html_of(output$hero)))
   own_plain <- setNames(lapply(FEATURES$column, function(col) app$slider_plain(col, "success_h3")), FEATURES$column)
   do.call(session$setInputs, c(list(gap = 1, response = "1", outcome = "success_h3"), own_plain))
-  check("server: switching outcome uses its own exact plain profile", is_plain() &&
-        abs(values()$recent_pace_diff_sec - ex$success_h3$plain$recent_pace_diff_sec) < 1e-12 &&
-        abs(point()$p - scenario_point(ex, "success_h3", "final_v1", 1, "d1")$p) < 1e-10)
-  check("server: primary view has one curve and one response in threshold tiles",
-        length(curves()) == 1 && !grepl("Rival 2 or 3", paste(output$crossings, collapse = " ")))
-  check("server: primary curve renders with a single legend entry", length(output$curve) > 0)
+  check("server: switching outcome uses its own exact plain profile", wi$is_plain() &&
+        abs(wi$values()$recent_pace_diff_sec - ex$success_h3$plain$recent_pace_diff_sec) < 1e-12 &&
+        abs(wi$point()$p - scenario_point(ex, "success_h3", "final_v1", 1, "d1")$p) < 1e-10)
+  check("server: primary view has one curve and says why", length(wi$curves()) == 1 && grepl("only the chosen response", html_of(output$curve_head)))
+  check("server: primary curve renders", length(output$curve) > 0)
   check("server: missing outcomes and interval caveat are visible",
-        grepl("missing of", paste(output$headline, collapse = " ")) &&
-          grepl("race SD fixed", paste(output$headline, collapse = " ")))
+        grepl("missing of", html_of(output$hero)) && grepl("race SD fixed", html_of(output$hero)))
   do.call(session$setInputs, c(list(gap = 1, response = "1", outcome = "success_common_h3"), plain))
-  check("server: plain pair shows no unsupported warning", !grepl("no data behind it|unlike any past", paste(output$headline, collapse = " ")))
-  check("server: no cars-between note or control", !grepl("same step for every car", paste(output$headline, collapse = " ")))
+  check("server: plain pair shows no unsupported warning", !grepl("no data behind it|unlike any past", html_of(output$hero)))
+  check("server: no cars-between control", is.null(input$cars_between_at_ref))
   do.call(session$setInputs, c(list(gap = 0.2, response = "2"), corner))
-  check("server: all-favourable corner is flagged", grepl("unlike any past pit cycle", paste(output$headline, collapse = " ")))
-  check("server: model explanation renders without a formatting error",
-        grepl("estimation uncertainty", paste(output$about, collapse = " ")))
+  check("server: all-favourable corner is flagged", grepl("unlike any past pit cycle", html_of(output$hero)))
+  check("server: model explanation renders without a formatting error", grepl("estimation uncertainty", html_of(output$about)))
 })
 
 cat(sprintf("ALL %d EXPLORER CHECKS PASSED\n", ok))
