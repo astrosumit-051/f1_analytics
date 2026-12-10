@@ -53,20 +53,21 @@ for (oc in names(app$EXPLORER_OUTCOMES)) {
 
 shiny::testServer(app$server, {
   defaults <- setNames(lapply(app$FEATURES$column, app$slider_plain), app$FEATURES$column)
-  do.call(session$setInputs, c(list(gap = 1, response = "d23", model = app$DEFAULT_MODEL,
+  do.call(session$setInputs, c(list(gap = 3.5, response = "d23", model = app$DEFAULT_MODEL,
                                    outcome = "success_common_h3", history_cars = "0"), defaults))
   before <- point()
   headline <- output$headline$html
-  expected <- app$observed_near(app$EX, "success_common_h3", 1, "d23", "0")
-  check(expected$n > 0 && grepl(sprintf("%d successes in %d", expected$kept, expected$n), headline),
-        "Supported scenario shows successes and the known-outcome denominator")
-  session$setInputs(history_cars = "1")
-  check(identical(before, point()) && !identical(headline, output$headline$html),
-        "Car-count buttons update nearby history without changing the probability or interval")
+  for (cars in app$CAR_GROUPS) {
+    session$setInputs(history_cars = cars)
+    expected <- app$observed_near(app$EX, "success_common_h3", 3.5, "d23", cars)
+    check(expected$n > 0 && grepl(sprintf("%d successes in %d", expected$kept, expected$n), output$nearby_observed$html) &&
+            identical(before, point()) && identical(headline, output$headline$html),
+          paste("Nearby observed shows the selected car group's successes and denominator without changing the prediction", cars))
+  }
   session$setInputs(gap = 0.1, history_cars = "2+")
-  check(grepl("No comparable training matchups with a known outcome.", output$headline$html, fixed = TRUE),
+  check(grepl("No comparable training matchups with a known outcome.", output$nearby_observed$html, fixed = TRUE),
         "Zero known matches shows the requested message")
-  session$setInputs(gap = 1, history_cars = "0")
+  session$setInputs(gap = 3.5, history_cars = "0")
   check(identical(group(), "d23") && identical(point(), before) &&
           grepl("Rival pits 2 or 3 laps later", output$headline$html, fixed = TRUE),
         "Pooled response uses the existing d23 calculation and label")

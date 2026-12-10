@@ -134,6 +134,10 @@ details.settings label { font-size:13px; }
 .hero { display:flex; gap:28px; align-items:stretch; flex-wrap:wrap; }
 .hero-main { flex:1 1 300px; }
 .hero-side { flex:0 1 260px; border-left:1px solid var(--line); padding-left:24px; display:flex; flex-direction:column; gap:12px; justify-content:center; }
+.nearby-observed { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+                   gap:12px 24px; border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
+.nearby-observed h3 { margin-bottom:6px; }
+.nearby-observed .seg { flex:1 1 180px; max-width:240px; margin:0; }
 .eyebrow { font-size:13px; color:var(--muted); font-weight:500; }
 .big { font-size:76px; font-weight:800; line-height:1; letter-spacing:-0.03em; margin:6px 0 2px; font-variant-numeric:tabular-nums; }
 .big-sub { font-size:15px; color:#334155; }
@@ -212,11 +216,8 @@ ui <- fluidPage(
         h3("The pit cycle"),
         nice_slider("gap", "Gap to the rival when you pit", 0.1, 6, 1, 0.05),
         segment_control("response", "The rival pits", RESPONSES)),
-      div(class = "card",
-        h3("The race situation"),
-        segment_control("history_cars", "Cars between drivers", CAR_GROUPS),
-        p(class = "sub", "Filters nearby training matchups."),
-        conditionalPanel("input.model !== 'baseline_gap_v1'",
+      conditionalPanel("input.model !== 'baseline_gap_v1'",
+        div(class = "card", h3("The race situation"),
           p(class = "ctl-help", span(class = "default-key", `aria-hidden` = "true"), "Reset value",
             span(class = "handle-key", `aria-hidden` = "true"), "Current selection"),
           h4("Cars and tyres"),
@@ -237,7 +238,11 @@ ui <- fluidPage(
                       choices = setNames(names(EXPLORER_OUTCOMES), EXPLORER_OUTCOMES), width = "100%")))
     ),
     column(8,
-      div(class = "card", uiOutput("headline")),
+      div(class = "card", uiOutput("headline"),
+          tags$section(class = "nearby-observed", `aria-labelledby` = "nearby-observed-title",
+            div(h3("Nearby observed", id = "nearby-observed-title"),
+                uiOutput("nearby_observed", `aria-live` = "polite")),
+            segment_control("history_cars", "Cars between drivers", CAR_GROUPS))),
       uiOutput("crossings"),
       div(class = "card", style = "margin-top:16px",
           h3("Chance by starting gap"),
@@ -292,11 +297,20 @@ server <- function(input, output, session) {
   plain_curve <- reactive(scenario_curve(EX, input$outcome, input$model, group()))
   is_plain <- reactive(all(vapply(used(), at_default, logical(1))))
 
+  output$nearby_observed <- renderUI({
+    cars <- req(input$history_cars)
+    obs <- observed_near(EX, req(input$outcome), req(input$gap), group(), cars)
+    div(class = "stat",
+      div(class = "k", sprintf("Starting gap %.2f\u2013%.2f s", max(obs$lo, 0), obs$hi)),
+      div(class = "v",
+        if (obs$n) sprintf("%d successes in %d matchups with a known outcome (%s)",
+                          obs$kept, obs$n, pct(obs$kept / obs$n))
+        else "No comparable training matchups with a known outcome."))
+  })
+
   output$headline <- renderUI({
     pt <- point(); g <- group(); col <- GROUP_COLOUR[[g]]
     s <- EX[[input$outcome]]$support[delay_group == g]
-    cars <- req(input$history_cars)
-    obs <- observed_near(EX, input$outcome, input$gap, g, cars)
     notes <- list()
     if (input$outcome == "success_h3")
       notes <- c(notes, list(div(class = "note", "Primary outcome: measured from the later out-lap. Only the selected response is shown; use common lap to compare responses.")))
@@ -325,10 +339,6 @@ server <- function(input, output, session) {
       side <- c(side, list(div(class = "stat", div(class = "k", "Against training defaults"),
         span(class = paste("chip", cls), sprintf("%s%d pts", if (d > 0) "+" else "", d)))))
     }
-    side <- c(side, list(stat(sprintf("Nearby observed \u00b7 %s \u00b7 %.2f\u2013%.2f s", car_group_label(cars), max(obs$lo, 0), obs$hi),
-      if (obs$n) sprintf("%d successes in %d matchups with a known outcome (%s)",
-                        obs$kept, obs$n, pct(obs$kept / obs$n))
-      else "No comparable training matchups with a known outcome.")))
     w <- function(x) sprintf("%.1f%%", 100 * min(max(x, 0), 1))
     tagList(
       div(class = "hero",
