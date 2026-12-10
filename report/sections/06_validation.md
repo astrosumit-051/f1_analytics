@@ -78,7 +78,8 @@ Four results set the limits of the model.
   with no car between. Under 1 s, no training pair had more than one car between. The
   model instead adds the same amount for every car, so with nine cars at a 1 s gap it
   gives 93%, a situation that never occurred. We keep the term in the model, which was
-  frozen and tested with it, but the window figures and the dashboard hold it at none.
+  frozen and tested with it, but the window figures and the What-if tab hold it at none.
+  The Pit Wall tab replays real battles, so it uses each battle's actual count.
 - **Undercuts got harder.** About 26% held in 2018 to 2021, 20% in 2022 and 18% in
   2023, but the model pools all seasons. Predicting 2023 from the other seasons, the
   final model expected 26% and the gap-only curve 22%, against 18% observed.
