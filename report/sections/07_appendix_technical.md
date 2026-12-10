@@ -74,6 +74,30 @@ three outcomes).^[`analysis/sensitivity/output/horizon_crossings.csv`.] Leaving 
 one training season at a time, the final model's log loss is 0.025 lower than the
 gap-only curve's (95% interval -0.057 to +0.006).^[`R/output/sensitivity/season_cv.csv`.]
 
+Train-only model checks for Section 4.3, `success_h3`, 473 pairs, leave one season
+out:^[`analysis/sensitivity/output/model_checks_cv.csv`, `model_checks_feature_evidence.csv`, `model_checks_bins.csv`, `model_checks_cars_between.csv`, `model_checks_season_drift.csv` and `model_checks.json`, from `analysis/sensitivity/model_checks.py`.]
+
+| Model | Terms | Log loss | Brier | Calibration slope |
+| --- | --- | --- | --- | --- |
+| Gap only | 4 | 0.488 | 0.156 | 0.88 |
+| Gap + delay | 6 | 0.479 | 0.154 | 0.86 |
+| Gap + delay + recent pace | 7 | 0.464 | 0.147 | 0.85 |
+| Primary model | 12 | 0.475 | 0.156 | 0.74 |
+| Final model | 14 | 0.463 | 0.150 | 0.74 |
+
+Table: Leave-one-season-out scores on the training seasons. Terms count the intercept and, for the two mixed models, the race SD.
+
+The final model's in-sample log loss is 0.422 against 0.463 out of sample. Each
+feature added alone to gap and delay: recent pace (likelihood-ratio p < 0.001), cars
+between (p < 0.001) and tyre-age difference (p = 0.006) add information; track
+temperature is borderline (p = 0.046); rejoin traffic, pit-lane time and overtaking
+difficulty do not (p > 0.1). In the full model only recent pace, cars between and the
+delay have 95% intervals that exclude zero. Five-band binning shows no departure from a
+straight line for pace and tyre age, but a step at two cars for cars between (bins
+beyond linear: p = 0.002). A post-2022 indicator added to gap and delay is -0.44
+(standard error 0.25). Variance inflation factors are at most 1.25, and no coefficient
+that matters changes sign when any one training season is left out.
+
 ## A.4 Held-out seasons {-}
 
 | Outcome | Pairs (races) | Model | Log loss | Brier | Mean predicted | Observed |

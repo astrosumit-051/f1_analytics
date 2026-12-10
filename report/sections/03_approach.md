@@ -43,10 +43,12 @@ a shift of the window.
 3. Race baselines follow a normal distribution, and pairs in different races are
    independent.
 4. The gap acts through a smooth curve, the delay changes its level and slope, and
-   every other feature shifts the log-odds by a fixed amount at every gap.
+   every other feature shifts the log-odds by a fixed amount at every gap. This does
+   not hold for cars between the two drivers (Section 4.3).
 5. Missing outcomes are not very different from the rest. This choice matters: the training
    success rate is 22.8% when they are left out, 21.9% with a two-part estimate, and
    19.8% if all 73 known failures among them are counted, a drop of 3.1 points.
 6. The results are associations. Teams chose when to undercut, and rivals chose their
    delay.
-7. Racing in 2018 to 2024 resembles the season the model is applied to.
+7. Racing in 2018 to 2024 resembles the season the model is applied to. Undercuts
+   worked less often in 2022 and 2023 than before, so this is doubtful (Section 5).

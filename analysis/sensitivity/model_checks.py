@@ -14,7 +14,10 @@ Writes to --out:
   final_v1, with a whole-race bootstrap interval for the log-loss difference against
   final_v1. A calibration slope below 1 means the predictions are too extreme.
 - model_checks_feature_evidence.csv: final_v1 coefficients (per SD) with 95% intervals,
-  the likelihood-ratio test of each feature added alone to gap + delay, and a verdict.
+  the likelihood-ratio test of each feature added alone to gap + delay, the test of the
+  bands below against a straight line (both with gap + delay), and a verdict.
+- model_checks_bins.csv: training pairs and success rate in five equal-count bands of
+  the gap and each continuous feature (0, 1, 2, 3+ for the two car counts).
 - model_checks_cars_between.csv: training pairs and success rate by cars between (0, 1,
   2+) and gap band, plus the most cars between seen in each gap band.
 - model_checks_season_drift.csv: observed success rate per training season and the mean
@@ -89,6 +92,37 @@ def season_cv(d, resamples, seed):
     return pd.DataFrame(rows), preds
 
 
+def bands(d, col):
+    v = pd.to_numeric(d[col], errors="coerce")
+    v = v.fillna(v.median())
+    if col in ("cars_between_at_ref", "rejoin_traffic_cars"):
+        b = pd.cut(v, [-1, 0, 1, 2, 99], labels=["0", "1", "2", "3+"]).astype(str)
+    else:
+        b = pd.qcut(v, 5, duplicates="drop").astype(str)
+    return v, b
+
+
+def binned_rates(d):
+    rows = []
+    for col in ["gap_before_sec"] + FEATURES:
+        v, b = bands(d, col)
+        t = d.assign(_v=v, _b=b).groupby("_b").agg(lo=("_v", "min"), hi=("_v", "max"), pairs=(OUTCOME, "size"),
+                                                    success_rate=(OUTCOME, "mean")).sort_values("lo")
+        rows.append(t.reset_index(drop=True).assign(feature=col, band=range(1, len(t) + 1)))
+    return pd.concat(rows)[["feature", "band", "lo", "hi", "pairs", "success_rate"]]
+
+
+def beyond_linear_p(d, col):
+    v, b = bands(d, col)
+    dd = d.assign(_v=v)
+    dums = pd.get_dummies(b, prefix="b", drop_first=True).astype(float)
+    dd = pd.concat([dd, dums], axis=1)
+    lin = fit(Spec("l", numeric=("_v",), delay_terms=True), dd, OUTCOME)
+    binned = fit(Spec("b", numeric=tuple(dums.columns), delay_terms=True), dd, OUTCOME)
+    lr = max(2 * (binned.loglik - lin.loglik), 0.0)
+    return float(stats.chi2.sf(lr, max(dums.shape[1] - 1, 1)))
+
+
 def feature_evidence(d):
     final = fit(SPECS["final_v1"], d, OUTCOME)
     co = final.coefficients().set_index("term")
@@ -106,7 +140,8 @@ def feature_evidence(d):
         else:
             verdict = "not confirmed"
         rows.append(dict(feature=c, estimate_per_sd=est, std_error=se, lo95=lo, hi95=hi,
-                         alone_lr=lr, alone_p=float(stats.chi2.sf(lr, 1)), verdict=verdict))
+                         alone_lr=lr, alone_p=float(stats.chi2.sf(lr, 1)),
+                         bands_beyond_linear_p=beyond_linear_p(d, c), verdict=verdict))
     return pd.DataFrame(rows)
 
 
@@ -149,6 +184,7 @@ def main(argv=None):
     cv.to_csv(a.out / "model_checks_cv.csv", index=False)
     ev = feature_evidence(d)
     ev.to_csv(a.out / "model_checks_feature_evidence.csv", index=False)
+    binned_rates(d).to_csv(a.out / "model_checks_bins.csv", index=False)
     cb = cars_between_table(d)
     cb.to_csv(a.out / "model_checks_cars_between.csv", index=False)
     drift = season_drift(d, preds, pairs)
