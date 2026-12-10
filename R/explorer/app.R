@@ -12,6 +12,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 source(Find(file.exists, file.path(c(".", "..", "../.."), "R", "explorer", "model.R")))
+source(file.path(ROOT, "R", "explorer", "validation.R"), local = TRUE)
+VALIDATION <- validation_load(ROOT)
 
 EX <- build_explorer()
 DEFAULT_OUTCOME <- "success_common_h3"
@@ -152,7 +154,8 @@ ui <- fluidPage(
       h1("Undercut explorer"),
       p("Historical undercuts in dry, fully green cycles, conditional on the rival stopping 1 to 3 laps later."),
       p("For education and retrospective analysis. These scenarios do not establish whether pitting is better than staying out.")),
-  fluidRow(
+  div(class = "explorer-tabs", tabsetPanel(id = "explorer_tab",
+    tabPanel("Predictions", value = "predictions", fluidRow(
     column(4,
       div(class = "card",
         h3("The pit cycle"),
@@ -186,10 +189,13 @@ ui <- fluidPage(
           plotOutput("swings", height = "330px")),
       div(class = "card", uiOutput("about"))
     )
-  )
+    )),
+    validation_ui("model_validation")
+  ))
 )
 
 server <- function(input, output, session) {
+  validation_server("model_validation", VALIDATION)
   # A slider sits on its step, so its starting position is the plain-pair value rounded
   # (23.2 s for 23.192 s, say). At that position the exact plain-pair value is used, so
   # the starting screen gives the report's numbers.
