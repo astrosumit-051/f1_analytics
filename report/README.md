@@ -5,9 +5,8 @@ draft merged into one, following both partners' Word comments and the course rub
 Sections 1 to 9 (`sections/01_introduction.md` to `08_limitations.md`) are the main
 body: introduction, data, assumptions, model, results, validation, the dashboard,
 limitations and conclusion. `09_ai_use.md` is the AI-use account, with highlighted
-parts that only Sumit and Aiden can fill in. `10_appendix_technical.md` (Appendix A)
-keeps the technical tables and `11_appendix_sources.md` (Appendix B) says where every
-number comes from and how to rebuild it. Text in `[...]{.mark}` is highlighted yellow
+parts that only Sumit and Aiden can fill in. `11_appendix_sources.md` (the
+only appendix) says where every number comes from and how to rebuild it. Text in `[...]{.mark}` is highlighted yellow
 in Word and marks something the authors must check before submission.
 
 Build the Word file (needs pandoc):

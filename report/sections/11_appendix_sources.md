@@ -1,4 +1,8 @@
-# Appendix B: Sources and reproducibility {-}
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Appendix: Sources and reproducibility {-}
 
 Every number in this report comes from a file committed to the project repository
 (github.com/astrosumit-051/f1_analytics). The raw snapshot is not in the repository;
@@ -26,16 +30,16 @@ From the repository root:
 | 3.2 Rejoin traffic | `analysis/sensitivity/output/traffic_proxy.csv`; definitions in `contracts/schema.csv` |
 | 4 Model, Tables 5 and 6 | `models/core.py`, `R/03_model.R`, `models/output/coefficients.csv`, `models/output/tuning/` |
 | 4.6 Freeze | `DECISIONS.md` (D-010 to D-014), `data/derived/frozen/freeze.json` |
-| 5.1 Window, Table 7, A1 | `R/output/training_runs/common_h3/`, `R/output/sensitivity/averaged_crossings.csv` |
+| 5.1 Window, Table 7 | `R/output/training_runs/common_h3/`, `R/output/sensitivity/averaged_crossings.csv` |
 | 5.2 Table 8 | `analysis/sensitivity/output/condition_shifts.csv` |
-| 5.3 Extensions, A.5 | `analysis/extensions/`, `R/output/extensions/car_driver/`, `R/output/simulation/` |
-| 6.1 to 6.3, Tables 9 and 10, A2 | `figures/training/observed_by_gap.csv`, `analysis/sensitivity/output/` (`horizon_*`, `model_checks_*`, `season_cv.csv`) |
-| 6.4 Table 11, A3 | `evaluation/locked_results/test/` and `transfer/`, `evaluation/locked_receipts/` |
+| 5.3 Extensions | `analysis/extensions/`, `R/output/extensions/car_driver/`, `R/output/simulation/` |
+| 6.1 to 6.3, Tables 9 and 10 | `figures/training/observed_by_gap.csv`, `analysis/sensitivity/output/` (`horizon_*`, `model_checks_*`, `season_cv.csv`) |
+| 6.4 Table 11 | `evaluation/locked_results/test/` and `transfer/`, `evaluation/locked_receipts/` |
 | 6.5 Checks | `evaluation/audit_2026_12_09.json`, `R/README.md`, `R/output/simulation/season_check.csv` |
 | 7 Dashboard | `R/dashboard/` (pull request #80), `evaluation/locked_results/test/crossings.csv`, `R/output/simulation/` |
 | Figures 1, 3, 4, 7 | `R/output/figures/`; Figure 2 is the left panel of `undercut_window.png`; Figures 5 and 6 are dashboard screenshots |
 
-Table: Table B1. Where the numbers come from.
+Table: Table A1. Where the numbers come from.
 
 The analysis was first built in Python and then translated to R, which reproduces every
 deterministic number (decision D-017). Bootstrap ranges, simulation counts and figures

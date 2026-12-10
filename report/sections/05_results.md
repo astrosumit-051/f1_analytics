@@ -24,7 +24,7 @@ For a one-lap answer, the chance falls below 50% at a gap of 0.85 s and below 25
 2.63 s. The ranges are wide: the one-lap 25% point could sit anywhere from 1.21 to
 2.64 s. Averaged over the real training pairs rather than the plain pair, the window
 is wider still: the 25% point is 2.08 s for a one-lap answer and 3.29 s for two or
-three laps (Appendix A.2), partly because many real pairs have cars between them.
+three laps, partly because many real pairs have cars between them.
 
 ## What moves the window
 
