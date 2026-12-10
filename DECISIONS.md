@@ -434,3 +434,25 @@ add a new one that says which entry it supersedes, and change the old one's stat
   18% (2023), and holding 2023 out the model predicted 26%.
 - Affects: `analysis/sensitivity/`, `R/explorer/`, `R/pitwall/`, `report/sections/`.
   No contract, shared definition, model, prediction or locked result changes.
+
+## D-023  Cars between is not a control; it is a side finding
+- Date: 2026-12-10
+- Status: accepted (Sumit chose "Hide them, keep final_v1" in the project thread);
+  Aiden to review
+- Decided by: Sumit; Aiden has not reviewed
+- Issue or PR: #76 (builds on D-022)
+- Decision: `final_v1` keeps cars between as one of its inputs, so every coefficient,
+  window edge, frozen prediction and locked score stays the same. The R explorer no
+  longer offers cars between as a control and holds it at none, the plain pair's
+  value, which is how the report draws the window. The report and the slides call cars
+  between a side finding (a step at two cars, mostly from far back) and drop the two
+  cars-between rows from "what moves the window". The chaser's race position (Aiden's
+  PR #74) is not added to the model; the report names it only as future work. The
+  Pit Wall Assistant still shows each lap's recorded cars between, because it replays
+  the frozen chance from the recorded inputs.
+- Why: the straight-line term gave impossible answers at small gaps (93% with nine
+  cars at 1 s), the data show only a step at two cars, and a model with the gap, the
+  delay and recent pace predicts left-out training seasons as well (D-022). Refitting
+  without cars between would leave the reported model without an untouched test.
+- Affects: `R/explorer/`, `report/sections/`, the class slides. No contract, model,
+  prediction or locked result changes.

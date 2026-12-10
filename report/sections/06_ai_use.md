@@ -33,7 +33,7 @@ used. [Aiden: say how this prototype was produced.] Late in the project we doubt
 the model ourselves: the explorer gave a 93% chance with nine cars between at a 1 s
 gap. A training-only check that we asked for found no coding error but a model
 stretched beyond its data (Section 4.3), and we changed the explorer, the Pit Wall
-Assistant and this report to match. [Aiden: add one line on using
+Assistant and this report to match, and took cars between out of the explorer's controls. [Aiden: add one line on using
 OpenAI Codex for the December 9 validity audit, issue #70.]
 
 **What we decided ourselves.** The AI made proposals, and people made the decisions.
