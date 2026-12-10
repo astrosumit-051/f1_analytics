@@ -1,5 +1,9 @@
 # Undercut explorer (R Shiny)
 
+> **Now the What-if tab of the dashboard** (`R/dashboard`, issue #79). `app.R` here only
+> starts the dashboard; `model.R` and `test_explorer.R` stay here. The interface notes
+> below describe the old single-page layout; see `R/dashboard/README.md` for the new one.
+
 An interactive app for playing with the model's chance that an undercut sticks. Set
 your gap to the rival when you pit, when the rival responds (1, 2 or 3 laps later)
 and the race situation, and the app shows:
@@ -18,7 +22,7 @@ From the repository root:
 
 ```sh
 Rscript -e "shiny::runApp('R/explorer', launch.browser = TRUE)"
-Rscript R/explorer/test_explorer.R      # 36 checks
+Rscript R/explorer/test_explorer.R      # 34 checks
 ```
 
 Packages: `shiny`, `ggplot2`, `data.table`. It needs only the committed
