@@ -3,8 +3,9 @@
 #   Rscript R/pitwall/build_page.R
 #
 # Puts R/pitwall/data/pitwall_2025.json inside R/pitwall/template.html and writes
-# R/pitwall/pit_wall_assistant.html: one file with no external scripts, fonts or
-# network calls, so it opens offline by double-clicking it (no R needed in class).
+# R/pitwall/pit_wall_assistant.html: one file with no external scripts or network
+# calls, so it opens offline by double-clicking it (no R needed in class). The Geist
+# fonts are inlined from R/dashboard/www/fonts.
 # Run R/pitwall/build_data.R first if the data file is missing. Reads no outcome
 # column itself; the reveal values were put in the data file by build_data.R.
 
@@ -34,6 +35,20 @@ support_table <- function(pairs = read_pairs()) {
     }))
 }
 
+#' The dashboard's Geist fonts (SIL Open Font License, R/dashboard/www/fonts) as CSS with
+#' the font files inlined, so the page stays one offline file. Empty if the fonts are missing;
+#' the page then falls back to system fonts.
+font_faces <- function(dir = file.path(ROOT, "R", "dashboard", "www", "fonts")) {
+  face <- function(family, file) {
+    path <- file.path(dir, file)
+    if (!file.exists(path)) return("")
+    b64 <- jsonlite::base64_enc(readBin(path, "raw", file.size(path)))
+    sprintf("@font-face { font-family: '%s'; src: url(data:font/woff2;base64,%s) format('woff2'); font-weight: 100 900; font-display: swap; }",
+            family, gsub("\n", "", b64))
+  }
+  paste(face("Geist", "Geist-Variable.woff2"), face("Geist Mono", "GeistMono-Variable.woff2"), sep = "\n")
+}
+
 build_pitwall_page <- function(data = file.path(PITWALL_DIR, "data", "pitwall_2025.json"),
                                template = file.path(PITWALL_DIR, "template.html"),
                                out = file.path(PITWALL_DIR, "pit_wall_assistant.html")) {
@@ -43,6 +58,7 @@ build_pitwall_page <- function(data = file.path(PITWALL_DIR, "data", "pitwall_20
   bytes_of <- function(path) readChar(path, file.size(path), useBytes = TRUE)
   json <- gsub("</", "<\\/", bytes_of(data), fixed = TRUE, useBytes = TRUE)   # keep the JSON from closing its <script> tag
   page <- bytes_of(template)
+  page <- sub("/*__FONTS__*/", font_faces(), page, fixed = TRUE, useBytes = TRUE)
   support <- jsonlite::toJSON(support_table(), auto_unbox = TRUE, digits = 6)
   parts <- strsplit(page, "/*__SUPPORT__*/", fixed = TRUE, useBytes = TRUE)[[1]]
   stopifnot(length(parts) == 2)

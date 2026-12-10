@@ -91,7 +91,7 @@ testServer(app$server, {
         abs(wi$values()$recent_pace_diff_sec - ex$success_h3$plain$recent_pace_diff_sec) < 1e-12 &&
         abs(wi$point()$p - scenario_point(ex, "success_h3", "final_v1", 1, "d1")$p) < 1e-10)
   check("server: primary view has one curve and says why", length(wi$curves()) == 1 && grepl("only the chosen response", html_of(output$curve_head)))
-  check("server: primary curve renders", length(output$curve) > 0)
+  check("server: primary curve renders (a chart spec for www/charts.js)", grepl("data-kind=\"curve\"", html_of(output$curve), fixed = TRUE))
   check("server: missing outcomes and interval caveat are visible",
         grepl("missing of", html_of(output$hero)) && grepl("race SD fixed", html_of(output$hero)))
   do.call(session$setInputs, c(list(gap = 1, response = "1", outcome = "success_common_h3"), plain))

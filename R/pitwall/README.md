@@ -10,13 +10,16 @@ happened.
 ![Pit Wall Assistant](screenshot.png)
 
 It is also the **Pit Wall tab** of the dashboard (`R/dashboard`, issue #79), which shows
-this same file. Since #79 the page is light (better on a projector), has one chart with a
-Chance / Gap switch, and keeps the caveats in hover text; `?theme=dark` gives the dark look.
+this same file. Since #79 the page uses the dashboard's look (after financial apps: Geist
+type, one big light-weight number, a thin line chart with the axis on the right, the inputs
+as hairline rows in a panel beside it), has one chart with a Chance / Gap switch, and keeps
+the caveats in hover text; `?theme=dark` gives a dark version.
 
 ## Open it in class
 
 Double-click `pit_wall_assistant.html`. It is one file with the data inside, no
-external scripts, fonts or network calls, so it works offline in any browser. No R is
+external scripts or network calls (`build_page.R` inlines the Geist fonts from
+`R/dashboard/www/fonts`), so it works offline in any browser. No R is
 needed to present it.
 
 Keys: `←` `→` step a lap, `Space` play, `R` reveal, `N` next battle, `S` random battle (`?` lists them).

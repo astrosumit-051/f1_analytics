@@ -10,117 +10,183 @@
 # Start-up refits the What-if models on the 2018-2023 training races (about two seconds).
 # Nothing here scores a held-out season: Pit Wall is the prebuilt offline page, which shows
 # one battle's result only after Reveal, and Accuracy reads only the committed locked files.
+#
+# Look: after financial apps (Robinhood, Fey, Origin, Wealthsimple, Mercury on Mobbin):
+# Geist type, big numbers in a light weight, small tracked mono labels, thin line charts
+# with a soft area and the axis on the right, hairline rows instead of boxes. Charts are
+# drawn in the browser by www/charts.js from a JSON spec; fonts are in www/fonts (SIL OFL).
 
 suppressPackageStartupMessages({
   library(shiny)
   library(bslib)
-  library(ggplot2)
 })
 source(Find(file.exists, file.path(c(".", "..", "../.."), "R", "explorer", "model.R")))
 
 # ------------------------------------------------------------------------------ look
-INK <- "#18181b"; MUTED <- "#71717a"; LINE <- "#e4e4e7"; GRIDC <- "#ececef"
-BLUE <- "#2563eb"; ORANGE <- "#ea580c"; RED <- "#e10600"
-GROUP_COLOUR <- c(d1 = BLUE, d23 = ORANGE)
+INK <- "#0b0b0c"; OTHER <- "#9a9a96"
 GROUP_LABEL <- c(d1 = "Rival pits next lap", d23 = "Rival pits 2-3 laps later")
 
 pct <- function(p, digits = 0) ifelse(is.na(p), "n/a", paste0(formatC(100 * p, format = "f", digits = digits), "%"))
 pct1 <- function(p) pct(p, 1)
 pts <- function(x) sprintf("%+.1f pts", 100 * x)
 
-THEME <- bs_theme(version = 5, bg = "#f7f7f8", fg = INK, primary = INK, secondary = MUTED,
-                  base_font = font_collection("Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"),
-                  font_scale = 1.05, "border-radius" = "12px", "card-border-color" = LINE)
+THEME <- bs_theme(version = 5, bg = "#ffffff", fg = INK, primary = INK, secondary = "#6b6b6b",
+                  base_font = font_collection("Geist", "system-ui", "-apple-system", "Segoe UI", "Helvetica", "Arial", "sans-serif"),
+                  code_font = font_collection("Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"),
+                  font_scale = 1, "border-radius" = "10px")
 
 STYLE <- "
-:root { --ink:#18181b; --muted:#71717a; --faint:#a1a1aa; --line:#e4e4e7; --soft:#f1f1f3; --blue:#2563eb; --orange:#ea580c; --red:#e10600;
-        --good:#15803d; --warn:#b45309; --bad:#b91c1c; --good-bg:#dcfce7; --warn-bg:#fef3c7; --bad-bg:#fee2e2; }
-body { -webkit-font-smoothing: antialiased; }
-.navbar { background:#fff !important; border-bottom:1px solid var(--line); padding-top:0; padding-bottom:0; min-height:58px; }
-.navbar-brand { font-weight:800; letter-spacing:-0.01em; display:flex; align-items:center; gap:10px; }
-.navbar-brand .mark { width:9px; height:22px; background:var(--red); border-radius:2px; display:inline-block; }
-.navbar .nav-link { color:var(--muted) !important; font-weight:600; padding:18px 14px !important; border-bottom:3px solid transparent; }
-.navbar .nav-link.active { color:var(--ink) !important; border-bottom-color:var(--red); }
-.fit-chip { font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:help; white-space:nowrap; }
-.tab-content > .tab-pane { padding: 22px 26px 30px; max-width: 1500px; margin: 0 auto; }
-.tab-content > .tab-pane.pitwall-pane { padding: 0; max-width: none; }
-.pitwall-frame { width:100%; height:calc(100vh - 59px); border:0; display:block; }
-.card { --bs-card-bg:#fff; background:#fff; border:1px solid var(--line); box-shadow:none; border-radius:14px; }
-.card-body { padding:20px 22px; }
-.label { font-size:12.5px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-h2.title { font-size:26px; font-weight:800; letter-spacing:-0.02em; margin:0; }
-.subtitle { color:var(--muted); margin:2px 0 0; }
-/* controls */
-.ctl { margin-bottom:18px; }
-.ctl-head { display:flex; justify-content:space-between; align-items:baseline; }
-.ctl-name { font-weight:600; }
-.ctl-val { font-weight:700; font-variant-numeric:tabular-nums; }
-.ctl .form-group { margin:0; }
-.ctl-ends { display:flex; justify-content:space-between; font-size:12px; color:var(--faint); margin-top:2px; }
-.irs--shiny { height:30px; }
-.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max, .irs--shiny .irs-grid, .irs--shiny .irs-from, .irs--shiny .irs-to { display:none !important; }
-.irs--shiny .irs-line { top:12px !important; height:6px !important; background:#e4e4e7 !important; border:none !important; border-radius:3px; }
-.irs--shiny .irs-bar { top:12px !important; height:6px !important; background:var(--ink) !important; border:none !important; border-radius:3px; }
-.irs--shiny .irs-handle { top:5px !important; width:20px !important; height:20px !important; border:2px solid var(--ink) !important; background:#fff !important; box-shadow:0 1px 3px rgba(0,0,0,.2) !important; }
-.seg .form-group { margin:6px 0 0; }
-.seg .shiny-options-group { display:flex; background:var(--soft); border-radius:10px; padding:3px; }
-.seg .form-check, .seg label.radio-inline { flex:1; margin:0 !important; padding:0 !important; }
-.seg input[type=radio] { position:absolute; opacity:0; }
-.seg label span, .seg .form-check-label { display:block; text-align:center; padding:6px 10px; border-radius:8px; cursor:pointer; color:var(--muted); font-weight:500; }
-.seg input:checked + span, .seg input:checked + label { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.12); }
-.seg.inline .shiny-options-group { display:inline-flex; }
-.seg.inline .form-check, .seg.inline label.radio-inline { flex:none; }
-details.more { border-top:1px solid var(--line); padding-top:14px; margin-top:4px; }
-details.more > summary { cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-details.more > summary::-webkit-details-marker { display:none; }
-details.more > summary::after { content:'+'; color:var(--muted); font-size:20px; font-weight:400; }
-details.more[open] > summary::after { content:'\\2212'; }
-details.more[open] > summary { margin-bottom:12px; }
-details.more .hint { font-size:13px; color:var(--muted); margin:-4px 0 14px; }
-.weak { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted);
-        background:var(--soft); border-radius:999px; padding:1px 7px; margin-left:6px; vertical-align:2px; }
-.btn-reset { width:100%; border-radius:10px; border:1px solid var(--line); background:#fff; font-weight:600; padding:7px; }
-/* hero */
-.eyebrow { color:var(--muted); }
-.big { font-size:96px; font-weight:800; line-height:1; letter-spacing:-0.045em; margin:6px 0 4px; font-variant-numeric:tabular-nums; }
-.big.unsupported { opacity:.35; }
-.big-sub { color:var(--muted); font-size:17px; }
-.chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; min-height:4px; }
-.chip { display:inline-block; font-size:13px; font-weight:600; padding:3px 11px; border-radius:999px; cursor:help; }
-.chip.warn { background:var(--warn-bg); color:var(--warn); } .chip.bad { background:var(--bad-bg); color:var(--bad); }
-.chip.flat { background:var(--soft); color:#52525b; } .chip.good { background:var(--good-bg); color:var(--good); }
-.kpis { display:grid; grid-template-columns:repeat(4, 1fr); border-top:1px solid var(--line); margin-top:20px; }
-.kpi { padding:14px 16px 2px 0; }
-.kpi + .kpi { border-left:1px solid var(--line); padding-left:16px; }
-.kpi .k { font-size:13px; color:var(--muted); }
-.kpi .v { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.01em; }
-.kpi .s { font-size:12.5px; color:var(--faint); }
+@font-face { font-family:'Geist'; src:url('fonts/Geist-Variable.woff2') format('woff2-variations'), url('fonts/Geist-Variable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+@font-face { font-family:'Geist Mono'; src:url('fonts/GeistMono-Variable.woff2') format('woff2-variations'), url('fonts/GeistMono-Variable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+:root { --bg:#fff; --panel:#f7f7f5; --ink:#0b0b0c; --ink2:#3a3a3a; --muted:#6b6b6b; --faint:#a3a3a0; --line:#ececea; --line2:#e2e2df;
+        --est:#d9d9d5; --up:#0f9f6e; --down:#e5484d; --warn:#c2780a;
+        --mono:'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+body { background:var(--bg); color:var(--ink); font-family:'Geist', system-ui, sans-serif; -webkit-font-smoothing:antialiased; font-feature-settings:'ss01'; }
+.mono, .lbl { font-family:var(--mono); }
+.lbl { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+.num { font-variant-numeric:tabular-nums; }
+
+/* navbar */
+.navbar { background:var(--bg) !important; border-bottom:1px solid var(--line); padding:0 8px; min-height:56px; }
+.navbar-brand { font-weight:600; font-size:17px; letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
+.navbar-brand .tag { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--muted); font-weight:500; border:1px solid var(--line2); border-radius:4px; padding:1px 6px; }
+.navbar .nav-link { color:var(--muted) !important; font-weight:500; font-size:14.5px; padding:17px 14px !important; border-bottom:2px solid transparent; }
+.navbar .nav-link:hover { color:var(--ink) !important; }
+.navbar .nav-link.active { color:var(--ink) !important; border-bottom-color:var(--ink); }
+.fit { font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); cursor:help; white-space:nowrap; display:flex; align-items:center; gap:8px; }
+.fit i { width:6px; height:6px; border-radius:50%; background:var(--up); display:inline-block; box-shadow:0 0 0 3px rgba(15,159,110,.15); }
+.tab-content > .tab-pane { padding:28px 32px 48px; max-width:1360px; margin:0 auto; }
+.tab-content > .tab-pane.pitwall-pane { padding:0; max-width:none; }
+.pitwall-frame { width:100%; height:calc(100vh - 57px); border:0; display:block; }
+
+/* big numbers */
+.big { font-size:84px; font-weight:400; letter-spacing:-0.045em; line-height:.95; font-variant-numeric:tabular-nums; margin:10px 0 12px; }
+.big .unit, .mid .unit { color:var(--faint); font-weight:300; }
+.big .unit { font-size:.5em; margin-left:4px; vertical-align:.62em; }
+.big.unsupported { color:var(--faint); }
+.mid { font-size:46px; font-weight:400; letter-spacing:-0.035em; line-height:1; font-variant-numeric:tabular-nums; }
+.mid .unit { font-size:.5em; margin-left:3px; vertical-align:.55em; }
+.delta { font-size:14.5px; font-weight:500; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.delta.up { color:var(--up); } .delta.down { color:var(--down); } .delta.flat { color:var(--muted); }
+.delta .ctx { color:var(--muted); font-weight:400; }
+.ctxline { color:var(--muted); font-size:14px; margin-top:6px; }
+.notes { display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; min-height:2px; }
+.note { font-size:13px; color:var(--ink2); cursor:help; display:inline-flex; align-items:center; gap:7px; }
+.note::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--faint); }
+.note.warn::before { background:var(--warn); } .note.bad::before { background:var(--down); }
+
+/* key statistics: hairline columns */
+.stats { display:grid; grid-template-columns:repeat(4, 1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:26px; }
+.stat { padding:14px 18px 15px 0; }
+.stat + .stat { padding-left:18px; border-left:1px solid var(--line); }
+.stat .v { font-size:19px; font-weight:500; letter-spacing:-0.01em; margin-top:6px; font-variant-numeric:tabular-nums; }
+.stat .s { font-size:12.5px; color:var(--faint); margin-top:2px; }
 [title] { text-decoration:none; }
-.has-tip { cursor:help; border-bottom:1px dotted var(--faint); }
-.chart-title { font-size:18px; font-weight:700; letter-spacing:-0.01em; margin:0; }
-.chart-sub { color:var(--muted); font-size:14px; margin:2px 0 8px; }
-/* accuracy */
-.timeline { display:flex; gap:6px; align-items:stretch; flex-wrap:wrap; margin:16px 0 18px; }
-.step { flex:1 1 140px; border-top:3px solid var(--faint); padding:8px 2px 0; }
-.step b { display:block; font-size:15px; } .step span { color:var(--muted); font-size:13px; }
-.step.eval { border-top-color:var(--blue); }
-.freeze { flex:0 0 auto; align-self:center; font-size:13px; font-weight:700; color:var(--ink); padding:0 8px; }
-.season .name { font-weight:700; }
-.season .nums { display:flex; gap:34px; margin:6px 0 12px; }
-.season .num { font-size:44px; font-weight:800; letter-spacing:-0.03em; line-height:1.05; font-variant-numeric:tabular-nums; }
-.season .num.pred { color:var(--blue); } .season .num.obs { color:#52525b; }
-.season .num-k { color:var(--muted); font-size:14px; }
-.bars { display:grid; grid-template-columns:auto 1fr; gap:5px 10px; align-items:center; font-size:12.5px; color:var(--muted); }
-.bar { height:8px; border-radius:4px; background:var(--soft); position:relative; }
-.bar i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; }
-.foot { color:var(--faint); font-size:13px; margin-top:12px; }
-.cmp { display:grid; grid-template-columns:1fr auto auto; gap:12px 22px; align-items:baseline; margin-top:6px; }
-.cmp .h { font-size:12.5px; color:var(--muted); font-weight:600; }
-.cmp .m { font-weight:600; } .cmp .n { font-variant-numeric:tabular-nums; text-align:right; font-size:18px; }
-.cmp .n.final { font-weight:800; color:var(--blue); }
-.accordion { --bs-accordion-border-color: var(--line); --bs-accordion-active-bg:#fff; --bs-accordion-active-color:var(--ink); }
-.accordion-button { font-weight:600; }
-table.table { font-size:14px; font-variant-numeric:tabular-nums; }
+.tip { cursor:help; }
+
+/* charts (www/charts.js) */
+.fchart { width:100%; position:relative; }
+.fchart svg { display:block; overflow:visible; }
+.fchart .ax { font-family:var(--mono); font-size:11px; fill:var(--faint); }
+.fchart .ax.leg { fill:var(--muted); }
+.fchart .ax.ref { fill:var(--muted); }
+.fchart .ax.val { fill:var(--muted); font-size:11.5px; } .fchart .ax.val.strong { fill:var(--ink); font-weight:600; }
+.fchart .ax.dim { fill:var(--faint); font-size:10.5px; }
+.fchart .ax.tipv { fill:var(--ink); font-size:12px; font-weight:600; }
+.sec-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:34px 0 10px; flex-wrap:wrap; }
+.sec-title { font-size:20px; font-weight:500; letter-spacing:-0.02em; margin:0; }
+.sec-sub { color:var(--muted); font-size:14px; margin:3px 0 0; }
+
+/* pills */
+.seg .form-group { margin:0; }
+.seg .shiny-options-group { display:inline-flex; gap:2px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:3px; }
+.seg .form-check, .seg label.radio-inline { margin:0 !important; padding:0 !important; }
+.seg input[type=radio] { position:absolute; opacity:0; pointer-events:none; }
+.seg label span { display:block; padding:5px 14px; border-radius:999px; cursor:pointer; color:var(--muted); font-size:13.5px; font-weight:500; white-space:nowrap; }
+.seg input:checked + span { background:var(--ink); color:#fff; }
+.seg.wide .shiny-options-group { display:flex; } .seg.wide .form-check, .seg.wide label.radio-inline { flex:1; } .seg.wide label span { text-align:center; }
+.under-chart { display:flex; align-items:center; gap:14px; margin-top:12px; }
+
+/* What-if layout: chart column + ticket */
+.whatif { display:grid; grid-template-columns:minmax(0, 1fr) 340px; gap:56px; align-items:start; }
+.ticket { position:sticky; top:20px; border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; background:var(--bg); }
+.ticket-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.ctl { margin-bottom:20px; }
+.ctl-head { display:flex; justify-content:space-between; align-items:baseline; }
+.ctl-name { font-size:14px; color:var(--ink2); }
+.ctl-val { font-family:var(--mono); font-size:13.5px; font-weight:500; font-variant-numeric:tabular-nums; }
+.ctl .form-group { margin:0; }
+.ctl-ends { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--faint); margin-top:0; }
+.irs--shiny { height:28px; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max, .irs--shiny .irs-grid, .irs--shiny .irs-from, .irs--shiny .irs-to { display:none !important; }
+.irs--shiny .irs-line { top:13px !important; height:2px !important; background:var(--line2) !important; border:none !important; border-radius:1px; }
+.irs--shiny .irs-bar { top:13px !important; height:2px !important; background:var(--ink) !important; border:none !important; }
+.irs--shiny .irs-handle { top:6px !important; width:16px !important; height:16px !important; border:1px solid var(--line2) !important; background:#fff !important; box-shadow:0 1px 3px rgba(0,0,0,.18) !important; }
+.irs--shiny .irs-handle:hover, .irs--shiny .irs-handle.state_hover { border-color:var(--ink) !important; }
+.weak { font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-left:6px; vertical-align:1px; }
+details.row-d { border-top:1px solid var(--line); }
+details.row-d > summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; padding:14px 0; font-size:14.5px; font-weight:500; }
+details.row-d > summary::-webkit-details-marker { display:none; }
+details.row-d > summary .side { font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:400; margin-left:auto; margin-right:14px; }
+details.row-d > summary::after { content:'+'; color:var(--muted); font-size:18px; font-weight:300; width:14px; text-align:center; }
+details.row-d[open] > summary::after { content:'\\2212'; }
+details.row-d .body { padding:0 0 18px; }
+details.row-d .hint { font-size:13px; color:var(--muted); margin:0 0 16px; }
+.ticket details.row-d:last-of-type { border-bottom:0; }
+.btn-reset { width:100%; border-radius:999px; border:1px solid var(--line2); background:var(--bg); font-weight:500; font-size:13.5px; padding:7px; color:var(--ink); }
+.btn-reset:hover { background:var(--panel); }
+.ticket .form-select, .ticket .form-control { border-color:var(--line2); font-size:14px; }
+.ticket .control-label { font-size:13px; color:var(--muted); }
+.main-details { margin-top:34px; border-bottom:1px solid var(--line); }
+.main-details p { color:var(--ink2); font-size:14.5px; max-width:760px; }
+
+/* swings: what moves it most */
+.swing { display:grid; grid-template-columns:220px 1fr 112px; gap:18px; align-items:center; padding:9px 0; border-top:1px solid var(--line); font-size:14px; }
+.swing:first-of-type { border-top:0; }
+.swing .track { position:relative; height:18px; }
+.swing .track::before { content:''; position:absolute; left:0; right:0; top:8.5px; height:1px; background:var(--line); }
+.swing .rng { position:absolute; top:7px; height:4px; border-radius:2px; }
+.swing .rng.up { background:var(--up); opacity:.55; } .swing .rng.down { background:var(--down); opacity:.55; }
+.swing .now { position:absolute; top:1px; width:1px; height:16px; background:var(--ink); }
+.swing .vals { font-family:var(--mono); font-size:12.5px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+.swing .vals b { font-weight:500; } .swing .vals b.up { color:var(--up); } .swing .vals b.down { color:var(--down); }
+
+/* Accuracy */
+h2.page { font-size:34px; font-weight:500; letter-spacing:-0.03em; margin:8px 0 0; }
+.acc-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+.timeline { display:grid; grid-template-columns:1fr 1fr auto 1fr 1fr; margin:30px 0 8px; }
+.step { border-top:1px solid var(--line2); padding:12px 16px 0 0; }
+.step .y { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em; }
+.step .w { font-size:15px; font-weight:500; margin-top:4px; }
+.step .n { font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:2px; }
+.step.eval { border-top:2px solid var(--ink); margin-top:-1px; }
+.freeze { align-self:start; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); padding:0 18px; margin-top:-8px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.freeze::before { content:''; width:1px; height:22px; background:var(--ink); }
+.seasons { display:grid; grid-template-columns:1fr 1fr; margin-top:30px; border-top:1px solid var(--line); }
+.season { padding:22px 28px 22px 0; }
+.season + .season { padding-left:28px; border-left:1px solid var(--line); }
+.season .pair { display:flex; gap:44px; margin:16px 0 12px; align-items:flex-end; }
+.season .pair .k { font-size:13px; color:var(--muted); margin-top:8px; }
+.season .mid.pred { color:var(--faint); }
+.season .meta { font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-top:10px; }
+.two { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:56px; margin-top:12px; border-top:1px solid var(--line); padding-top:26px; }
+table.ft { width:100%; border-collapse:collapse; font-size:14.5px; margin-top:14px; }
+table.ft th { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:500; text-align:right; padding:0 0 10px; border-bottom:1px solid var(--line); }
+table.ft th:first-child, table.ft td:first-child { text-align:left; }
+table.ft td { padding:13px 0; border-bottom:1px solid var(--line); text-align:right; font-family:var(--mono); font-size:14px; font-variant-numeric:tabular-nums; }
+table.ft td:first-child { font-family:'Geist', system-ui, sans-serif; color:var(--ink2); }
+table.ft td.fin { color:var(--ink); font-weight:500; } table.ft td.base { color:var(--muted); }
+table.ft td.up { color:var(--up); } table.ft td.down { color:var(--down); }
+.verdict { display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:500; margin-top:18px; cursor:help; }
+.verdict::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--faint); }
+.verdict.up::before { background:var(--up); } .verdict.down::before { background:var(--down); }
+.foot { color:var(--faint); font-size:12.5px; margin-top:8px; }
+.disclose { margin-top:34px; border-bottom:1px solid var(--line); }
+.disclose table.table { font-size:13.5px; font-variant-numeric:tabular-nums; --bs-table-hover-bg:var(--panel); }
+.disclose table.table th { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:500; }
+.disclose table.table td, .disclose table.table th { border-color:var(--line); }
+.disclose ul { color:var(--ink2); font-size:14.5px; padding-left:18px; } .disclose li { margin:4px 0; }
+@media (max-width: 980px) { .whatif, .two, .seasons { grid-template-columns:1fr; } .ticket { position:static; } .stats { grid-template-columns:1fr 1fr; } }
 "
 
 # Writes each slider's value next to its name as it moves (same format as format_value()).
@@ -136,6 +202,24 @@ $(document).on('shown.bs.tab', 'a[data-value=\"pitwall\"]', function() {
   var f = document.getElementById('pitwall-frame'); if (f) f.focus();
 });
 "
+
+lbl <- function(...) div(class = "lbl", ...)
+
+#' A large number with its unit muted, as banking apps show balances. The full text
+#' is kept in aria-label for screen readers.
+big_number <- function(p, cls = "big", digits = 0) {
+  txt <- pct(p, digits)
+  div(class = cls, `aria-label` = txt, if (is.na(p)) "n/a" else HTML(sprintf('%s<span class="unit">%%</span>', sub("%$", "", txt))))
+}
+
+#' A chart the browser draws (www/charts.js) from a JSON spec.
+fchart <- function(kind, spec, height) {
+  div(class = "fchart", style = sprintf("height:%dpx", height), `data-kind` = kind,
+      `data-spec` = as.character(jsonlite::toJSON(spec, auto_unbox = TRUE, digits = 5, null = "null")))
+}
+
+details_row <- function(title, ..., side = NULL, open = FALSE)
+  tags$details(class = "row-d", open = if (open) NA, tags$summary(span(title), if (!is.null(side)) span(class = "side", side)), div(class = "body", ...))
 
 # ------------------------------------------------------------------------------ What-if
 EX <- build_explorer()
@@ -188,34 +272,33 @@ feature_slider <- function(col) {
   nice_slider(col, r$min, r$max, slider_plain(col), f$step, weak = f$evidence == "weak", help = f$help)
 }
 
-seg <- function(id, choices, selected = choices[[1]], inline = FALSE)
-  div(class = paste("seg", if (inline) "inline"), radioButtons(id, NULL, choices = choices, selected = selected, inline = TRUE))
+seg <- function(id, choices, selected = choices[[1]], wide = FALSE)
+  div(class = paste("seg", if (wide) "wide"), radioButtons(id, NULL, choices = choices, selected = selected, inline = TRUE))
 
 whatif_ui <- nav_panel("What-if", value = "whatif",
-  layout_columns(col_widths = c(4, 8),
-    card(class = "align-self-start", card_body(
+  div(class = "whatif",
+    div(
+      uiOutput("hero"),
+      div(class = "sec-head", uiOutput("curve_head")),
+      uiOutput("curve"),
+      div(class = "under-chart", lbl("Rival pits"), seg("response", RESPONSES, 1)),
+      div(class = "main-details",
+        details_row("What moves it most from here", side = "10th to 90th percentile",
+          p(class = "hint", style = "color:var(--muted); font-size:13.5px",
+            "Each input from its 10th to its 90th percentile in past races, the rest as set. The tick is the chance now."),
+          uiOutput("swings")),
+        details_row("About this model", uiOutput("about")))),
+    div(class = "ticket",
+      div(class = "ticket-head", lbl("Scenario"), span(class = "lbl", style = "color:var(--faint)", "2018-2023 fit")),
       nice_slider("gap", 0.1, 6, 1, 0.05),
-      div(class = "ctl", div(class = "ctl-head", span(class = "ctl-name", "Rival pits")), seg("response", RESPONSES, 1)),
       feature_slider("recent_pace_diff_sec"),
-      tags$details(class = "more",
-        tags$summary("More conditions"),
-        p(class = "hint", "Weak evidence: past races don't confirm these. Read any change as a guess."),
+      details_row("More conditions", side = "5 weak",
+        p(class = "hint", "Past races don't confirm these. Read any change as a guess."),
         lapply(WEAK_INPUTS, feature_slider),
         actionButton("reset", "Reset to a typical pit cycle", class = "btn-reset")),
-      tags$details(class = "more",
-        tags$summary("Model"),
+      details_row("Model",
         selectInput("model", "Model", choices = setNames(names(EXPLORER_MODELS), EXPLORER_MODELS), width = "100%"),
-        selectInput("outcome", "What counts as sticking", choices = setNames(names(EXPLORER_OUTCOMES), EXPLORER_OUTCOMES), width = "100%"))
-    )),
-    div(
-      card(card_body(uiOutput("hero"))),
-      card(card_body(uiOutput("curve_head"), plotOutput("curve", height = "340px"))),
-      accordion(open = FALSE,
-        accordion_panel("What moves it most from here?",
-          p(class = "chart-sub", "Each input from its 10th to its 90th percentile in past races, the rest as set."),
-          plotOutput("swings", height = "300px")),
-        accordion_panel("About this model", uiOutput("about"))))
-  ))
+        selectInput("outcome", "What counts as sticking", choices = setNames(names(EXPLORER_OUTCOMES), EXPLORER_OUTCOMES), width = "100%")))))
 
 whatif_server <- function(input, output, session) {
   # A slider sits on its step, so its starting position is the plain-pair value rounded
@@ -244,63 +327,71 @@ whatif_server <- function(input, output, session) {
   plain_curve <- reactive(scenario_curve(EX, input$outcome, input$model, group()))
   is_plain <- reactive(all(vapply(FEATURES$column, function(col)
     isTRUE(abs(input[[col]] - slider_plain(col, input$outcome)) < 1e-9), logical(1))))
+  # The report's pointwise band, when the inputs sit on one of its grid points.
+  boot <- reactive({
+    if (!nrow(BOOT) || !is_plain() || abs(input$gap * 10 - round(input$gap * 10)) > 1e-9) return(NULL)
+    b <- BOOT[model_id == input$model & outcome == input$outcome & delay_group == group() & abs(gap_sec - input$gap) < 1e-9]
+    if (nrow(b) == 1) b else NULL
+  })
 
   output$hero <- renderUI({
     pt <- point(); g <- group()
     s <- EX[[input$outcome]]$support[delay_group == g]
     obs <- observed_near(EX, input$outcome, input$gap, g)
-    chips <- list()
-    chip <- function(cls, text, tip) span(class = paste("chip", cls), title = tip, text)
+    note <- function(cls, text, tip) span(class = paste("note", cls), title = tip, text)
+    notes <- list()
     if (input$gap < s$lo || input$gap > s$hi)
-      chips <- c(chips, list(chip("warn", "Beyond past gaps", sprintf(
+      notes <- c(notes, list(note("warn", "Beyond past gaps", sprintf(
         "No training pair had a gap below %.2f s or above %.2f s with this response, so this is an extrapolation.", s$lo, s$hi))))
     used <- EX[[input$outcome]]$models[[input$model]]$spec$numeric
     outside <- FEATURES[column %in% used & vapply(column, function(col) {
       r <- EX[[input$outcome]]$ranges[column == col]; v <- values()[[col]]; v < r$p05 - 1e-9 || v > r$p95 + 1e-9 }, logical(1)), label]
     if (length(outside))
-      chips <- c(chips, list(chip("warn", "Unusual setting", paste0("Outside 90% of training pairs: ", paste(outside, collapse = "; "), "."))))
+      notes <- c(notes, list(note("warn", "Unusual setting", paste0("Outside 90% of training pairs: ", paste(outside, collapse = "; "), "."))))
     unsupported <- FALSE
     if (input$model == "baseline_gap_v1") {
-      chips <- c(chips, list(chip("flat", "Gap only: conditions ignored", "The gap-only model ignores the race situation sliders.")))
+      notes <- c(notes, list(note("", "Gap only: conditions ignored", "The gap-only model ignores the race situation sliders.")))
     } else {
       nn <- nearest_pair(EX, input$outcome, input$model, input$gap, values())
       if (nn$distance > nn$limit) {
         unsupported <- TRUE
-        chips <- c(chips, list(chip("bad", "Unlike any past pit cycle", paste(
+        notes <- c(notes, list(note("bad", "Unlike any past pit cycle: the model is guessing", paste(
           "This combination of settings is unlike any past pit cycle (further from the nearest one than 99% of real cycles are),",
-          "even if each slider on its own is in range. The model is guessing here."))))
+          "even if each slider on its own is in range."))))
       }
     }
-    boot <- if (nrow(BOOT) && is_plain() && abs(input$gap * 10 - round(input$gap * 10)) < 1e-9)
-      BOOT[model_id == input$model & outcome == input$outcome & delay_group == g & abs(gap_sec - input$gap) < 1e-9]
-    kpi <- function(k, v, s = NULL, tip = NULL) div(class = "kpi", div(class = "k", span(class = if (!is.null(tip)) "has-tip", title = tip, k)),
-                                                    div(class = "v", v), if (!is.null(s)) div(class = "s", s))
-    second <- if (length(boot) && nrow(boot) == 1) {
-      kpi("Report's range", paste(pct(boot$p_lo), "to", pct(boot$p_hi)), "1,000 resampled race sets",
-          "The report's pointwise band: 1,000 refits on resampled sets of training races.")
+    b <- boot()
+    delta <- if (!is.null(b)) {
+      div(class = "delta flat", span(class = "tip", title = "The report's pointwise band: 1,000 refits on resampled sets of training races.",
+                                     sprintf("Report's range %s to %s", pct(b$p_lo), pct(b$p_hi))),
+          span(class = "ctx", "· 1,000 resampled race sets"))
     } else if (input$model != "baseline_gap_v1") {
       base <- scenario_point(EX, input$outcome, input$model, input$gap, g)$p
       d <- round(100 * (pt$p - base))
-      kpi("vs a typical pit cycle", sprintf("%s%d pts", if (d > 0) "+" else "", d), "same gap and response")
-    } else kpi("vs a typical pit cycle", "0 pts", "gap-only model")
+      div(class = paste("delta", if (d > 0) "up" else if (d < 0) "down" else "flat"),
+          span(sprintf("%s %d pts", if (d > 0) "▲" else if (d < 0) "▼" else "–", abs(d))),
+          span(class = "ctx", "vs a typical pit cycle at this gap"))
+    } else div(class = "delta flat", span(class = "ctx", "Gap-only model: same at every setting"))
     cv <- curves()[[g]]
+    stat <- function(k, v, s = NULL, tip = NULL) div(class = "stat", div(class = "lbl", span(class = if (!is.null(tip)) "tip", title = tip, k)),
+                                                     div(class = "v", v), if (!is.null(s)) div(class = "s", s))
     past <- if (obs$n) sprintf("%d of %d", obs$kept, obs$n) else "none"
     tagList(
-      div(class = "eyebrow", sprintf("%.2f s behind · rival pits %s", input$gap,
-                                     if (g == "d1") "next lap" else "2-3 laps later")),
-      div(class = if (unsupported) "big unsupported" else "big", style = paste0("color:", GROUP_COLOUR[[g]]), pct(pt$p)),
-      div(class = "big-sub", "chance the undercut sticks"),
-      div(class = "chips", chips),
-      div(class = "kpis",
-        kpi("Likely range", paste(pct(pt$lo), "to", pct(pt$hi)), "fit uncertainty",
-            paste("Approx. 95% fit interval (race SD fixed): the race SD is held at its estimate and its estimation uncertainty is omitted.",
-                  "Not a prediction interval or a simultaneous band.")),
-        second,
-        kpi("Past races near this gap", past, "kept the place",
-            sprintf("Gap %.1f to %.1f s, same response, 2018-2023: %d complete pairs%s; %d missing of %d total; %d races.",
-                    max(obs$lo, 0), obs$hi, obs$n, if (obs$n) sprintf(" (%s kept the place)", pct(obs$kept / obs$n)) else "",
-                    obs$missing, obs$total, obs$races)),
-        kpi("Falls below 50% at", crossing_description(cv, "p50"), sprintf("below 25%% at %s", crossing_description(cv, "p25")))))
+      lbl("Chance the undercut sticks"),
+      big_number(pt$p, if (unsupported) "big unsupported" else "big"),
+      delta,
+      div(class = "ctxline", sprintf("%.2f s behind · rival pits %s", input$gap, if (g == "d1") "next lap" else "2-3 laps later")),
+      div(class = "notes", notes),
+      div(class = "stats",
+        stat("Likely range", paste(pct(pt$lo), "–", pct(pt$hi)), "fit uncertainty",
+             paste("Approx. 95% fit interval (race SD fixed): the race SD is held at its estimate and its estimation uncertainty is omitted.",
+                   "Not a prediction interval or a simultaneous band.")),
+        stat("Past races near here", past, "kept the place",
+             sprintf("Gap %.1f to %.1f s, same response, 2018-2023: %d complete pairs%s; %d missing of %d total; %d races.",
+                     max(obs$lo, 0), obs$hi, obs$n, if (obs$n) sprintf(" (%s kept the place)", pct(obs$kept / obs$n)) else "",
+                     obs$missing, obs$total, obs$races)),
+        stat("Below 50% from", crossing_description(cv, "p50"), "gap to the rival"),
+        stat("Below 25% from", crossing_description(cv, "p25"), "gap to the rival")))
   })
 
   output$curve_head <- renderUI({
@@ -308,58 +399,39 @@ whatif_server <- function(input, output, session) {
     p50 <- crossing_description(cs[[g]], "p50")
     title <- if (grepl(" s$", p50)) sprintf("Worth it up to about %s behind", p50) else paste("Chance by gap:", p50, "for 50%")
     sub <- if (length(cs) == 1) "Primary outcome: measured from the later out-lap, so only the chosen response is shown."
-           else "Bold line: the response you picked. Shading: likely range."
-    tagList(h3(class = "chart-title", title), p(class = "chart-sub", sub))
+           else "Chance against the gap when you pit. Solid line: the response you picked; band: likely range."
+    div(h3(class = "sec-title", title), p(class = "sec-sub", sub))
   })
 
-  plot_theme <- function(size = 15) theme_minimal(base_size = size) +
-    theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
-          panel.grid.major.y = element_line(colour = GRIDC), axis.title = element_text(colour = MUTED, size = size * 0.85),
-          axis.text = element_text(colour = MUTED), legend.position = "top", legend.justification = "left",
-          legend.text = element_text(colour = INK, size = size * 0.9), plot.margin = margin(4, 12, 4, 4))
+  output$curve <- renderUI({
+    cs <- curves(); g <- group(); pt <- point()
+    series <- unname(lapply(names(cs), function(k) {
+      x <- cs[[k]]
+      list(x = x$gap_sec, p = x$p, lo = x$lo, hi = x$hi, color = if (k == g) INK else OTHER, bold = k == g, label = GROUP_LABEL[[k]])
+    }))
+    typical <- if (!is_plain() && input$model != "baseline_gap_v1") { pc <- plain_curve(); list(x = pc$gap_sec, p = pc$p) } else NULL
+    fchart("curve", list(series = series, typical = typical, point = list(x = input$gap, p = pt$p),
+                         refs = list(list(v = 0.5, label = "Even odds")), xmax = 6), 340)
+  })
 
-  output$curve <- renderPlot({
-    cs <- rbindlist(curves()); g <- group(); col <- GROUP_COLOUR[[g]]
-    sel <- cs[delay_group == g]; pt <- point()
-    cr <- attr(curves()[[g]], "crossings")
-    marks <- data.table(x = cr, y = c(0.5, 0.25))[is.finite(x)]
-    p <- ggplot() +
-      geom_hline(yintercept = c(0.25, 0.5), colour = "#d4d4d8", linewidth = 0.4) +
-      annotate("text", x = 6, y = c(0.5, 0.25), label = c("50%", "25%"), hjust = 1, vjust = -0.5, size = 3.6, colour = "#a1a1aa") +
-      geom_ribbon(data = sel, aes(gap_sec, ymin = lo, ymax = hi), fill = col, alpha = 0.10) +
-      geom_line(data = cs, aes(gap_sec, p, colour = delay_group, linewidth = delay_group == g), lineend = "round") +
-      scale_linewidth_manual(values = c(`TRUE` = 2, `FALSE` = 0.7), guide = "none") +
-      scale_colour_manual(values = GROUP_COLOUR, labels = GROUP_LABEL, name = NULL)
-    if (!is_plain() && input$model != "baseline_gap_v1")
-      p <- p + geom_line(data = plain_curve(), aes(gap_sec, p, linetype = "Typical pit cycle"), colour = col, linewidth = 0.6) +
-        scale_linetype_manual(values = c("Typical pit cycle" = "22"), name = NULL)
-    if (nrow(marks))
-      p <- p + geom_point(data = marks, aes(x, y), shape = 21, size = 3, stroke = 1.2, colour = col, fill = "white")
-    p + geom_point(aes(x = input$gap, y = pt$p), size = 6, colour = "white") +
-      geom_point(aes(x = input$gap, y = pt$p), size = 4.2, colour = col) +
-      annotate("text", x = input$gap, y = pt$p, label = pct(pt$p), vjust = -1.1, hjust = if (input$gap > 5) 1 else 0.3,
-               fontface = "bold", colour = col, size = 5.2) +
-      scale_x_continuous("Gap to the rival when you pit (s)", limits = c(0, 6), breaks = 0:6, expand = expansion(add = 0.05)) +
-      scale_y_continuous(NULL, limits = c(0, 1.05), breaks = seq(0, 1, 0.25), labels = function(x) pct(x)) +
-      guides(colour = guide_legend(order = 1, override.aes = list(linewidth = 1.4)), linetype = guide_legend(order = 2)) +
-      plot_theme()
-  }, res = 96)
-
-  output$swings <- renderPlot({
+  output$swings <- renderUI({
     sw <- feature_swings(EX, input$outcome, input$model, input$gap, group(), values())
-    if (!nrow(sw)) return(ggplot() + annotate("text", 0, 0, label = "The gap-only model uses no other input.", colour = MUTED) + theme_void())
-    sw[, label := SLIDER_STYLE$label[match(column, SLIDER_STYLE$column)]]
-    sw[, label := ifelse(FEATURES[match(column, FEATURES$column), evidence] == "weak", paste0(label, " (weak)"), label)]
-    sw <- sw[order(abs(p_high - p_low))]
-    sw[, label := factor(label, levels = label)]
-    up <- sw$p_high >= sw$p_low
-    ggplot(sw, aes(y = label)) +
-      geom_vline(xintercept = sw$p_now[1], colour = GROUP_COLOUR[[group()]], linewidth = 0.6) +
-      geom_segment(aes(x = p_low, xend = p_high, yend = label), colour = ifelse(up, "#bbf7d0", "#fecaca"), linewidth = 6, lineend = "round") +
-      geom_point(aes(x = p_high), colour = ifelse(up, "#15803d", "#b91c1c"), size = 3) +
-      scale_x_continuous("Chance if only this input moves (dot: its 90th percentile)", labels = function(x) pct(x)) +
-      labs(y = NULL) + plot_theme(14) + theme(panel.grid.major.x = element_line(colour = GRIDC), panel.grid.major.y = element_blank())
-  }, res = 96)
+    if (!nrow(sw)) return(p(class = "hint", "The gap-only model uses no other input."))
+    sw <- sw[order(-abs(p_high - p_low))]
+    lo <- max(0, floor(min(sw$p_low, sw$p_high, sw$p_now) * 10) / 10)
+    hi <- min(1, ceiling(max(sw$p_low, sw$p_high, sw$p_now) * 10) / 10)
+    X <- function(v) sprintf("%.2f%%", 100 * (v - lo) / max(hi - lo, 1e-9))
+    tagList(lapply(seq_len(nrow(sw)), function(i) {
+      r <- sw[i]; up <- r$p_high >= r$p_low; cls <- if (up) "up" else "down"
+      weak <- FEATURES[column == r$column, evidence] == "weak"
+      div(class = "swing",
+        div(SLIDER_STYLE$label[match(r$column, SLIDER_STYLE$column)], if (weak) span(class = "weak", "weak")),
+        div(class = "track",
+            span(class = paste("rng", cls), style = sprintf("left:%s; width:calc(%s - %s)", X(min(r$p_low, r$p_high)), X(max(r$p_low, r$p_high)), X(min(r$p_low, r$p_high)))),
+            span(class = "now", style = sprintf("left:%s", X(r$p_now)))),
+        div(class = "vals", pct(r$p_low), " → ", tags$b(class = cls, pct(r$p_high))))
+    }))
+  })
 
   output$about <- renderUI({
     e <- EX[[input$outcome]]
@@ -382,7 +454,7 @@ whatif_server <- function(input, output, session) {
 # Reads only the committed locked results. Nothing is scored or fitted here.
 ACC_OUTCOMES <- c("Primary" = "success_h3", "Common lap" = "success_common_h3")
 ACC_SEASONS <- c(test = "2025", transfer = "2026")
-ACC_SEASON_NAME <- c(test = "held-out test", transfer = "transfer check")
+ACC_SEASON_NAME <- c(test = "Held-out test", transfer = "Transfer check")
 
 accuracy_paths <- function(root = ROOT) {
   locked <- function(split, file) file.path(root, "evaluation", "locked_results", split, file)
@@ -419,24 +491,25 @@ accuracy_compare <- function(acc, oc, sp) {
 }
 
 accuracy_ui <- nav_panel("Accuracy", value = "accuracy",
-  div(style = "display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap",
-      div(h2(class = "title", "Tested on races it never saw"),
-          p(class = "subtitle", "Frozen before 2025, then scored once. Saved results only.")),
-      seg("acc_outcome", ACC_OUTCOMES, "success_h3", inline = TRUE)),
+  div(class = "acc-head",
+      div(lbl("Model accuracy · final_v1"),
+          h2(class = "page", "Tested on races it never saw"),
+          p(class = "sec-sub", "Frozen before 2025, then scored once. Saved results only.")),
+      seg("acc_outcome", ACC_OUTCOMES, "success_h3")),
   uiOutput("acc_timeline"),
-  layout_columns(col_widths = c(6, 6), uiOutput("acc_test"), uiOutput("acc_transfer")),
-  layout_columns(col_widths = c(7, 5),
-    card(card_body(
-      div(style = "display:flex; justify-content:space-between; align-items:flex-start; gap:10px",
-          div(h3(class = "chart-title", "Predicted vs. happened"),
-              p(class = "chart-sub", "Pairs grouped by predicted chance. Dot size: number of pairs.")),
-          seg("acc_season", setNames(names(ACC_SEASONS), ACC_SEASONS), "test", inline = TRUE)),
-      plotOutput("acc_calibration", height = "400px"))),
-    card(card_body(uiOutput("acc_compare")))),
-  accordion(open = FALSE,
-    accordion_panel("Calibration groups", tableOutput("acc_bins")),
-    accordion_panel("Check on the training seasons, 2018 to 2023", uiOutput("acc_cv_note"), tableOutput("acc_cv")),
-    accordion_panel("Limits", tags$ul(
+  div(class = "seasons", uiOutput("acc_test"), uiOutput("acc_transfer")),
+  div(class = "two",
+    div(
+      div(style = "display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap",
+          div(h3(class = "sec-title", "Predicted vs. happened"),
+              p(class = "sec-sub", "Pairs grouped by predicted chance.")),
+          seg("acc_season", setNames(names(ACC_SEASONS), ACC_SEASONS), "test")),
+      div(style = "margin-top:18px", uiOutput("acc_calibration"))),
+    div(uiOutput("acc_compare"))),
+  div(class = "disclose",
+    details_row("Calibration groups", side = "saved table", tableOutput("acc_bins")),
+    details_row("Check on the training seasons", side = "2018-2023", uiOutput("acc_cv_note"), tableOutput("acc_cv")),
+    details_row("Limits", tags$ul(
       tags$li("Pairs whose follow-up was interrupted or missing are left out, not counted as failures."),
       tags$li("High-chance groups hold few pairs, and pairs in one race share its conditions."),
       tags$li("Four 2026 Sepang pairs use pit-lane data from the same race."),
@@ -444,83 +517,76 @@ accuracy_ui <- nav_panel("Accuracy", value = "accuracy",
 
 accuracy_server <- function(input, output, session, acc = ACC) {
   oc <- reactive(if (length(input$acc_outcome)) input$acc_outcome else "success_h3")
+  season <- reactive(if (length(input$acc_season)) input$acc_season else "test")
 
   output$acc_timeline <- renderUI({
     pairs_of <- function(n, r) if (length(n) == 1 && !is.na(n)) sprintf("%d pairs · %d races", n, r) else " "
     tr <- acc$training[model_id == "final_v1" & outcome == oc()]
     tu <- if (oc() == "success_h3") acc$tuning[model_id == "baseline_gap_v1"] else data.table()   # every candidate was scored on the same pairs
     sc <- function(s) acc$scores[model_id == "final_v1" & outcome == oc() & split == s]
-    step <- function(cls, years, what, sub) div(class = paste("step", cls), tags$b(years), span(what), br(), span(sub))
+    step <- function(cls, years, what, sub) div(class = paste("step", cls), div(class = "y", years), div(class = "w", what), div(class = "n", sub))
     div(class = "timeline",
       step("", "2018-2023", "Train", pairs_of(tr$pairs, tr$races)),
       step("", "2024", "Tune and choose", pairs_of(tu$scored_pairs, tu$scored_races)),
-      div(class = "freeze", "❄ Frozen"),
+      div(class = "freeze", "Frozen"),
       step("eval", "2025", "Held-out test", pairs_of(sc("test")$scored_pairs, sc("test")$scored_races)),
       step("eval", "2026", "Transfer check", pairs_of(sc("transfer")$scored_pairs, sc("transfer")$scored_races)))
   })
 
   season_tile <- function(sp) renderUI({
     x <- acc$scores[model_id == "final_v1" & outcome == oc() & split == sp]
-    if (nrow(x) != 1) return(card(card_body(p("Saved results unavailable."))))
-    w <- function(v) sprintf("%.1f%%", 100 * min(max(v / 0.5, 0), 1))
-    card(card_body(class = "season",
-      div(class = "name", sprintf("%s · %s", ACC_SEASONS[[sp]], ACC_SEASON_NAME[[sp]])),
-      div(class = "nums",
-        div(div(class = "num pred", pct1(x$mean_prediction)), div(class = "num-k", "predicted")),
-        div(div(class = "num obs", pct1(x$observed_rate)), div(class = "num-k", "happened"))),
-      div(class = "bars",
-        span("predicted"), div(class = "bar", tags$i(style = sprintf("width:%s; background:%s", w(x$mean_prediction), BLUE))),
-        span("happened"), div(class = "bar", tags$i(style = sprintf("width:%s; background:#71717a", w(x$observed_rate))))),
-      div(class = "foot", sprintf("%d pairs · %d races · %d without a result · off by %s",
-                                  x$scored_pairs, x$scored_races, x$missing_outcome, pts(x$calibration_bias)))))
+    if (nrow(x) != 1) return(div(class = "season", p("Saved results unavailable.")))
+    bias <- x$calibration_bias
+    div(class = "season",
+      lbl(sprintf("%s · %s", ACC_SEASONS[[sp]], ACC_SEASON_NAME[[sp]])),
+      div(class = "pair",
+        div(big_number(x$mean_prediction, "mid pred", 1), div(class = "k", "Predicted on average")),
+        div(big_number(x$observed_rate, "mid", 1), div(class = "k", "Happened"))),
+      div(class = paste("delta", if (abs(bias) < 0.005) "flat" else if (bias > 0) "down" else "up"),
+          span(sprintf("%s %.1f pts", if (bias > 0) "▼" else "▲", abs(100 * bias))),
+          span(class = "ctx", if (bias > 0) "happened less often than predicted" else "happened more often than predicted")),
+      div(class = "meta", sprintf("%d pairs · %d races · %d without a result", x$scored_pairs, x$scored_races, x$missing_outcome)))
   })
   output$acc_test <- season_tile("test")
   output$acc_transfer <- season_tile("transfer")
 
-  bins <- reactive({
-    s <- if (length(input$acc_season)) input$acc_season else "test"
-    acc$calibration[model_id == "final_v1" & outcome == oc() & split == s & n > 0]
-  })
-  output$acc_calibration <- renderPlot({
+  bins <- reactive(acc$calibration[model_id == "final_v1" & outcome == oc() & split == season() & n > 0])
+  output$acc_calibration <- renderUI({
     x <- bins()
     validate(need(nrow(x) > 0, "Saved calibration results unavailable."))
-    ggplot(x, aes(mean_prediction, observed_rate)) +
-      annotate("polygon", x = c(0, 1, 1), y = c(0, 0, 1), fill = "#fee2e2", alpha = 0.45) +
-      annotate("text", x = 0.97, y = 0.05, label = "too optimistic", hjust = 1, colour = "#b91c1c", size = 4.2) +
-      annotate("text", x = 0.03, y = 0.95, label = "too cautious", hjust = 0, colour = MUTED, size = 4.2) +
-      geom_abline(slope = 1, intercept = 0, colour = "#a1a1aa", linetype = "22") +
-      geom_point(aes(size = n), colour = BLUE, alpha = 0.9) +
-      geom_text(aes(x = mean_prediction + 0.03 + 0.006 * sqrt(n), label = n), colour = MUTED, size = 3.6, hjust = 0) +
-      scale_size_area(max_size = 14, guide = "none") +
-      scale_x_continuous("Predicted chance", breaks = seq(0, 1, 0.25), labels = function(v) pct(v)) +
-      scale_y_continuous("Happened", breaks = seq(0, 1, 0.25), labels = function(v) pct(v)) +
-      coord_fixed(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE, clip = "off") +
-      theme_minimal(base_size = 15) +
-      theme(panel.grid.minor = element_blank(), panel.grid.major = element_line(colour = GRIDC),
-            axis.title = element_text(colour = MUTED, size = 13), axis.text = element_text(colour = MUTED),
-            plot.margin = margin(6, 18, 6, 6))
-  }, res = 96, alt = "Predicted chance against how often the undercut happened, by group, with a dashed perfect-calibration line.")
+    top <- max(c(x$mean_prediction, x$observed_rate))
+    fchart("bars", list(
+      groups = unname(lapply(seq_len(nrow(x)), function(i) list(label = sprintf("%d–%d%%", 20 * (x$bin[i] - 1), 20 * x$bin[i]),
+                                                               pred = x$mean_prediction[i], obs = x$observed_rate[i], n = x$n[i]))),
+      ymax = max(0.75, ceiling(top * 4) / 4)), 330)
+  })
+  outputOptions(output, "acc_calibration", suspendWhenHidden = FALSE)
 
   output$acc_compare <- renderUI({
-    s <- if (length(input$acc_season)) input$acc_season else "test"
+    s <- season()
     cmp <- accuracy_compare(acc, oc(), s)
     if (is.null(cmp)) return(p("A same-pairs comparison is unavailable for this selection."))
     f <- cmp$final; b <- cmp$base
     within <- is.finite(cmp$ll_lo) && cmp$ll_lo <= 0 && cmp$ll_hi >= 0
-    verdict <- if (!is.finite(cmp$ll_lo)) span(class = "chip flat", "No interval saved")
-      else if (within) span(class = "chip flat", title = "The 95% paired race-bootstrap interval for the log-loss difference includes zero.", "Difference within noise")
-      else if (cmp$ll_hi < 0) span(class = "chip good", "Final model better") else span(class = "chip warn", "Gap-only better")
-    row <- function(m, fv, bv, tip) tagList(div(class = "m", span(class = "has-tip", title = tip, m)),
-                                           div(class = "n final", fv), div(class = "n", bv))
+    verdict <- if (!is.finite(cmp$ll_lo)) div(class = "verdict", "No interval saved.")
+      else if (within) div(class = "verdict", title = "The 95% paired race-bootstrap interval for the log-loss difference includes zero.", "Difference within noise.")
+      else if (cmp$ll_hi < 0) div(class = "verdict up", "Final model better.") else div(class = "verdict down", "Gap-only better.")
+    change <- function(d, txt = sprintf("%+.3f", d)) {
+      cls <- if (abs(d) < 5e-4) "" else if (d < 0) "up" else "down"   # lower is better
+      tags$td(class = cls, txt)
+    }
+    row <- function(m, tip, fv, bv, ch) tags$tr(tags$td(span(class = "tip", title = tip, m)), tags$td(class = "fin", fv), tags$td(class = "base", bv), ch)
     tagList(
-      h3(class = "chart-title", "Against a gap-only model"),
-      p(class = "chart-sub", sprintf("%s, same %d pairs. Lower is better.", ACC_SEASONS[[s]], f$scored_pairs)),
-      div(class = "cmp",
-        div(class = "h", ""), div(class = "h", style = "color:#2563eb", "Final"), div(class = "h", "Gap only"),
-        row("Log loss", sprintf("%.3f", f$log_loss), sprintf("%.3f", b$log_loss), "Penalises confident misses most."),
-        row("Brier score", sprintf("%.3f", f$brier), sprintf("%.3f", b$brier), "Mean squared error of the chance."),
-        row("Off by", pts(f$calibration_bias), pts(b$calibration_bias), "Average predicted minus happened.")),
-      div(style = "margin-top:18px", verdict),
+      h3(class = "sec-title", "Against a gap-only model"),
+      p(class = "sec-sub", sprintf("%s, same %d pairs. Lower is better.", ACC_SEASONS[[s]], f$scored_pairs)),
+      tags$table(class = "ft",
+        tags$thead(tags$tr(tags$th(""), tags$th("Final"), tags$th("Gap only"), tags$th("Change"))),
+        tags$tbody(
+          row("Log loss", "Penalises confident misses most.", sprintf("%.3f", f$log_loss), sprintf("%.3f", b$log_loss), change(f$log_loss - b$log_loss)),
+          row("Brier score", "Mean squared error of the chance.", sprintf("%.3f", f$brier), sprintf("%.3f", b$brier), change(f$brier - b$brier)),
+          row("Off by", "Average predicted minus happened.", pts(f$calibration_bias), pts(b$calibration_bias),
+              { d <- abs(f$calibration_bias) - abs(b$calibration_bias); change(d, sprintf("%+.1f pts", 100 * d)) }))),
+      verdict,
       if (is.finite(cmp$ll_lo)) p(class = "foot", sprintf("Log-loss difference %+.3f (95%% paired interval %+.3f to %+.3f, %s race resamples).",
                                                          cmp$ll_diff, cmp$ll_lo, cmp$ll_hi, format(2000, big.mark = ","))))
   })
@@ -535,7 +601,7 @@ accuracy_server <- function(input, output, session, acc = ACC) {
   output$acc_cv_note <- renderUI({
     x <- acc$cv[model_id == "final_v1" & outcome == oc()]
     if (nrow(x) != 1) return(NULL)
-    p(class = "chart-sub", sprintf(paste("Each season left out of the fit in turn (%d pairs, %d races). Final minus gap-only log loss",
+    p(class = "sec-sub", style = "margin-bottom:10px", sprintf(paste("Each season left out of the fit in turn (%d pairs, %d races). Final minus gap-only log loss",
                                          "%+.3f, 95%% race-bootstrap interval %+.3f to %+.3f."), x$pairs, x$races,
                                    x$log_loss_minus_baseline, x$diff_lo, x$diff_hi))
   })
@@ -546,6 +612,7 @@ accuracy_server <- function(input, output, session, acc = ACC) {
                `Gap only` = sprintf("%.3f", x$baseline_gap_v1), Final = sprintf("%.3f", x$final_v1),
                Difference = sprintf("%+.3f", x$final_v1 - x$baseline_gap_v1), check.names = FALSE)
   }, hover = TRUE)
+  for (id in c("acc_bins", "acc_cv_note", "acc_cv")) outputOptions(output, id, suspendWhenHidden = FALSE)
 }
 
 # ------------------------------------------------------------------------------ Pit Wall
@@ -558,13 +625,13 @@ pitwall_ui <- nav_panel("Pit Wall", value = "pitwall", class = "pitwall-pane",
 
 # ------------------------------------------------------------------------------ app
 ui <- page_navbar(
-  title = span(span(class = "mark"), "Undercut"), id = "tab", theme = THEME, window_title = "Undercut", fillable = FALSE,
-  header = tags$head(tags$style(HTML(STYLE)), tags$script(HTML(SCRIPT))),
+  title = span("Undercut", span(class = "tag", "F1 STRATEGY")), id = "tab", theme = THEME, window_title = "Undercut", fillable = FALSE,
+  header = tags$head(tags$style(HTML(STYLE)), tags$script(HTML(SCRIPT)), tags$script(src = "charts.js")),
   pitwall_ui, whatif_ui, accuracy_ui,
   nav_spacer(),
-  nav_item(span(class = "fit-chip", title = paste(
+  nav_item(span(class = "fit", title = paste(
     "final_v1 was chosen on 2024 and frozen before any 2025 race was scored (refitted on 2018 to 2024).",
-    "What-if refits the same model on 2018 to 2023, the report's window."), "final_v1 · frozen before 2025")))
+    "What-if refits the same model on 2018 to 2023, the report's window."), tags$i(), "final_v1 · frozen before 2025")))
 
 server <- function(input, output, session) {
   wi <- whatif_server(input, output, session)

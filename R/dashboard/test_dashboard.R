@@ -63,7 +63,7 @@ testServer(app$server, {
   check("comparison shows the saved log loss for both models and says it is within noise",
         grepl(sprintf("%.3f", fin("success_h3", "test")$log_loss), cmp) && grepl(sprintf("%.3f", b$log_loss), cmp) &&
           grepl("within noise", cmp))
-  check("calibration chart and timeline render", length(output$acc_calibration) > 0 && grepl("Frozen", html_of(output$acc_timeline)))
+  check("calibration chart and timeline render", grepl("data-kind=\"bars\"", html_of(output$acc_calibration), fixed = TRUE) && grepl("Frozen", html_of(output$acc_timeline)))
   session$setInputs(acc_outcome = "success_common_h3", acc_season = "transfer")
   y <- fin("success_common_h3", "test")
   check("switching outcome switches every tile to the saved common-lap scores",
