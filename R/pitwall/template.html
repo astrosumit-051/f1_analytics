@@ -62,6 +62,11 @@ button.primary:disabled { opacity: 0.35; cursor: default; }
                  font-weight: 900; font-size: 1.1em; color: #111; flex: none; }
 .verdict .word { font-size: 2.2em; font-weight: 900; letter-spacing: 0.04em; line-height: 1; }
 .verdict .why { color: var(--text-secondary); font-size: 0.9em; }
+.trust { font-size: 0.82em; line-height: 1.35; border-radius: 8px; padding: 6px 9px; display: none; }
+.trust.show { display: block; }
+.trust.rough { background: #f5c54222; color: var(--warning); border: 1px solid #f5c54255; }
+.trust.none { background: #e5484d22; color: var(--critical); border: 1px solid #e5484d55; }
+.feat.weak .k::after { content: " · weak"; opacity: 0.7; }
 .chance { display: flex; align-items: baseline; gap: 10px; }
 .chance .big { font-family: var(--mono); font-size: 3.6em; font-weight: 700; line-height: 1; }
 .chance .of { color: var(--text-secondary); max-width: 15em; }
@@ -142,6 +147,7 @@ footer b { color: var(--text-primary); font-weight: 600; }
       <div class="chance"><div class="big" id="pBig">0%</div><div class="of">chance the undercut sticks: ahead after both stops and for 3 more laps</div></div>
       <div class="meter" aria-hidden="true"><div class="fill" id="pFill"></div>
         <div class="tick" style="left:25%"><span>25%</span></div><div class="tick" style="left:50%"><span>50%</span></div></div>
+      <div class="trust" id="trust"></div>
       <div class="split">
         <div><span class="label">Rival covers next lap</span><br><b id="pD1">0%</b></div>
         <div><span class="label">Rival waits 2 to 3 laps</span><br><b id="pD23">0%</b></div>
@@ -178,17 +184,19 @@ footer b { color: var(--text-primary); font-weight: 600; }
   <footer>
     <span><b>Model:</b> final_v1, frozen 27 Nov 2026 before any 2025 race was scored; fitted on <span id="fitN"></span>.</span>
     <span><b>Call:</b> 50% or more = box now, 25 to 50% = marginal, under 25% = stay out. Main number blends the two rival responses as often as they happen in 2018 to 2023 (<span id="shareD1"></span> next lap).</span>
-    <span><b>Honest caveat:</b> in the one locked 2025 test the model predicted about 23% on average and 16.7% of undercuts stuck, so it runs a little optimistic.</span>
+    <span><b>Honest caveat:</b> in the one locked 2025 test the model predicted about 23% on average and 16.7% of undercuts stuck, so it runs a little optimistic. The gap, the rival's response and recent pace hold up in past seasons; inputs marked <i>weak</i> are not confirmed.</span>
     <span class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> lap &middot; <kbd>Space</kbd> play &middot; <kbd>R</kbd> reveal &middot; <kbd>N</kbd> next battle &middot; <kbd>S</kbd> surprise</span>
   </footer>
 </div>
 <div class="tip" id="tip"></div>
 
 <script id="pitwall-data" type="application/json">/*__DATA__*/</script>
+<script id="pitwall-support" type="application/json">/*__SUPPORT__*/</script>
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById("pitwall-data").textContent);
 const B = DATA.battles;
+const SUPPORT = JSON.parse(document.getElementById("pitwall-support").textContent);
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -385,6 +393,27 @@ function drawCharts() {
   });
 }
 
+/* ------------------------------------------------------------ how far to trust a lap's chance
+   Train-only checks (issue #76): the gap, the rival's delay and recent pace hold up;
+   cars between is a step at 2 cars that the model spreads as a straight line; the other
+   inputs are weak evidence. SUPPORT holds the frozen model's 2018-2024 fitting pairs:
+   the most cars between seen near each gap and the 1st-99th percentile of each input. */
+const LABEL = { tyre_age_diff: "tyre-age difference", recent_pace_diff_sec: "recent pace", track_temp_c: "track temperature",
+                overtaking_difficulty: "circuit passing rate", circuit_pitlane_median_sec: "pit-lane time" };
+function trustNote(row) {
+  if (!row || row.p == null) return null;
+  const f = row.feat || {}, cars = f.cars_between_at_ref;
+  const i = Math.max(0, Math.min(SUPPORT.gap_grid.length - 1, Math.round(row.gap * 10)));
+  const most = SUPPORT.max_cars_near_gap[i];
+  if (cars != null && cars > most)
+    return { level: "none", text: `No 2018 to 2024 pit cycle this close had ${cars} cars between (the most was ${most}), so this chance has no data behind it.` };
+  const out = Object.keys(LABEL).filter(k => f[k] != null && (f[k] < SUPPORT.range[k][0] || f[k] > SUPPORT.range[k][1]));
+  const bits = [];
+  if (cars != null && cars >= 3) bits.push(`it leans on ${cars} cars between, and past races show a step at 2 cars rather than a steady rise`);
+  if (out.length) bits.push(`the ${out.map(k => LABEL[k]).join(" and ")} ${out.length > 1 ? "are" : "is"} outside 98% of past pit cycles`);
+  return bits.length ? { level: "rough", text: "Read this chance as rough: " + bits.join("; ") + "." } : null;
+}
+
 /* ------------------------------------------------------------ render */
 function render() {
   const b = st(), r = lapRow(lap);
@@ -405,6 +434,8 @@ function render() {
   $("pFill").style.width = (show.p == null ? 0 : show.p * 100) + "%"; $("pFill").style.background = call.color;
   $("pD1").textContent = pct(show.p_d1); $("pD23").textContent = pct(show.p_d23);
   const f = show.feat || {};
+  const trust = trustNote(show);
+  $("trust").className = "trust" + (trust ? " show " + trust.level : ""); $("trust").textContent = trust ? trust.text : "";
   const feats = [
     ["Gap", show.gap == null ? "n/a" : show.gap.toFixed(2) + " s"],
     ["Tyre age diff", f.tyre_age_diff == null ? "n/a" : (f.tyre_age_diff > 0 ? "+" : "") + f.tyre_age_diff + " laps"],
@@ -412,7 +443,8 @@ function render() {
     ["Traffic after stop", f.rejoin_traffic_cars == null ? "n/a" : f.rejoin_traffic_cars + " cars"],
     ["Pace, last 3 laps", f.recent_pace_diff_sec == null ? "n/a" : (f.recent_pace_diff_sec > 0 ? "+" : "") + f.recent_pace_diff_sec.toFixed(2) + " s"],
     ["Track temp", f.track_temp_c == null ? "n/a" : f.track_temp_c.toFixed(0) + " °C"]];
-  $("feats").innerHTML = feats.map(([k, v]) => `<div class="feat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  const WEAK = ["Tyre age diff", "Traffic after stop", "Track temp"];   // effects not confirmed (issue #76)
+  $("feats").innerHTML = feats.map(([k, v]) => `<div class="feat${WEAK.includes(k) ? " weak" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
   drawStrip(); drawCharts();
   if (revealed && lap === b.laps[b.laps.length - 1].lap) showResult();
   else $("result").className = "result";

@@ -67,4 +67,14 @@ emb <- sub('^<script[^>]*>', "", sub("</script>$", "", emb))
 Encoding(emb) <- "UTF-8"   # the page is UTF-8 whatever the session locale
 check(identical(fromJSON(emb, simplifyVector = FALSE), d), "embedded data equals data/pitwall_2025.json (rebuild with build_page.R)")
 
+# Support table behind the "read this chance as rough" note (issue #76).
+source(file.path(DIR, "build_page.R"))
+sup_html <- regmatches(html, regexpr('(?s)<script id="pitwall-support" type="application/json">.*?</script>', html, perl = TRUE))
+sup_html <- fromJSON(sub('^<script[^>]*>', "", sub("</script>$", "", sup_html)))
+sup <- support_table(pairs)
+check(!grepl("/*__SUPPORT__*/", html, fixed = TRUE) && sup_html$pairs == sup$pairs &&
+        identical(as.integer(sup_html$max_cars_near_gap), sup$max_cars_near_gap), "support table embedded and current")
+check(sup$pairs == nrow(pairs[in_core == 1 & year <= 2024]) && sup$max_cars_near_gap[sup$gap_grid == 0.5] == 1,
+      "support table built from the 2018-2024 fitting pairs; at most 1 car between near a 0.5 s gap")
+
 cat(sprintf("\n%d checks passed\n", passed))

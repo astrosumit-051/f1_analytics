@@ -12,6 +12,28 @@ if (!exists("ROOT")) source(Find(file.exists, file.path(c(".", "..", "../.."), "
 
 PITWALL_DIR <- file.path(ROOT, "R", "pitwall")
 
+#' Where the frozen model has data: its 2018-2024 core fitting pairs (features only, no
+#' outcome is read). For each gap on a 0.1 s grid, the most cars between seen within
+#' 0.5 s of it; for the continuous inputs, the 1st and 99th percentiles. The page uses
+#' these to warn when a lap is outside what the model saw (issue #76).
+support_table <- function(pairs = read_pairs()) {
+  fit_rows <- pairs[in_core == 1 & year <= 2024]
+  gaps <- round(seq(0, 6, by = 0.1), 1)
+  cols <- c("tyre_age_diff", "recent_pace_diff_sec", "track_temp_c", "overtaking_difficulty", "circuit_pitlane_median_sec")
+  list(
+    source = "2018-2024 core pairs (the frozen model's fitting rows), features only",
+    pairs = nrow(fit_rows),
+    gap_grid = gaps,
+    max_cars_near_gap = vapply(gaps, function(g) {
+      v <- fit_rows[abs(gap_before_sec - g) <= 0.5, cars_between_at_ref]
+      if (length(v)) as.integer(max(v)) else 0L
+    }, 0L),
+    range = lapply(setNames(cols, cols), function(col) {
+      v <- as.numeric(fit_rows[[col]]); v <- v[!is.na(v)]
+      unname(quantile(v, c(0.01, 0.99)))
+    }))
+}
+
 build_pitwall_page <- function(data = file.path(PITWALL_DIR, "data", "pitwall_2025.json"),
                                template = file.path(PITWALL_DIR, "template.html"),
                                out = file.path(PITWALL_DIR, "pit_wall_assistant.html")) {
@@ -21,6 +43,10 @@ build_pitwall_page <- function(data = file.path(PITWALL_DIR, "data", "pitwall_20
   bytes_of <- function(path) readChar(path, file.size(path), useBytes = TRUE)
   json <- gsub("</", "<\\/", bytes_of(data), fixed = TRUE, useBytes = TRUE)   # keep the JSON from closing its <script> tag
   page <- bytes_of(template)
+  support <- jsonlite::toJSON(support_table(), auto_unbox = TRUE, digits = 6)
+  parts <- strsplit(page, "/*__SUPPORT__*/", fixed = TRUE, useBytes = TRUE)[[1]]
+  stopifnot(length(parts) == 2)
+  page <- paste0(parts[1], support, parts[2])
   parts <- strsplit(page, "/*__DATA__*/", fixed = TRUE, useBytes = TRUE)[[1]]
   stopifnot(length(parts) == 2)
   writeBin(charToRaw(paste0(parts[1], json, parts[2])), out)

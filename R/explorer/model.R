@@ -32,8 +32,18 @@ FEATURES <- data.table(
            "Green-flag position changes per car-lap at this circuit. Higher means passing is easier.",
            "Track temperature on the lap before you stop."),
   step = c(1, 0.05, 1, 1, 0.1, 0.001, 1),
-  integer = c(TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, FALSE)
+  integer = c(TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, FALSE),
+  # Train-only checks (analysis/sensitivity/model_checks.py, issue #76): the rival's
+  # delay, recent pace and the gap hold up; cars between is real but a step at 2 cars;
+  # the other five are not confirmed (95% intervals cross zero).
+  evidence = c("weak", "supported", "step", "weak", "weak", "weak", "weak"),
+  # Highest value a slider offers. Training pairs with 4 to 9 cars between are few (23)
+  # and the model's straight-line effect runs away there (93% at 9 cars, 1 s).
+  cap = c(NA, NA, 3, NA, NA, NA, NA)
 )
+
+#' Label shown next to an input whose effect the training data do not confirm.
+WEAK_TAG <- "weak evidence"
 
 #' Training rows with a known outcome (2018-2023 core pairs). Held-out outcomes are
 #' already blank, and these rows are all from the training split anyway.
@@ -57,20 +67,57 @@ build_explorer <- function(pairs = read_pairs()) {
       whole <- column %in% c("cars_between_at_ref", "rejoin_traffic_cars")
       lo <- if (whole) min(v) else quantile(v, 0.01, names = FALSE)
       hi <- if (whole) max(v) else quantile(v, 0.99, names = FALSE)
+      if (!is.na(cap)) hi <- min(hi, cap)
       .(min = floor(lo / step) * step, max = ceiling(hi / step) * step,
         p05 = quantile(v, 0.05, names = FALSE), p10 = quantile(v, 0.10, names = FALSE),
         p90 = quantile(v, 0.90, names = FALSE), p95 = quantile(v, 0.95, names = FALSE),
         plain = plain[[column]])
     }, by = column]
     support <- rows[, .(lo = min(gap_before_sec), hi = max(gap_before_sec)), by = delay_group]
+    models <- lapply(setNames(names(EXPLORER_MODELS), names(EXPLORER_MODELS)),
+                     function(id) fit_model(SPECS[[id]], rows, oc))
     fits[[oc]] <- list(
-      models = lapply(setNames(names(EXPLORER_MODELS), names(EXPLORER_MODELS)),
-                      function(id) fit_model(SPECS[[id]], rows, oc)),
+      models = models,
       plain = plain, ranges = ranges, support = support,
+      neighbours = lapply(models, function(m) neighbour_reference(rows, m$spec$numeric)),
       observed = training_core(pairs)[, c("gap_before_sec", "delay_group", "event_id", oc), with = FALSE],
+      observed_all = rows[, .(gap_before_sec, cars_between_at_ref)],
       n_pairs = nrow(rows), n_races = uniqueN(rows$event_id))
   }
   fits
+}
+
+#' What "never seen" means for a model's inputs: the training pairs on the gap and the
+#' model's features, each scaled by its training SD, and the distance from each pair to
+#' its nearest other pair. A setting further from every training pair than 99% of
+#' pairs are from their nearest neighbour is a combination the data never covered, even
+#' when each slider on its own is in range.
+neighbour_reference <- function(rows, features) {
+  cols <- c("gap_before_sec", features)
+  M <- sapply(cols, function(col) { v <- as.numeric(rows[[col]]); v[is.na(v)] <- median(v, na.rm = TRUE); v })
+  centre <- colMeans(M); scale <- apply(M, 2, sd); scale[!is.finite(scale) | scale == 0] <- 1
+  Z <- sweep(sweep(M, 2, centre), 2, scale, "/")
+  D <- as.matrix(dist(Z)); diag(D) <- Inf
+  list(cols = cols, centre = centre, scale = scale, Z = Z, limit = unname(quantile(apply(D, 1, min), 0.99)))
+}
+
+#' Distance from a setting to the nearest training pair, in the units above, and the
+#' limit it is compared with.
+nearest_pair <- function(ex, outcome, model_id, gap, values = list()) {
+  ref <- ex[[outcome]]$neighbours[[model_id]]
+  x <- vapply(ref$cols, function(col) {
+    if (col == "gap_before_sec") return(gap)
+    as.numeric(if (is.null(values[[col]])) ex[[outcome]]$plain[[col]] else values[[col]])
+  }, numeric(1))
+  z <- (x - ref$centre) / ref$scale
+  list(distance = sqrt(min(colSums((t(ref$Z) - z)^2))), limit = ref$limit)
+}
+
+#' Most cars between seen in training pairs within `width` seconds of a gap.
+max_cars_near <- function(ex, outcome, gap, width = 0.5) {
+  o <- ex[[outcome]]$observed_all
+  v <- o[abs(gap_before_sec - gap) <= width, cars_between_at_ref]
+  if (length(v)) max(v) else NA_integer_
 }
 
 #' A scenario row: the plain pair with the given gap, delay group and feature values.

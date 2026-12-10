@@ -57,6 +57,21 @@ attr(amb, "crossings") <- c(p50 = NA_real_)
 attr(amb, "crossing_status") <- c(p50 = "multiple_downward_crossings")
 check("multiple crossings are labelled ambiguous", grepl("ambiguous", crossing_description(amb, "p50")))
 
+# 3b. Guards from the train-only model checks (issue #76).
+check("cars-between slider stops at 3 for both outcomes",
+      all(vapply(names(EXPLORER_OUTCOMES), function(oc) ex[[oc]]$ranges[column == "cars_between_at_ref"]$max == 3, logical(1))))
+check("no training pair within 0.5 s of a 1 s gap had more than 1 car between",
+      max_cars_near(ex, "success_common_h3", 1) == 1)
+check("five inputs are marked weak evidence, pace and cars between are not",
+      setequal(FEATURES[evidence == "weak", column], c("tyre_age_diff", "rejoin_traffic_cars", "circuit_pitlane_median_sec",
+                                                         "overtaking_difficulty", "track_temp_c")))
+corner <- list(tyre_age_diff = -10, circuit_pitlane_median_sec = 20, rejoin_traffic_cars = 0, cars_between_at_ref = 3,
+               overtaking_difficulty = 0, recent_pace_diff_sec = -1, track_temp_c = 23)
+nn_corner <- nearest_pair(ex, "success_common_h3", "final_v1", 0.2, corner)
+nn_plain <- nearest_pair(ex, "success_common_h3", "final_v1", 1, list())
+check("all-favourable corner is flagged as unlike any past cycle, the plain pair is not",
+      nn_corner$distance > nn_corner$limit && nn_plain$distance < nn_plain$limit)
+
 # 4. The Shiny server reacts to the controls.
 app <- new.env(parent = globalenv())
 local({ owd <- setwd(file.path(ROOT, "R", "explorer")); on.exit(setwd(owd)); sys.source("app.R", envir = app) })
@@ -80,6 +95,16 @@ testServer(app$server, {
   check("server: missing outcomes and interval caveat are visible",
         grepl("missing of", paste(output$headline, collapse = " ")) &&
           grepl("race SD fixed", paste(output$headline, collapse = " ")))
+  do.call(session$setInputs, c(list(gap = 1, response = "1", outcome = "success_common_h3"), plain))
+  check("server: plain pair shows no unsupported warning", !grepl("no data behind it|unlike any past", paste(output$headline, collapse = " ")))
+  session$setInputs(cars_between_at_ref = 3)
+  check("server: 3 cars between at 1 s is flagged and faded", grepl("no data behind it", paste(output$headline, collapse = " ")) &&
+        grepl("big unsupported", paste(output$headline, collapse = " ")))
+  session$setInputs(gap = 4.5)
+  check("server: 3 cars between at 4.5 s gets only the step note", grepl("same step for every car", paste(output$headline, collapse = " ")) &&
+        !grepl("no data behind it", paste(output$headline, collapse = " ")))
+  do.call(session$setInputs, c(list(gap = 0.2, response = "2"), corner))
+  check("server: all-favourable corner is flagged", grepl("unlike any past pit cycle", paste(output$headline, collapse = " ")))
   check("server: model explanation renders without a formatting error",
         grepl("estimation uncertainty", paste(output$about, collapse = " ")))
 })

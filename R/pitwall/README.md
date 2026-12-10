@@ -24,7 +24,7 @@ opens one battle directly.
 ```sh
 Rscript R/pitwall/build_data.R <path to F1_Pit_Wall_2018_2026>   # about 30 s: data/pitwall_2025.json
 Rscript R/pitwall/build_page.R                                   # pit_wall_assistant.html
-Rscript R/pitwall/test_pitwall.R                                 # 19 checks, committed files only
+Rscript R/pitwall/test_pitwall.R                                 # 21 checks, committed files only
 ```
 
 Packages: `data.table`, `jsonlite`. The raw snapshot is read only by `build_data.R`
@@ -51,3 +51,22 @@ and never committed; `data/pitwall_2025.json` is the small derived file the page
   score or rate (DECISIONS D-020). The only 2025 summary it quotes is the recorded
   locked result: about 23% predicted on average against 16.7% observed, so the model
   runs a little optimistic. Say so if a call goes the wrong way in class.
+
+## How far to trust a lap's chance (issue #76)
+
+Train-only checks (`analysis/sensitivity/model_checks.py`) found that the gap, the
+rival's delay and recent pace hold up, cars between matters as a step at 2 cars rather
+than a steady rise, and tyre-age difference, rejoin traffic and track temperature are
+not confirmed. The page now:
+
+* marks those three input tiles "weak";
+* shows a red note when a lap has more cars between than any 2018 to 2024 fitting pair
+  within 0.5 s of that gap ("no data behind it");
+* shows an amber "read this chance as rough" note when a lap has 3 or more cars between,
+  or when tyre-age difference, recent pace, track temperature, passing rate or pit-lane
+  time is outside the 1st to 99th percentile of the fitting pairs.
+
+`build_page.R` builds that support table from the committed pairs file (2018 to 2024
+core rows, features only) and puts it in the page. No chance changed. The featured
+Las Vegas example (82% at lap 28) gets the amber note: the 17 °C track is colder than
+99% of fitting pairs.

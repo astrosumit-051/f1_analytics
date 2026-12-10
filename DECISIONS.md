@@ -407,3 +407,30 @@ add a new one that says which entry it supersedes, and change the old one's stat
 - Affects: `R/`, `pipeline/features.py` (warning only), `evaluation/`, `demo/`,
   `report/sections/` (a few sentences). `report/build.py`, the committed Word and PDF
   exports and the long-report rewrite in #71 are not taken.
+
+## D-022  Which inputs of the final model the report relies on
+- Date: 2026-12-10
+- Status: accepted (Sumit chose "option A" in the project thread); Aiden to review
+- Decided by: Sumit; Aiden has not reviewed
+- Issue or PR: #76
+- Decision: Keep `final_v1` as the frozen and tested model, with every coefficient,
+  window edge, frozen prediction and locked score unchanged. The report presents the
+  gap, the rival's delay and recent pace as the inputs that hold up; cars between as a
+  step at two cars that the straight-line term does not capture; and tyre-age
+  difference, rejoin traffic, track temperature, pit-lane time and overtaking
+  difficulty as not confirmed. The R explorer stops the cars-between slider at 3,
+  marks the five weak inputs and warns when a setting has no training pair behind it
+  (more cars between than any pair within 0.5 s of the gap, or a combination further
+  from every training pair than 99% of pairs are from their nearest). The Pit Wall
+  Assistant marks the weak inputs and adds a "read as rough" note per lap. No smaller
+  model replaces `final_v1`: one chosen now could not be given an untouched test.
+- Why: Sumit and Aiden doubted the model because the sample is small and the explorer
+  gave 93% with nine cars between at a 1 s gap. Train-only checks
+  (`analysis/sensitivity/model_checks.py`, 2018-2023 outcomes only) found no coding
+  error, but: a gap + delay + pace model matches `final_v1` in leave-one-season-out
+  log loss (0.464 against 0.463); `final_v1`'s calibration slope there is 0.74; cars
+  between shows a step at two cars, mostly at gaps of 4 to 6 s, and no training pair
+  under 1 s had more than one car between; success fell from about 26% (2018-2021) to
+  18% (2023), and holding 2023 out the model predicted 26%.
+- Affects: `analysis/sensitivity/`, `R/explorer/`, `R/pitwall/`, `report/sections/`.
+  No contract, shared definition, model, prediction or locked result changes.

@@ -35,13 +35,13 @@ falls below 25% when one thing changes.
 | Plain pair (reference) | 1.87 s | |
 | Chaser 0.5 s a lap slower over the last three laps | 1.31 s | clear |
 | Chaser 0.5 s a lap faster | 2.57 s | clear |
-| One car between the two drivers | 2.20 s | clear |
-| Two cars between | 2.61 s | clear |
+| One car between the two drivers | 2.20 s | not in the data (see 4.3) |
+| Two cars between | 2.61 s | a step, not a trend (see 4.3) |
 | Rival waits two or three laps instead | 2.63 s | clear |
 | Older tyres, hotter track or more traffic at the rejoin | about 0.3 s each | not confirmed |
 | Circuit pit-lane time or overtaking difficulty | under 0.05 s | no visible effect |
 
-Table: Where the window closes as the situation changes. "Clear" means the estimate is more than about two standard errors from zero.
+Table: Where the window closes as the situation changes. "Clear" means the estimate is more than about two standard errors from zero. The model moves the window by the same amount for every extra car between the two drivers; Section 4.3 shows the data do not.
 
 **Extensions.** Several extensions, all on the training seasons, add detail:
 
@@ -62,6 +62,48 @@ Table: Where the window closes as the situation changes. "Clear" means the estim
   improves forecasts only within the noise, and the driver adds little once the car
   is known.
 
+## Which inputs hold up
+
+Because the training sample is small (108 successes) and the final model has 13 fixed
+effects, we checked on the training seasons alone where the model can be trusted. No
+2024 to 2026 result was used.
+
+| Input | Verdict | What the training seasons show |
+| -------------------------- | -------------------- | ------------------------------------------------------------ |
+| Starting gap | Holds up | 46% kept the place within 1.8 s, 11% beyond 4.8 s |
+| Rival's delay | Holds up | Waiting two or three laps lifts the chance at every gap |
+| Recent pace | Holds up | 41% when the chaser was clearly faster, 11% when clearly slower |
+| Cars between | A step, not a trend | 22% with none, 15% with one, 35% with two, 30% with three or more |
+| Tyre age, traffic at the rejoin, track temperature, pit-lane time, overtaking difficulty | Not confirmed | Each estimate's 95% interval includes no effect |
+
+Table: Which inputs the training data support. Pace groups are the fastest and slowest fifths of pairs.
+
+Four results set the limits of the model.
+
+- **A smaller model does as well.** Leaving out one training season at a time, a model
+  with only the gap, the delay and recent pace scored a log loss of 0.464, the same as
+  the final model's 0.463 (difference 0.001, 95% interval -0.023 to +0.024). The
+  gap-only curve scored 0.488.
+- **The chances are too extreme.** In the same check, the final model's calibration
+  slope was 0.74, where 1 means well calibrated. Its high chances should be read lower
+  and its low chances higher. This is what a model with about eight successes per term
+  tends to do.
+- **Cars between is a step at two cars, and only from far back.** One car between made
+  no clear difference. Two or more helped mostly at gaps of 4 to 6 s, where 31% of 58
+  such pairs kept the place against 3% of 60 with no car between. At gaps under 1 s, no
+  training pair had more than one car between. The model instead adds the same amount
+  for every car, so with nine cars at a 1 s gap it gives 93%, a situation that never
+  occurred. The interactive explorer now stops at three cars and warns when a setting
+  has no past race behind it.
+- **Undercuts got harder.** About 26% kept the place in 2018 to 2021, 20% in 2022 and
+  18% in 2023. The model pools all seasons. When 2023 was left out and predicted, the
+  final model expected 26% and the gap-only curve 22%, against 18% observed. Part of
+  the gap comes from cars between: 28% of 2023 pairs had two or more, against 10% to
+  23% in 2018 to 2021, and the straight-line term turns these into extra successes.
+
+So we treat the window by gap and delay, with a pace adjustment, as the main finding.
+The other shifts in the table above are exploratory.
+
 ## Do the results make sense?
 
 The window behaves as a strategist would expect. The chance falls as the gap grows,
@@ -72,7 +114,11 @@ up to 3 s, though teams chose which of these to do. A faster
 chaser does better, and a longer wait by the rival helps the chaser. Three laps is a
 sensible horizon: 108 of 126 immediate gains held for three laps, and 94 of 97 were
 still ahead at five. One result runs against intuition: a hotter track went with a
-slightly lower chance, but the estimate is weak and we do not interpret it.
+slightly lower chance. The estimate is weak, and almost all of it comes from the
+hottest fifth of pairs (above 43.5 °C: 14% against about 25% otherwise), which more
+likely reflects which circuits are hot than temperature itself. We do not interpret
+it. Why two or more cars between should help a chaser from far back is also unclear,
+so we report it as a pattern, not a mechanism.
 
 ## Testing on new seasons
 
@@ -90,7 +136,9 @@ close to what leaving out one training season at a time predicted (0.025), and 1
 pairs from 19 races are too few to confirm a gain that small. Both models predicted
 more successes than 2025 delivered (23.4% and 22.6% against 16.7%), but the observed
 rate's 95% interval (10.9% to 24.6%) contains both predictions, so this is suggestive
-only. That interval treats pairs as independent; pairs in the same race are related,
+only. The training checks in Section 4.3 point the same way: undercuts worked less often
+in later seasons, and 31% of 2025 pairs had two or more cars between against 23% in
+training, which the cars-between term turns into extra predicted successes. That interval treats pairs as independent; pairs in the same race are related,
 so an interval that allowed for races would be wider still. An earlier prototype had
 looked at some 2025 results before the model was frozen. It used a different model and
 none of its numbers are used here, but the 2025 test is not completely untouched. In 2026, 7 of 44 pairs kept the place (15.9%).
@@ -110,8 +158,11 @@ For a plain pair, using the frozen model:
 - *Less than one in four:* beyond 2.01 s for a next-lap answer, and beyond 2.75 s for
   a slower one.
 
-Faster recent pace or cars between the two move these boundaries out, and a slow stop
-moves them in. The rival may also not answer at all.
+Faster recent pace moves these boundaries out, and two or more cars between may too,
+mostly from far back. The other inputs are too uncertain to move them. A slow stop
+moves them in. The rival may also not answer at all, and because the model runs a
+little optimistic for recent seasons, a strategist should lean towards the shorter
+boundaries.
 
 ## What the window means over many races
 

@@ -18,8 +18,14 @@ fitted a model on 2018 to 2023, chose its final form on 2024, and tested it once
   (46%) when the rival stopped one lap later. From 3 s behind, it worked about one
   time in eight (13%). If the rival waits two or three laps, the window widens: the
   chance falls below 25% at 2.63 s instead of 1.87 s.
-- A chaser that has been faster in recent laps, or that has cars between it and the
-  rival, has a wider window. A slow pit stop narrows it quickly.
+- Only three inputs hold up when the model is tested on seasons it did not see: the
+  gap, how long the rival waits, and the chaser's recent pace. A faster chaser has a
+  wider window, and a slow pit stop narrows it quickly. Two or more cars between the
+  two drivers also helped, but mostly from far back, and the model's other five
+  inputs are not confirmed.
+- The full model is best read as a gap curve with a pace adjustment. On the training
+  seasons, a model with only the gap, the delay and recent pace scored as well as the
+  full model, and the full model's chances were too extreme.
 - On the locked 2025 test, the full model was not clearly better than a simple curve
   that uses only the gap, and both predicted about 23% success against 16.7%
   observed. The sample is too small to confirm either difference.

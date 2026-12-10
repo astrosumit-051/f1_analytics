@@ -21,10 +21,11 @@ From the repository root:
 | 2 Data | `analysis/coverage/output/core_scope_races_by_split.csv`, `analysis/sensitivity/output/no_response_rate.csv` |
 | 4.1 Window | `R/output/training_runs/common_h3/`, `R/output/sensitivity/averaged_crossings.csv` |
 | 4.2 What moves it | `analysis/sensitivity/output/condition_shifts.csv`, `analysis/extensions/`, `R/output/extensions/car_driver/` |
-| 4.3 Checks | `figures/training/observed_by_gap.csv`, `analysis/sensitivity/output/horizon_rates.csv` |
-| 4.4 New seasons | `evaluation/locked_results/test/` and `transfer/`, with receipts in `evaluation/locked_receipts/` |
-| 4.5 Pit-wall guide | `evaluation/locked_results/test/crossings.csv` |
-| 4.6 Simulation | `R/11_simulate.R`, `R/output/simulation/` |
+| 4.3 Which inputs hold up | `analysis/sensitivity/output/model_checks_*.csv`, `model_checks.json` |
+| 4.4 Checks | `figures/training/observed_by_gap.csv`, `analysis/sensitivity/output/horizon_rates.csv` |
+| 4.5 New seasons | `evaluation/locked_results/test/` and `transfer/`, with receipts in `evaluation/locked_receipts/` |
+| 4.6 Pit-wall guide | `evaluation/locked_results/test/crossings.csv` |
+| 4.7 Simulation | `R/11_simulate.R`, `R/output/simulation/` |
 | 6 AI use | `CLAUDE.md`, `CONTRIBUTING.md`, `DECISIONS.md` and the git history |
 
 Table: Where the main-text numbers come from.

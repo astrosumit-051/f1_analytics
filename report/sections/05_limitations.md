@@ -15,7 +15,17 @@
   2025 and 97.8% in 2026). The 2026 pair had a tyre-age difference outside anything
   seen in training.
 - **Model size.** The final model has 13 fixed effects for 108 training successes,
-  more than the proposal's target of about ten.
+  more than the proposal's target of about ten. A model with only the gap, the delay
+  and recent pace did as well on left-out seasons, and the final model's chances were
+  too extreme (calibration slope 0.74).
+- **Straight-line effects.** Every input except the gap shifts the chance by a fixed
+  amount per unit. For cars between, this misses a step at two cars and gives
+  impossible answers for many cars at a small gap. Other inputs can also be pushed to
+  combinations no past race had. The explorer and the Pit Wall Assistant now flag
+  both.
+- **Undercuts got harder.** Success fell from about 26% in 2018 to 2021 to 18% in 2023
+  and 16.7% in 2025. The model pools all seasons, so its window is probably somewhat
+  too wide for current cars.
 - **Circuit inputs.** A circuit with no race in 2018 to 2023 takes its pit-lane time
   from its first later race, which was not known before that race. This affects 4
   core pairs at Sepang in 2026 and no 2025 pair. The season-by-season check on the
@@ -24,5 +34,7 @@
   removes 114 usable pairs.
 
 **Next steps.** Model whether the rival answers at all, so the window can be combined
-with that chance; keep the 114 pairs with deleted laps; flag inputs outside the
-range seen in training; and re-test the window on a full season under the 2026 rules.
+with that chance; keep the 114 pairs with deleted laps; fit a smaller model (the gap,
+the delay, recent pace, and two or more cars between as a single step) and allow for
+the change over seasons; and test it on a full season under the 2026 rules, since the
+2025 test cannot be repeated.
