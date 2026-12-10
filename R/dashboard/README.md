@@ -41,15 +41,9 @@ Rscript R/pitwall/test_pitwall.R        # Pit Wall page: 21 checks
 
 ## Design
 
-The look follows financial apps (Robinhood, Fey, Origin, Wealthsimple, Mercury, Stripe,
-Quicken on Mobbin): big numbers in a light weight with the unit muted, small tracked mono
-labels, thin black line charts with a soft area below and the axis on the right, dashed
-reference lines labelled at the edge, a hover crosshair, hairline "key statistics" rows
-instead of boxed cards, and predicted-vs-happened bars in the style of estimate-vs-actual
-charts. Colour is kept for meaning only: green and red for better or worse, amber for a
-caution. The What-if controls sit in a ticket on the right, like an order panel; the
-rival's response is a pill switch under the chart. Every caveat is kept, in hover text
-(the dotted labels and the dot notes) or a closed row.
-
-Charts are drawn in the browser by `www/charts.js` from a JSON spec the server sends
-(no ggplot). Fonts: Geist and Geist Mono (`www/fonts`, SIL Open Font License, `OFL.txt`).
+Light theme for a projector; one accent (red) for the active tab and Reveal; blue for the
+model, orange for the rival; one big number per tab; every caveat kept but moved into a
+chip, a tooltip (hover the dotted labels) or a closed section. References: Mobbin
+calculators (Amplitude, Kit, Dub) and analytics pages (Plausible, Framer) for the layout;
+Datawrapper (titles that state the takeaway), Stephen Few (no gauges, greys plus one
+accent), Distill (show detail on demand) and Kay et al. (uncertainty) for the charts.
