@@ -2,14 +2,43 @@
 #   Rscript R/explorer/test_explorer.R
 
 suppressPackageStartupMessages(library(shiny))
-source(file.path("R", "explorer", "model.R"))
+repo <- normalizePath(".")
+args <- commandArgs(trailingOnly = TRUE)
+standalone_arg <- grep("^--standalone=", args, value = TRUE)
+standalone <- length(standalone_arg) == 1L
+app_dir <- if (standalone) {
+  normalizePath(sub("^--standalone=", "", standalone_arg), mustWork = TRUE)
+} else {
+  file.path(repo, "R", "explorer")
+}
+if (standalone) setwd(app_dir)
+source(file.path(app_dir, "model.R"))
 
 ok <- 0L
-check <- function(what, cond) {
-  if (!isTRUE(cond)) stop("FAIL: ", what, call. = FALSE)
+results <- list()
+total <- 48L
+receipt_root <- if (standalone) app_dir else repo
+fingerprint <- NULL
+write_receipt <- function() {
+  if (!"--write-verification" %in% args || !length(results) || is.null(fingerprint)) return(invisible())
+  path <- file.path(receipt_root, if (standalone) "data/validation/verification.csv" else "R/explorer/verification.csv")
+  run <- transform(do.call(rbind, results), date = format(Sys.time(), "%Y-%m-%d %H:%M %Z", tz = "America/New_York"),
+                   fingerprint = fingerprint, total = total)
+  write.csv(run, path, row.names = FALSE, fileEncoding = "UTF-8")
+}
+check <- function(what, cond, expected = "", calculated = "") {
+  passed <- isTRUE(cond)
+  results[[length(results) + 1L]] <<- data.frame(check = what, status = if (passed) "Passed" else "Failed",
+                                                 expected = expected, calculated = calculated)
+  if (!passed) {
+    write_receipt()
+    stop("FAIL: ", what, call. = FALSE)
+  }
   ok <<- ok + 1L
   cat("PASS:", what, "\n")
 }
+source(file.path(app_dir, "validation.R"))
+fingerprint <- validation_fingerprint(receipt_root, standalone)
 
 pairs <- read_pairs()
 ex <- build_explorer(pairs)
@@ -22,7 +51,7 @@ for (oc in names(EXPLORER_OUTCOMES)) {
 }
 
 # 2. With every input at the plain pair, the app gives the report's window.
-grid <- fread(file.path(ROOT, "R", "output", "app", "window_grid.csv"))
+grid <- fread(file.path(repo, "R", "output", "app", "window_grid.csv"))
 for (oc in names(EXPLORER_OUTCOMES)) for (id in c("final_v1", "baseline_gap_v1")) for (g in c("d1", "d23")) {
   ours <- scenario_curve(ex, oc, id, g)
   theirs <- grid[model_id == id & outcome == oc & delay_group == g]
@@ -59,7 +88,7 @@ check("multiple crossings are labelled ambiguous", grepl("ambiguous", crossing_d
 
 # 4. The Shiny server reacts to the controls.
 app <- new.env(parent = globalenv())
-local({ owd <- setwd(file.path(ROOT, "R", "explorer")); on.exit(setwd(owd)); sys.source("app.R", envir = app) })
+local({ owd <- setwd(app_dir); on.exit(setwd(owd)); sys.source("app.R", envir = app) })
 testServer(app$server, {
   plain <- setNames(lapply(FEATURES$column, app$slider_plain), FEATURES$column)
   do.call(session$setInputs, c(list(gap = 1, response = "3", model = "final_v1", outcome = "success_common_h3"), plain))
@@ -84,4 +113,7 @@ testServer(app$server, {
         grepl("estimation uncertainty", paste(output$about, collapse = " ")))
 })
 
+source(file.path(repo, "R", "explorer", "test_validation.R"))
+stopifnot(ok == total)
+write_receipt()
 cat(sprintf("ALL %d EXPLORER CHECKS PASSED\n", ok))

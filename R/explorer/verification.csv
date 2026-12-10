@@ -1,0 +1,49 @@
+"check","status","expected","calculated","date","fingerprint","total"
+"fitted on training races only, success_common_h3","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"fitted on training races only, success_h3","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (final_v1, success_common_h3, d1)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (final_v1, success_common_h3, d23)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (baseline_gap_v1, success_common_h3, d1)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (baseline_gap_v1, success_common_h3, d23)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (final_v1, success_h3, d1)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (final_v1, success_h3, d23)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (baseline_gap_v1, success_h3, d1)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"plain-pair curve matches window_grid.csv (baseline_gap_v1, success_h3, d23)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"50% and 25% points are 0.85/1.87 s (1 lap) and 1.28/2.63 s (2-3 laps)","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"1 s behind, rival 2-3 laps later: 57.2%","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"slower recent pace lowers the chance","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"2-3 lap response is above 1 lap at 1 s","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"gap-only model ignores the situation","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"3 laps maps to the pooled 2-3 lap group","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"primary outcome never overlays different follow-up clocks","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"nearby counts include missing outcomes and races","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"multiple crossings are labelled ambiguous","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: 1 s, 3 laps later gives 57.2%","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: plain pair recognised, report range shown","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: moving pace changes the chance","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: extrapolation warning below the 1-lap support","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: switching outcome uses its own exact plain profile","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: primary view has one curve and one response in threshold tiles","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: primary curve renders with a single legend entry","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: missing outcomes and interval caveat are visible","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"server: model explanation renders without a formatting error","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Full-precision 50% threshold (d1)","Passed","0.845508532423 s","0.845507997428 s","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Full-precision 25% threshold (d1)","Passed","1.865941108226 s","1.865942908933 s","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Full-precision 50% threshold (d23)","Passed","1.278637404279 s","1.278639315210 s","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Full-precision 25% threshold (d23)","Passed","2.634479751986 s","2.634484410721 s","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Both navigation tabs exist and Predictions opens first","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (test, final_v1, success_common_h3)","Passed","107 pairs / 18 races, 24.55% predicted, 19.63% observed","107 pairs / 18 races, 24.55% predicted, 19.63% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (transfer, final_v1, success_common_h3)","Passed","36 pairs / 11 races, 18.44% predicted, 16.67% observed","36 pairs / 11 races, 18.44% predicted, 16.67% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (test, baseline_gap_v1, success_common_h3)","Passed","107 pairs / 18 races, 23.39% predicted, 19.63% observed","107 pairs / 18 races, 23.39% predicted, 19.63% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (transfer, baseline_gap_v1, success_common_h3)","Passed","36 pairs / 11 races, 23.22% predicted, 16.67% observed","36 pairs / 11 races, 23.22% predicted, 16.67% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (test, final_v1, success_h3)","Passed","114 pairs / 19 races, 23.40% predicted, 16.67% observed","114 pairs / 19 races, 23.40% predicted, 16.67% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (transfer, final_v1, success_h3)","Passed","44 pairs / 12 races, 17.42% predicted, 15.91% observed","44 pairs / 12 races, 17.42% predicted, 15.91% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (test, baseline_gap_v1, success_h3)","Passed","114 pairs / 19 races, 22.58% predicted, 16.67% observed","114 pairs / 19 races, 22.58% predicted, 16.67% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Calibration, percentages and score reconciliation (transfer, baseline_gap_v1, success_h3)","Passed","44 pairs / 12 races, 22.46% predicted, 15.91% observed","44 pairs / 12 races, 22.46% predicted, 15.91% observed","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Paired intervals and zero-crossing interpretation (test, success_common_h3)","Passed","[-0.0187, +0.0214] / [-0.0712, +0.0332]","[-0.0187, +0.0214] / [-0.0712, +0.0332]","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Paired intervals and zero-crossing interpretation (transfer, success_common_h3)","Passed","[-0.0474, +0.0588] / [-0.1327, +0.2145]","[-0.0474, +0.0588] / [-0.1327, +0.2145]","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Paired intervals and zero-crossing interpretation (test, success_h3)","Passed","[-0.0207, +0.0176] / [-0.0780, +0.0204]","[-0.0207, +0.0176] / [-0.0780, +0.0204]","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Paired intervals and zero-crossing interpretation (transfer, success_h3)","Passed","[-0.0542, +0.0408] / [-0.1478, +0.2238]","[-0.0542, +0.0408] / [-0.1478, +0.2238]","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Validation plots render through Shiny","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Missing evaluation files leave the panel usable","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48
+"Stale verification cannot show a passing status","Passed","","","2026-12-10 01:07 EST","47085de84ab708cad4b957bd21a92fea",48

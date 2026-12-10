@@ -18,11 +18,39 @@ From the repository root:
 
 ```sh
 Rscript -e "shiny::runApp('R/explorer', launch.browser = TRUE)"
-Rscript R/explorer/test_explorer.R      # 28 checks
+Rscript R/explorer/test_explorer.R
+Rscript R/explorer/test_explorer.R --write-verification
 ```
 
-Packages: `shiny`, `ggplot2`, `data.table`. It needs only the committed
-`R/output/derived/pairs.csv`; no raw data.
+Install `shiny`, `ggplot2` and `data.table`. The app uses the committed analysis
+outputs and runs without raw race files.
+
+## Model Validation
+
+Use the **Model Validation** tab to review the training and evaluation timeline,
+inspect calibration bins, compare predicted and observed success by season, compare
+the baseline and final scores and their paired race-bootstrap intervals, and see
+which calculation checks ran. The two evaluation years use the frozen 2018–2024
+fit. The prediction tab uses the existing 2018–2023 explorer fit.
+
+The tab reads aggregate evidence from `R/output/locked/heldout_scores.csv`,
+`evaluation/locked_results/{test,transfer}/{calibration,metric_intervals}.csv`,
+and the coverage, fit, tuning and cross-validation summaries under `R/output/`.
+The 2024 tuning counts are for own-lap success, the outcome used for selection.
+Calibration bins and season-average rates have counts in place of uncertainty
+intervals. The saved paired Brier and log-loss intervals resample whole races with
+the models held fixed. Cross-validation used precomputed circuit inputs, and four
+eligible 2026 Sepang pairs use same-race pit-lane information (validity audit #70).
+
+The test command runs 48 prediction and validation checks. With
+`--write-verification` it also updates `R/explorer/verification.csv`, which contains
+the actual outcomes and an input fingerprint. The app flags missing or stale
+receipts. The tests use the saved evaluation summaries and reference crossings.
+
+To test the standalone class submission, run the same command from the source
+root with `--standalone=/path/to/01_Submission_Code --write-verification`. With
+spaces in the path, quote the entire standalone argument. The standalone app
+uses the same validation module, bundled aggregate CSVs, and its own receipt.
 
 ## How it relates to the other app
 
