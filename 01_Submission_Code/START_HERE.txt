@@ -1,0 +1,15 @@
+F1 ANALYTICS - STANDALONE SHINY SUBMISSION
+Open F1 Analytics.Rproj in RStudio, then open app.R and click Run App.
+On Windows you can also double-click Open F1 Analytics.vbs.
+Install the R packages shiny, ggplot2, data.table and jsonlite before launching.
+Keep this folder together. Startup fits the prediction models on training data.
+
+Predictions uses the chaser's pre-pit race position in the default model.
+Pit Wall Assistant replays frozen primary-outcome predictions from the original model.
+Model Validation shows the saved original-model evaluation and the revised training checks.
+The replay runs offline inside the app.
+
+From this folder, run Rscript --vanilla launch.R --check to verify the submission.
+Run Rscript --vanilla tools/training_cv.R to reproduce the 2018-2023 training checks.
+tools/prepare_positions.R recreates the position lookup from the training audit's pair_diagnostics.csv.
+Use RStudio Stop to end the app when launched from RStudio.
