@@ -155,7 +155,7 @@ scenario_snapshot <- function(data,model,outcome,delay,gap) {
     defender=observed_summary(data$pairs,"success_common_h0","delay"),cases=cases)
 }
 no_response_summary <- function(nr) {
-  if(is.null(nr)) return("No-response handoff unavailable. Rate pending an agreed opportunity denominator.")
+  if(is.null(nr)) return("No-response handoff unavailable. The report documents the separate opportunity denominator (D-016).")
   required(nr,c("clean_window","teammates","gap_before_sec","event_id","chaser","leader","chaser_stop_lap"),"No response")
   for(col in c("clean_window","teammates")) {
     nr[[col]]<-binary(nr[[col]],col)
@@ -165,5 +165,5 @@ no_response_summary <- function(nr) {
   keys<-c("event_id","chaser","leader","chaser_stop_lap")
   if(anyNA(nr[keys]) || anyDuplicated(nr[keys])) stop("Missing or duplicate no-response keys")
   n<-sum(nr$clean_window==1 & nr$teammates==0 & gap>0 & gap<=6)
-  paste(n,"eligible training no-response records. Rate pending an agreed opportunity denominator.")
+  paste(n,"eligible training no-response records. This count alone is not a rate: the report's 56% uses a separate same-stop-cycle opportunity denominator (D-016).")
 }

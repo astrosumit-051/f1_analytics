@@ -28,9 +28,9 @@ pct <- function(p, digits = 0) ifelse(is.na(p), "n/a", paste0(formatC(100 * p, f
 sec <- function(x) ifelse(is.na(x), "not reached", paste0(formatC(x, format = "f", digits = 2), " s"))
 
 #' Where a feature's slider starts: the plain-pair value on the slider's step.
-slider_plain <- function(col) {
+slider_plain <- function(col, outcome = DEFAULT_OUTCOME) {
   step <- FEATURES[column == col, step]
-  round(RANGES[column == col]$plain / step) * step
+  round(EX[[outcome]]$ranges[column == col]$plain / step) * step
 }
 
 # How each slider's value is written next to its name, and the words at its two ends.
@@ -150,7 +150,8 @@ ui <- fluidPage(
   div(class = "topbar",
       span(class = "pill", "Fitted on the 2018 to 2023 races"),
       h1("Undercut explorer"),
-      p("You pit first from behind. Will you still be ahead three laps after the rival stops?")),
+      p("Historical undercuts in dry, fully green cycles, conditional on the rival stopping 1 to 3 laps later."),
+      p("For education and retrospective analysis. These scenarios do not establish whether pitting is better than staying out.")),
   fluidRow(
     column(4,
       div(class = "card",
@@ -193,29 +194,41 @@ server <- function(input, output, session) {
   # (23.2 s for 23.192 s, say). At that position the exact plain-pair value is used, so
   # the starting screen gives the report's numbers.
   values <- reactive(setNames(lapply(FEATURES$column, function(col) {
-    if (isTRUE(abs(input[[col]] - slider_plain(col)) < 1e-9)) RANGES[column == col]$plain else input[[col]]
+    if (isTRUE(abs(input[[col]] - slider_plain(col, input$outcome)) < 1e-9))
+      EX[[input$outcome]]$ranges[column == col]$plain else input[[col]]
   }), FEATURES$column))
   group <- reactive(delay_group_of(input$response))
 
   observeEvent(input$reset, {
     for (i in seq_len(nrow(FEATURES))) {
       f <- FEATURES[i]
-      updateSliderInput(session, f$column, value = slider_plain(f$column))
+      updateSliderInput(session, f$column, value = slider_plain(f$column, input$outcome))
     }
   })
 
+  observeEvent(input$outcome, {
+    r <- EX[[input$outcome]]$ranges
+    for (col in FEATURES$column)
+      updateSliderInput(session, col, min = r[column == col]$min,
+                        max = r[column == col]$max, value = slider_plain(col, input$outcome))
+  }, ignoreInit = TRUE)
+
   point <- reactive(scenario_point(EX, input$outcome, input$model, input$gap, group(), values()))
-  curves <- reactive(lapply(c(d1 = "d1", d23 = "d23"), function(g)
-    scenario_curve(EX, input$outcome, input$model, g, values())))
+  curves <- reactive({
+    gs <- comparison_groups(input$outcome, group())
+    lapply(setNames(gs, gs), function(g) scenario_curve(EX, input$outcome, input$model, g, values()))
+  })
   plain_curve <- reactive(scenario_curve(EX, input$outcome, input$model, group()))
   is_plain <- reactive(all(vapply(FEATURES$column, function(col)
-    isTRUE(abs(input[[col]] - slider_plain(col)) < 1e-9), logical(1))))
+    isTRUE(abs(input[[col]] - slider_plain(col, input$outcome)) < 1e-9), logical(1))))
 
   output$headline <- renderUI({
     pt <- point(); g <- group(); col <- GROUP_COLOUR[[g]]
     s <- EX[[input$outcome]]$support[delay_group == g]
     obs <- observed_near(EX, input$outcome, input$gap, g)
     notes <- list()
+    if (input$outcome == "success_h3")
+      notes <- c(notes, list(div(class = "note", "Primary outcome: measured from the later out-lap. Only the selected response is shown; use common lap to compare responses.")))
     if (as.integer(input$response) > 1)
       notes <- c(notes, list(div(class = "note",
         "The model treats a 2-lap and a 3-lap wait as one group, as the report does (3-lap cases are few), so both give the same answer.")))
@@ -223,7 +236,7 @@ server <- function(input, output, session) {
       notes <- c(notes, list(div(class = "note", sprintf(
         "No training pair had a gap below %.2f s or above %.2f s with this response, so this is an extrapolation.", s$lo, s$hi))))
     outside <- FEATURES$label[vapply(FEATURES$column, function(col) {
-      r <- RANGES[column == col]; v <- input[[col]]; v < r$p05 - 1e-9 || v > r$p95 + 1e-9 }, logical(1))]
+      r <- EX[[input$outcome]]$ranges[column == col]; v <- values()[[col]]; v < r$p05 - 1e-9 || v > r$p95 + 1e-9 }, logical(1))]
     used <- EX[[input$outcome]]$models[[input$model]]$spec$numeric
     outside <- outside[FEATURES$column[match(outside, FEATURES$label)] %in% used]
     if (length(outside))
@@ -234,7 +247,7 @@ server <- function(input, output, session) {
     boot <- if (nrow(BOOT) && is_plain() && abs(input$gap * 10 - round(input$gap * 10)) < 1e-9)
       BOOT[model_id == input$model & outcome == input$outcome & delay_group == g & abs(gap_sec - input$gap) < 1e-9]
     stat <- function(k, v) div(class = "stat", div(class = "k", k), div(class = "v", v))
-    side <- list(stat("Likely range (fit)", paste(pct(pt$lo), "to", pct(pt$hi))))
+    side <- list(stat("Approx. 95% fit interval (race SD fixed)", paste(pct(pt$lo), "to", pct(pt$hi))))
     if (length(boot) && nrow(boot) == 1)
       side <- c(side, list(stat("Report's range (1,000 resampled sets of races)", paste(pct(boot$p_lo), "to", pct(boot$p_hi)))))
     if (!is_plain() && input$model != "baseline_gap_v1") {
@@ -245,7 +258,9 @@ server <- function(input, output, session) {
         span(class = paste("chip", cls), sprintf("%s%d pts", if (d > 0) "+" else "", d)))))
     }
     side <- c(side, list(stat(sprintf("Past races, gap %.1f to %.1f s", max(obs$lo, 0), obs$hi),
-      if (obs$n) sprintf("%d of %d kept the place (%s)", obs$kept, obs$n, pct(obs$kept / obs$n)) else "no pairs")))
+      if (obs$n) sprintf("%d of %d complete pairs kept the place (%s); %d missing of %d total; %d races",
+                        obs$kept, obs$n, pct(obs$kept / obs$n), obs$missing, obs$total, obs$races)
+      else sprintf("No complete pairs; %d missing of %d total", obs$missing, obs$total))))
     w <- function(x) sprintf("%.1f%%", 100 * min(max(x, 0), 1))
     tagList(
       div(class = "hero",
@@ -253,7 +268,9 @@ server <- function(input, output, session) {
           div(class = "eyebrow", sprintf("From %.2f s behind, rival stops %s later", input$gap,
                                          if (as.integer(input$response) == 1) "1 lap" else paste(input$response, "laps"))),
           div(class = "big", style = paste0("color:", col), pct(pt$p)),
-          div(class = "big-sub", "chance the undercut sticks: you stay ahead for three laps"),
+          div(class = "big-sub", if (input$outcome == "success_common_h3")
+            "chance of being ahead at your stop lap + 4 and every boundary through lap + 7"
+            else "chance of being ahead at the later out-lap and every boundary through 3 more laps"),
           div(class = "gauge",
               div(class = "range", style = sprintf("left:%s; width:%s; background:%s", w(pt$lo), w(pt$hi - pt$lo), col)),
               div(class = "fill", style = sprintf("width:%s; background:%s", w(pt$p), col)),
@@ -290,10 +307,10 @@ server <- function(input, output, session) {
       geom_point(aes(x = input$gap, y = pt$p), size = 5, colour = "white") +
       geom_point(aes(x = input$gap, y = pt$p), size = 3.4, colour = col) +
       annotate("label", x = input$gap, y = pt$p, label = pct(pt$p), vjust = -0.7, hjust = if (input$gap > 5) 1 else 0.2,
-               fontface = "bold", colour = col, fill = "white", label.size = 0, size = 4.6) +
+               fontface = "bold", colour = col, fill = "white", linewidth = 0, size = 4.6) +
       scale_x_continuous("Gap to the rival when you pit (s)", limits = c(0, 6), breaks = 0:6, expand = expansion(add = 0.05)) +
       scale_y_continuous(NULL, limits = c(0, 1.05), breaks = seq(0, 1, 0.25), labels = function(x) pct(x)) +
-      guides(colour = guide_legend(order = 1, override.aes = list(colour = unname(GROUP_COLOUR), linewidth = 1.4)),
+      guides(colour = guide_legend(order = 1, override.aes = list(colour = unname(GROUP_COLOUR[unique(cs$delay_group)]), linewidth = 1.4)),
              linetype = guide_legend(order = 2, override.aes = list(colour = "#475569"))) +
       plot_theme(14)
   })
@@ -302,14 +319,8 @@ server <- function(input, output, session) {
     cs <- curves()
     line <- function(g, k) div(class = "row2",
       span(span(class = "dot", style = paste0("background:", GROUP_COLOUR[[g]])), c(d1 = "Rival 1 lap later", d23 = "Rival 2 or 3 laps later")[[g]]),
-      tags$b(crossing_text(cs[[g]], k)))
-    # No crossing means the curve starts below the line or never gets down to it.
-    crossing_text <- function(curve, k) {
-      x <- attr(curve, "crossings")[[k]]
-      if (!is.na(x)) return(sec(x))
-      if (curve$p[1] < c(p50 = 0.5, p25 = 0.25)[[k]]) "below from the start" else "stays above"
-    }
-    tile <- function(title, k) div(class = "tile", div(class = "k", title), line("d1", k), line("d23", k))
+      tags$b(crossing_description(cs[[g]], k)))
+    tile <- function(title, k) div(class = "tile", div(class = "k", title), lapply(names(cs), line, k = k))
     div(class = "tiles", tile("Chance falls below 50% at a gap of", "p50"), tile("Chance falls below 25% at a gap of", "p25"))
   })
 
@@ -339,8 +350,9 @@ server <- function(input, output, session) {
       p(sprintf(paste(
         "The model is a logistic regression with a separate starting level for each race, fitted on %d pit cycles from %d races",
         "(2018 to 2023, core pairs only). The chance shown is for a new race, averaging over how undercut-friendly races are.",
-        "The likely range comes from the fit's standard errors. The report's ranges come from refitting on 1,000 resampled",
-        "sets of races and are usually a little wider; the app shows them too when the inputs match a point the report drew."),
+        "The approximate 95%% fit interval holds the race SD fixed and omits its estimation uncertainty.",
+        "It is not a prediction interval or a simultaneous band. The report's pointwise bands use 1,000 whole-race refits;",
+        "the app also shows them when the inputs match the selected outcome's plain-pair grid point."),
         e$n_pairs, e$n_races)),
       p("The chance is an association learnt from past races, not a promise: it cannot see tyre compounds, team orders or a",
         "safety car later in the stint. Held-out 2024 to 2026 results are not used here."))
