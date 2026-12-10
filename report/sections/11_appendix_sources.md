@@ -27,12 +27,12 @@ From the repository root:
 | Report part | Main source files (folders under the repository root) |
 | ---------------------- | ---------------------------------------- |
 | 2 Data, Tables 2 and 3 | `analysis/coverage/output/`, `analysis/sensitivity/output/` (`exclusion_reasons_by_split.csv`, `train_missing_outcomes.csv`, `missing_h3_by_split.csv`, `no_response_rate.csv`) |
-| 3.2 Rejoin traffic | `analysis/sensitivity/output/traffic_proxy.csv`; definitions in `contracts/schema.csv` |
+| 3.2 Cars at the pit exit | `analysis/sensitivity/output/traffic_proxy.csv`; definitions in `contracts/schema.csv` |
 | 4 Model, Tables 5 and 6 | `models/core.py`, `R/03_model.R`, `models/output/coefficients.csv`, `R/output/tuning/` (`models/output/tuning/` holds the Python copy) |
-| 4.6 Freeze | `DECISIONS.md` (D-010 to D-014), `data/derived/frozen/freeze.json` |
+| 4.6 Locking the model | `DECISIONS.md` (D-010 to D-014), `data/derived/frozen/freeze.json` |
 | 5.1 Window, Table 7 | `R/output/training_runs/common_h3/`, `R/output/sensitivity/averaged_crossings.csv` |
 | 5.2 Table 8 | `analysis/sensitivity/output/condition_shifts.csv` |
-| 5.3 Extensions | `analysis/extensions/`, `R/output/extensions/car_driver/`, `R/output/simulation/` |
+| 5.3 Extra analyses | `analysis/extensions/`, `R/output/extensions/car_driver/`, `R/output/simulation/` |
 | 6.1 to 6.3, Tables 9 and 10 | `figures/training/observed_by_gap.csv`, `analysis/sensitivity/output/` (`horizon_*`, `model_checks_*`, `season_cv.csv`) |
 | 6.4 Table 11 | `evaluation/locked_results/test/` and `transfer/`, `evaluation/locked_receipts/` |
 | 6.5 Checks | `evaluation/audit_2026_12_09.json`, `R/README.md`, `R/output/simulation/season_check.csv` |
@@ -41,7 +41,7 @@ From the repository root:
 
 Table: Table A1. Where the numbers come from.
 
-The analysis was first built in Python and then translated to R, which reproduces every
-deterministic number (decision D-017). Bootstrap ranges, simulation counts and figures
+The analysis was first built in Python and then translated to R, which gives the same
+result for every number that does not involve random draws (decision D-017). The 95% ranges, simulation counts and figures
 come from the R runs. The 2025 and 2026 seasons were each scored once, and the R code
 only checks the saved results.
