@@ -14,8 +14,8 @@ Writes to --out:
   final_v1, with a whole-race bootstrap interval for the log-loss difference against
   final_v1. A calibration slope below 1 means the predictions are too extreme.
 - model_checks_feature_evidence.csv: final_v1 coefficients (per SD) with 95% intervals,
-  the likelihood-ratio test of each feature added alone to gap + delay, the test of the
-  bands below against a straight line (both with gap + delay), and a verdict.
+  the likelihood-ratio test of each feature added alone to gap + delay, a nested test of
+  band indicators added to the straight line (both with gap + delay), and a verdict.
 - model_checks_bins.csv: training pairs and success rate in five equal-count bands of
   the gap and each continuous feature (0, 1, 2, 3+ for the two car counts).
 - model_checks_cars_between.csv: training pairs and success rate by cars between (0, 1,
@@ -113,14 +113,24 @@ def binned_rates(d):
 
 
 def beyond_linear_p(d, col):
+    """Departure from a straight line: the linear model against the same model with band
+    indicators added (nested), on as many degrees of freedom as the indicators add to
+    the rank of the design."""
     v, b = bands(d, col)
     dd = d.assign(_v=v)
     dums = pd.get_dummies(b, prefix="b", drop_first=True).astype(float)
-    dd = pd.concat([dd, dums], axis=1)
+    keep, base = [], np.column_stack([np.ones(len(dd)), v.to_numpy(float)])
+    for c in dums.columns:
+        trial = np.column_stack([base, dums[c].to_numpy()])
+        if np.linalg.matrix_rank(trial) > np.linalg.matrix_rank(base):
+            base, keep = trial, keep + [c]
+    if not keep:
+        return float("nan")
+    dd = pd.concat([dd, dums[keep]], axis=1)
     lin = fit(Spec("l", numeric=("_v",), delay_terms=True), dd, OUTCOME)
-    binned = fit(Spec("b", numeric=tuple(dums.columns), delay_terms=True), dd, OUTCOME)
-    lr = max(2 * (binned.loglik - lin.loglik), 0.0)
-    return float(stats.chi2.sf(lr, max(dums.shape[1] - 1, 1)))
+    both = fit(Spec("lb", numeric=("_v",) + tuple(keep), delay_terms=True), dd, OUTCOME)
+    lr = max(2 * (both.loglik - lin.loglik), 0.0)
+    return float(stats.chi2.sf(lr, len(keep)))
 
 
 def feature_evidence(d):

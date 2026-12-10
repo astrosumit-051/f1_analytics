@@ -93,8 +93,8 @@ between (p < 0.001) and tyre-age difference (p = 0.006) add information; track
 temperature is borderline (p = 0.046); rejoin traffic, pit-lane time and overtaking
 difficulty do not (p > 0.1). In the full model only recent pace, cars between and the
 delay have 95% intervals that exclude zero. Five-band binning shows no departure from a
-straight line for pace and tyre age, but a step at two cars for cars between (bins
-beyond linear: p = 0.002). A post-2022 indicator added to gap and delay is -0.44
+straight line for pace and tyre age, but a step at two cars for cars between (band indicators added to
+the straight line: p = 0.006). A post-2022 indicator added to gap and delay is -0.44
 (standard error 0.25). Variance inflation factors are at most 1.25, and no coefficient
 that matters changes sign when any one training season is left out.
 
