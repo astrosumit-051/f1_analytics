@@ -18,11 +18,32 @@ From the repository root:
 
 ```sh
 Rscript -e "shiny::runApp('R/explorer', launch.browser = TRUE)"
-Rscript R/explorer/test_explorer.R      # 28 checks
+Rscript R/explorer/test_explorer.R      # 36 checks
 ```
 
 Packages: `shiny`, `ggplot2`, `data.table`. It needs only the committed
 `R/output/derived/pairs.csv`; no raw data.
+
+## Guards from the model checks (issue #76)
+
+Train-only checks (`analysis/sensitivity/model_checks.py`) found where the final model
+stops being trustworthy. The app now:
+
+* groups the inputs: recent pace and cars between are "backed by past races"; tyre-age
+  difference, rejoin traffic, pit-lane time, passing rate and track temperature are
+  marked **weak evidence** (their 95% intervals cross zero), here and in the swing chart;
+* stops the cars-between slider at 3 (it used to reach 9, where the straight-line term
+  gave 93% at a 1 s gap from a single training pair);
+* shows a red note and fades the big number when the cars between exceed the most seen
+  in any training pair within 0.5 s of the gap (at a 1 s gap that is 1 car);
+* explains, whenever cars between is 1 or more, that past races show a step at 2 cars,
+  mostly at gaps above 3 s, while the model adds the same step per car;
+* shows a red note and fades the big number when the whole combination of settings is
+  further from the nearest training pair (gap and the model's inputs, each in training
+  SDs) than 99% of training pairs are from theirs, even if each slider is in range.
+
+With every input at the plain pair nothing changes: same curves, same 50% and 25%
+points as the report.
 
 ## How it relates to the other app
 
@@ -52,11 +73,11 @@ The primary outcome shows only the selected response because its comparison lap
 differs between delays. Changing outcome resets the feature defaults to that
 outcome's plain profile. Nearby historical rates include completed, missing and
 total pairs and contributing races. Multiple threshold crossings are labelled
-ambiguous. Inputs are never silently clipped. The approximate 95% fit interval
+ambiguous. Inputs are never silently clipped; the cars-between slider simply stops at 3. The approximate 95% fit interval
 holds the race SD fixed; it is not a prediction interval or simultaneous band.
 
 This is an educational and retrospective tool. Circuit inputs are retrospective
 training summaries; the archived unseen-circuit fallback is not valid for live use
-(D-021). All 28 assertions pass. On one Windows installation the process then exits
+(D-021). All 36 assertions pass. On one Windows installation the process then exits
 abnormally after loading Shiny; on Linux (R 4.3) it exits cleanly. A clean process exit on the intended machine and
 observed user trials remain necessary.

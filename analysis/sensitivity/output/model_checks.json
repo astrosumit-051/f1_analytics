@@ -1,0 +1,13 @@
+{
+  "script": "analysis/sensitivity/model_checks.py",
+  "outcomes_read": "train (2018-2023) only",
+  "outcome": "success_h3",
+  "pairs": 473,
+  "successes": 108,
+  "races": 90,
+  "final_v1_fixed_effects_excluding_intercept": 12,
+  "successes_per_fixed_effect": 9.0,
+  "final_v1_in_sample_log_loss": 0.4215668327219348,
+  "post2022_shift_gap_delay": -0.43780711094193797,
+  "post2022_shift_se": 0.24811518904108554
+}

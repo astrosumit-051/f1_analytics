@@ -64,8 +64,13 @@ nice_slider <- function(id, label, min, max, value, step, help = NULL) {
 
 feature_slider <- function(col) {
   f <- FEATURES[column == col]; r <- RANGES[column == col]
-  nice_slider(col, f$label, r$min, r$max, slider_plain(col), f$step, f$help)
+  label <- if (f$evidence == "weak") tagList(f$label, span(class = "weak", WEAK_TAG)) else f$label
+  nice_slider(col, label, r$min, r$max, slider_plain(col), f$step, f$help)
 }
+
+#' The swing chart's label for an input, marked when its effect is not confirmed.
+swing_label <- function(col, label) ifelse(FEATURES[match(col, column), evidence] == "weak",
+                                           paste0(label, " (", WEAK_TAG, ")"), label)
 
 STYLE <- "
 :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f4f5f7; --card:#ffffff;
@@ -119,6 +124,10 @@ details.settings label { font-size:13px; }
 .stat .v { font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
 .chip { display:inline-block; font-size:12.5px; font-weight:700; padding:2px 9px; border-radius:999px; }
 .chip.up { background:#dcfce7; color:#166534; } .chip.down { background:#fee2e2; color:#991b1b; } .chip.flat { background:#eef0f3; color:#475569; }
+.weak { display:inline-block; margin-left:7px; font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
+        color:#64748b; background:#eef0f3; border-radius:999px; padding:1px 7px; vertical-align:1px; }
+.big.unsupported { opacity:.4; }
+.note.strong { background:#fee2e2; border-color:#fecaca; color:#7f1d1d; }
 .note { font-size:13px; color:#713f12; background:#fef9c3; border:1px solid #fde68a; padding:8px 12px; border-radius:10px; margin-top:10px; }
 .tiles { display:flex; gap:16px; flex-wrap:wrap; }
 .tile { flex:1 1 200px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
@@ -162,10 +171,12 @@ ui <- fluidPage(
       div(class = "card",
         h3("The race situation"),
         p(class = "sub", "Starts at the plain pair: no car between, average pace, tyres, circuit and weather."),
-        h4("Cars and tyres"),
-        lapply(c("tyre_age_diff", "recent_pace_diff_sec", "cars_between_at_ref", "rejoin_traffic_cars"), feature_slider),
-        h4("Circuit and weather"),
-        lapply(c("circuit_pitlane_median_sec", "overtaking_difficulty", "track_temp_c"), feature_slider),
+        h4("Backed by past races"),
+        lapply(c("recent_pace_diff_sec", "cars_between_at_ref"), feature_slider),
+        h4("Weak evidence: effect not confirmed in past races"),
+        p(class = "sub", "The model uses these, but their effects are small next to their uncertainty. Read any change they make as a guess."),
+        lapply(c("tyre_age_diff", "rejoin_traffic_cars", "circuit_pitlane_median_sec", "overtaking_difficulty", "track_temp_c"),
+               feature_slider),
         actionButton("reset", "Reset to the plain pair", class = "btn-reset")),
       div(class = "card",
         tags$details(class = "settings",
@@ -244,6 +255,29 @@ server <- function(input, output, session) {
                                                          paste(outside, collapse = "; "), "."))))
     if (input$model == "baseline_gap_v1")
       notes <- c(notes, list(div(class = "note", "The gap-only model ignores the race situation sliders.")))
+    unsupported <- FALSE
+    if ("cars_between_at_ref" %in% used) {
+      cars <- values()$cars_between_at_ref
+      most <- max_cars_near(EX, input$outcome, input$gap)
+      if (!is.na(most) && cars > most) {
+        unsupported <- TRUE
+        notes <- c(notes, list(div(class = "note strong", sprintf(paste(
+          "No past pit cycle within 0.5 s of this gap had %d cars between (the most was %d), so this number has no data behind it.",
+          "Several cars rarely fit inside a small gap."), round(cars), most))))
+      } else if (cars >= 1)
+        notes <- c(notes, list(div(class = "note", paste(
+          "Cars between: in past races one car made no clear difference, and two or more helped, mostly at gaps above 3 s.",
+          "The model adds the same step for every car, so read this change as rough."))))
+    }
+    if (input$model != "baseline_gap_v1") {
+      nn <- nearest_pair(EX, input$outcome, input$model, input$gap, values())
+      if (nn$distance > nn$limit) {
+        unsupported <- TRUE
+        notes <- c(notes, list(div(class = "note strong", paste(
+          "This combination of settings is unlike any past pit cycle (further from the nearest one than 99% of real cycles are),",
+          "even if each slider on its own is in range. The model is guessing here."))))
+      }
+    }
     boot <- if (nrow(BOOT) && is_plain() && abs(input$gap * 10 - round(input$gap * 10)) < 1e-9)
       BOOT[model_id == input$model & outcome == input$outcome & delay_group == g & abs(gap_sec - input$gap) < 1e-9]
     stat <- function(k, v) div(class = "stat", div(class = "k", k), div(class = "v", v))
@@ -267,7 +301,7 @@ server <- function(input, output, session) {
         div(class = "hero-main",
           div(class = "eyebrow", sprintf("From %.2f s behind, rival stops %s later", input$gap,
                                          if (as.integer(input$response) == 1) "1 lap" else paste(input$response, "laps"))),
-          div(class = "big", style = paste0("color:", col), pct(pt$p)),
+          div(class = if (unsupported) "big unsupported" else "big", style = paste0("color:", col), pct(pt$p)),
           div(class = "big-sub", if (input$outcome == "success_common_h3")
             "chance of being ahead at your stop lap + 4 and every boundary through lap + 7"
             else "chance of being ahead at the later out-lap and every boundary through 3 more laps"),
@@ -328,7 +362,7 @@ server <- function(input, output, session) {
     sw <- feature_swings(EX, input$outcome, input$model, input$gap, group(), values())
     if (!nrow(sw)) return(ggplot() + annotate("text", 0, 0, label = "The gap-only model uses no other input.") + theme_void())
     fmt <- function(col, v) if (FEATURES[column == col, integer]) format(round(v)) else format(signif(v, 3))
-    sw[, label := sprintf("%s\n%s to %s", label, mapply(fmt, column, low_value), mapply(fmt, column, high_value))]
+    sw[, label := sprintf("%s\n%s to %s", swing_label(column, label), mapply(fmt, column, low_value), mapply(fmt, column, high_value))]
     sw <- sw[order(abs(p_high - p_low))]
     sw[, label := factor(label, levels = label)]
     up <- sw$p_high >= sw$p_low
@@ -354,6 +388,10 @@ server <- function(input, output, session) {
         "It is not a prediction interval or a simultaneous band. The report's pointwise bands use 1,000 whole-race refits;",
         "the app also shows them when the inputs match the selected outcome's plain-pair grid point."),
         e$n_pairs, e$n_races)),
+      p("Only the gap, the rival's delay and recent pace hold up when the model is tested on seasons it did not see.",
+        "Cars between matters as a step at two cars, not as a steady trend, and the inputs marked 'weak evidence' are not",
+        "confirmed. In those checks the model's chances were also somewhat too extreme, and undercuts worked less often in",
+        "2022 and 2023 (about 18% to 20%) than in 2018 to 2021 (about 26%), which the model does not account for."),
       p("The chance is an association learnt from past races, not a promise: it cannot see tyre compounds, team orders or a",
         "safety car later in the stint. Held-out 2024 to 2026 results are not used here."))
   })

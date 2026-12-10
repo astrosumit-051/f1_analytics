@@ -17,6 +17,7 @@ Run from the repository root:
 
 ```sh
 python analysis/sensitivity/window_checks.py               # about 15 minutes, 1,000 race-bootstrap refits
+python analysis/sensitivity/model_checks.py               # about 10 seconds: where final_v1 breaks down (issue #76)
 python analysis/sensitivity/raw_checks.py <F1_Pit_Wall_2018_2026>   # raw snapshot path; never committed
 python -m pytest analysis/sensitivity -q
 ```
@@ -36,3 +37,7 @@ The raw snapshot's SHA-256 hashes are in `data/raw_snapshot.sha256`.
 | `train_excluded_rates.csv`, `train_missing_outcomes.csv` | Training only: immediate success of yellow-only and deleted-lap exclusions, and missing outcomes that are known failures |
 | `traffic_proxy.csv` | Training only: projected rejoin traffic (D-006) against the traffic actually met |
 | `no_response_rate.csv` | Training only: how often a rival on the same stop cycle responded within three laps (D-016) |
+| `model_checks_cv.csv` | Leave-one-season-out log loss, Brier score and calibration slope for gap-only, gap + delay, gap + delay + recent pace, `primary_v1` and `final_v1` (`success_h3`), with a race-bootstrap interval for each difference against `final_v1` (issue #76) |
+| `model_checks_feature_evidence.csv` | `final_v1` coefficients per SD with 95% intervals, each feature's likelihood-ratio test added alone to gap + delay, and a verdict |
+| `model_checks_cars_between.csv` | Training pairs and success rate by cars between (0, 1, 2+) and gap band, and the most cars between in each band |
+| `model_checks_season_drift.csv`, `model_checks.json` | Observed rate per training season against the mean leave-one-season-out prediction; share of pairs with 2+ cars between per split (features only); successes per term and the post-2022 shift |
