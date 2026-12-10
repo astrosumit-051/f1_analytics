@@ -61,7 +61,7 @@ circuit_tables <- function(laps, stops, catalog) {
   for (i in seq_len(nrow(first_event))) {
     cr <- first_event$circuitRef[i]
     if (!(cr %in% names(pit))) {
-      warning(sprintf("Historical reproduction only: %s uses pit-lane times from %s, unavailable before that race. No live use; see D-019.",
+      warning(sprintf("Historical reproduction only: %s uses pit-lane times from %s, unavailable before that race. No live use; see D-021.",
                       cr, first_event$event_id[i]), call. = FALSE)
       pit[cr] <- median(ms[event_id == first_event$event_id[i]]$pitlane_elapsed_sec)
     }

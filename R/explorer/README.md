@@ -57,6 +57,6 @@ holds the race SD fixed; it is not a prediction interval or simultaneous band.
 
 This is an educational and retrospective tool. Circuit inputs are retrospective
 training summaries; the archived unseen-circuit fallback is not valid for live use
-(D-019). On this Windows installation all 28 assertions pass but the process exits
-abnormally after loading Shiny. A clean process exit on the intended machine and
+(D-021). All 28 assertions pass. On one Windows installation the process then exits
+abnormally after loading Shiny; on Linux (R 4.3) it exits cleanly. A clean process exit on the intended machine and
 observed user trials remain necessary.

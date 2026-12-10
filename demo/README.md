@@ -98,4 +98,4 @@ checkout, so moving/organizing development files does not break its data paths.
 The bundle supports double-click startup and RStudio's Run App after opening its
 Rproj. A running Shiny session does not finish like a batch script: use Stop local
 app to close its server. The historical analysis and saved evaluations are complete;
-prospective validity and operational usefulness remain unestablished (D-019).
+prospective validity and operational usefulness remain unestablished (D-021).

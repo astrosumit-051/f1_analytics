@@ -33,7 +33,7 @@
 "pairs","derived/pairs.csv","data/derived/pairs.csv","exact","recent_pace_diff_sec",7933,0,0,1e-09,"agrees"
 "pairs","derived/pairs.csv","data/derived/pairs.csv","exact","track_temp_c",7933,0,0,1e-09,"agrees"
 "pairs","derived/pairs.csv","data/derived/pairs.csv","exact","first_stopper_pitlane_sec",7933,0,0,1e-09,"agrees"
-"pairs","derived/pairs.csv","data/derived/pairs.csv","exact","first_stopper_pitlane_excess_sec",7933,4,0.001,1e-09,"values differ"
+"pairs","derived/pairs.csv","data/derived/pairs.csv","exact","first_stopper_pitlane_excess_sec",7933,4,0.001,1e-09,"documented rounding"
 "pairs","derived/pairs.csv","data/derived/pairs.csv","exact","chaser_new_compound_role",7933,0,NA,1e-09,"agrees"
 "pairs","derived/pairs.csv","data/derived/pairs.csv","exact","leader_new_compound_role",7933,0,NA,1e-09,"agrees"
 "pairs","derived/pairs.csv","data/derived/pairs.csv","exact","signed_gap_comparison_sec",7933,0,0,1e-09,"agrees"

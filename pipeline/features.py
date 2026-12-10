@@ -102,7 +102,7 @@ def circuit_tables(laps, stops, catalog) -> pd.DataFrame:
             warnings.warn(
                 f"Historical reproduction only: {c} uses pit-lane times from {ev}; "
                 "these were unavailable before that race. Do not use this fallback "
-                "for a live prediction. See DECISIONS D-019.", RuntimeWarning)
+                "for a live prediction. See DECISIONS D-021.", RuntimeWarning)
             pit[c] = ms.loc[ms["event_id"].eq(ev), "pitlane_elapsed_sec"].median()
 
     train_laps = laps[laps["year"] <= LAST_TRAIN_YEAR]

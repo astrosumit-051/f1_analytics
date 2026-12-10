@@ -13,6 +13,8 @@ From the repository root:
    in a fresh R session in under a minute.
 3. `Rscript R/verify.R` compares every R table with the original Python one.
 4. `sh report/build.sh` builds this report from `report/sections/`.
+5. `python evaluation/audit_validity.py <raw folder>` rechecks the training pairs
+   against the raw laps, and `Rscript R/test_validity.R` checks the holdout guard.
 
 | Report section | Main source files |
 | ---------------------- | ---------------------------------------- |
