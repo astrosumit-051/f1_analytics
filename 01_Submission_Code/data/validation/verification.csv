@@ -1,0 +1,57 @@
+check,status,date,fingerprint,total
+"All 564 training IDs and original columns match, in order",Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+"Known outcomes: 449 common-lap, 473 primary",Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Reference positions match by ID even when the lookup is shuffled,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+The position join rejects missing or duplicated IDs,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Only the position predictor changes in the revised specification,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Revised model cannot display the original bootstrap intervals,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_common_h3 final_v1 d1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_common_h3 final_v1 d23,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_common_h3 baseline_gap_v1 d1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_common_h3 baseline_gap_v1 d23,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_common_h3 d1 0,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_common_h3 d1 1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_common_h3 d1 2+,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_common_h3 d23 0,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_common_h3 d23 1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_common_h3 d23 2+,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Revised fit converges and chaser position changes the probability success_common_h3,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_h3 final_v1 d1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_h3 final_v1 d23,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_h3 baseline_gap_v1 d1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved training curve reproduced success_h3 baseline_gap_v1 d23,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_h3 d1 0,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_h3 d1 1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_h3 d1 2+,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_h3 d23 0,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_h3 d23 1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Training heatmap bands and counts success_h3 d23 2+,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Revised fit converges and chaser position changes the probability success_h3,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Supported scenario shows successes and the known-outcome denominator,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Car-count buttons update nearby history without changing the probability or interval,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Zero known matches shows the requested message,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Pooled response uses the existing d23 calculation and label,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Predictions renders headline,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Predictions renders crossings,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Predictions renders about,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Predictions renders curve,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Predictions renders swings,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Primary outcome uses its own response clock,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+The alternate primary model retains its exact-car predictor,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Gap-only model retains its original inputs,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Missing evaluation evidence leaves the prediction and replay app usable,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved same-cohort score comparison and paired intervals success_common_h3 test,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_common_h3 test final_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_common_h3 test baseline_gap_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved same-cohort score comparison and paired intervals success_common_h3 transfer,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_common_h3 transfer final_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_common_h3 transfer baseline_gap_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved same-cohort score comparison and paired intervals success_h3 test,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_h3 test final_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_h3 test baseline_gap_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved same-cohort score comparison and paired intervals success_h3 transfer,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_h3 transfer final_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Saved calibration bins reconcile to summary cards success_h3 transfer baseline_gap_v1,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Missing intervals leave the saved score comparison available,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+One replay asset with no external requests,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56
+Replay identifies the frozen primary outcome and has all 130 battles,Passed,2026-12-10,485d62b82b1e6344b7ec0d23c2cdad70,56

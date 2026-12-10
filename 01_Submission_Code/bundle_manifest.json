@@ -1,0 +1,46 @@
+{
+  "interface": "F1 Analytics standalone Shiny app",
+  "tabs": [
+    "Predictions",
+    "Pit Wall Assistant",
+    "Model Validation"
+  ],
+  "default_model": "final_position_v2",
+  "training_core_pairs": 564,
+  "known_training_outcomes": {
+    "success_common_h3": 449,
+    "success_h3": 473
+  },
+  "sha256": {
+    ".gitattributes": "45565f6892f157d24e6e8f605ee8a2663a87aa2606e579a34450ead3376bebde",
+    "F1 Analytics.Rproj": "9791fe6b4176bfed5ee4427c9ea1bafddfbae2933ecf4ce28577e4f023f73bbe",
+    "Open F1 Analytics.vbs": "21c8fe889dcbeaad9e642f663d60c3165af43c92549f5df642bdc5f6ac0df1b9",
+    "START_HERE.txt": "8d497f5020b56842c42afe8aa1333eff24c5b84372a34462f799ff718bcbeaea",
+    "app.R": "e2ad6e5ee76f13efa21e4ae83fa94d9d67f89d4a24311948ff32b6fc7b1a9c5c",
+    "data/chaser_position_at_ref.csv": "6197b8f7a88d740f983f500382f069d22319af0dca271c8b5c85408d3d0c66ea",
+    "data/pairs_train.csv": "229ca7b9c71046d42a24fdb8e8117dac8b604102962156288e61fb5214cf016a",
+    "data/run.json": "10a360e65e37a25aac60b91364a4c62c37580177249b55d0e05ce136974edfa8",
+    "data/validation/core_scope_races_by_split.csv": "79d16ca6e1b2a516478c714a4403221c32b907380ed936c491117b874aaed8d0",
+    "data/validation/fit_summary.csv": "2164bb17650eb2c47f9556b3e4ae2ea424f1869c55f6865368aa01a14357debc",
+    "data/validation/heldout_scores.csv": "52f2dadbce8ea1952993b9b9c8d571eae642d942987636b7da2912645a8a2df1",
+    "data/validation/position_cv_by_season.csv": "b25caefc7ad578466bf5a2b7442c22f8f4a63ab0fedc3df81a3788df37484554",
+    "data/validation/position_cv_pooled.csv": "2c2cb785b3e620205e8d15bd6fd81eed424d642cf35f30e4c3225c12df045945",
+    "data/validation/season_cv.csv": "4fd7198ddea027dd19527ef08b68c3ca294a980834dbfa342f704fc2cef95f68",
+    "data/validation/season_cv_by_season.csv": "69bd51f05f9a5b4f7129ee223c9eef6b2a3c1c8b45814ec24a9871329556be36",
+    "data/validation/test_calibration.csv": "adeae0c00c804d9c27a8e0725c73795c6d96bae238d19154d19cf0b4db6d5e06",
+    "data/validation/test_metric_intervals.csv": "86c3ec96604fb2f91a7977a03f4b8b8bd11e8c2238fb6d4814a7fa50075b84c9",
+    "data/validation/transfer_calibration.csv": "c904e893b752da09389092ff281d09d6ddf4c5aa45cb55a68f0e9dda232c7252",
+    "data/validation/transfer_metric_intervals.csv": "31e40688147482a3bd612eb9a990e6778e25ca70a37f24f78d3d78d5096553ab",
+    "data/validation/tune_metrics.csv": "2d2fce0ec144df6b49fcd49192c97e748896af615b8fa060071874b13c3cf229",
+    "data/validation/verification.csv": "9cc09a36f1e84cea3df49c4f0efbae4affb79c11265c69cd8f27d1c886dd5378",
+    "data/window_grid.csv": "97a90c4390a7296fdbf1c711a5ea0d71c8cc42d6593f816a298f524ed797bce1",
+    "launch.R": "39a9483d56d1f9fc8414ab9d38b9159d35d32f0ea899a84113eb05924ae4d9f5",
+    "model.R": "a25d6a4c7d9a87d3d68e090d665762ddb17d328cd328a2e8923df4e85d552a6e",
+    "model_core.R": "cf152c8ed018c2fb81c19284ff074d479d7bbb8ec51a99d7bbe27e7189df43c9",
+    "tools/check_submission.R": "df84874666eba28ae2285a7f1f6999dd8a1475542e4b380e76764743c52709a7",
+    "tools/prepare_positions.R": "67ae3fa5e8510de2302eca1792c7af1e775ad17fff003fba08bce08899c26225",
+    "tools/training_cv.R": "289cb4c74a0205e31121b24901db2cc73caf3eee5d949eacef875ad157f96be6",
+    "validation.R": "0a4e777af174a6525ec316366be4527ff92736eea4d69865844d6e3f31c421f7",
+    "www/Pit_Wall_Assistant.html": "02a8a27cb7c8df30a69ca99e21a3f984910150eacafbdde12f31787773547d9c"
+  }
+}
