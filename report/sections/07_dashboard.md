@@ -22,9 +22,6 @@ is no cars-between control (Section 6.3).
 
 ![Figure 6. The Pit Wall tab on a 2025 battle (Las Vegas, lap 28, Hamilton 0.8 s behind Hülkenberg). The model gives 82%, a "box now" call, and the chart shows how the chance rose over the previous laps. The result stays hidden until Reveal is pressed.](figures/dashboard_pitwall.png){width=5in}
 
-[Check: the dashboard is in pull request #80 and is not merged yet. Update these two
-screenshots and this section if the tabs change before submission.]{.mark}
-
 ## A guide for the pit wall
 
 The frozen window can be read as three zones (Figure 7). For a plain pair:

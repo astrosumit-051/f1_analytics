@@ -36,7 +36,7 @@ From the repository root:
 | 6.1 to 6.3, Tables 9 and 10 | `figures/training/observed_by_gap.csv`, `analysis/sensitivity/output/` (`horizon_*`, `model_checks_*`, `season_cv.csv`) |
 | 6.4 Table 11 | `evaluation/locked_results/test/` and `transfer/`, `evaluation/locked_receipts/` |
 | 6.5 Checks | `evaluation/audit_2026_12_09.json`, `R/README.md`, `R/output/simulation/season_check.csv` |
-| 7 Dashboard | `R/dashboard/` (pull request #80), `evaluation/locked_results/test/crossings.csv`, `R/output/simulation/` |
+| 7 Dashboard | `R/dashboard/`, `evaluation/locked_results/test/crossings.csv`, `R/output/simulation/` |
 | Figures 1, 3, 4, 7 | `R/output/figures/`; Figure 2 is the left panel of `undercut_window.png`; Figures 5 and 6 are dashboard screenshots |
 
 Table: Table A1. Where the numbers come from.
