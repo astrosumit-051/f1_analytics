@@ -28,7 +28,7 @@ From the repository root:
 | ---------------------- | ---------------------------------------- |
 | 2 Data, Tables 2 and 3 | `analysis/coverage/output/`, `analysis/sensitivity/output/` (`exclusion_reasons_by_split.csv`, `train_missing_outcomes.csv`, `missing_h3_by_split.csv`, `no_response_rate.csv`) |
 | 3.2 Rejoin traffic | `analysis/sensitivity/output/traffic_proxy.csv`; definitions in `contracts/schema.csv` |
-| 4 Model, Tables 5 and 6 | `models/core.py`, `R/03_model.R`, `models/output/coefficients.csv`, `models/output/tuning/` |
+| 4 Model, Tables 5 and 6 | `models/core.py`, `R/03_model.R`, `models/output/coefficients.csv`, `R/output/tuning/` (`models/output/tuning/` holds the Python copy) |
 | 4.6 Freeze | `DECISIONS.md` (D-010 to D-014), `data/derived/frozen/freeze.json` |
 | 5.1 Window, Table 7 | `R/output/training_runs/common_h3/`, `R/output/sensitivity/averaged_crossings.csv` |
 | 5.2 Table 8 | `analysis/sensitivity/output/condition_shifts.csv` |
