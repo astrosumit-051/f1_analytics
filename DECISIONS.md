@@ -381,3 +381,29 @@ add a new one that says which entry it supersedes, and change the old one's stat
   out, because its transfer check (D-014) is descriptive only.
 - Affects: new `R/pitwall/`, one row in `R/README.md`. No handoff table, model, frozen
   prediction or held-out score changes.
+
+## D-021  Validity audit after the freeze
+- Date: 2026-12-09 (audit); 2026-12-10 (this entry)
+- Status: proposed by Aiden in #71 as D-019, renumbered because D-019 and D-020 were
+  already taken on `main`; Sumit to accept
+- Decided by: Aiden (audit, #70 and #71); Sumit to confirm
+- Issue or PR: #70, #71
+- Decision: Keep the audit's code fixes: the explorer compares rival delays only at
+  the common lap, resets each outcome's plain profile, shows missing outcomes and
+  races, and labels multiple threshold crossings; `read_pairs()` refuses a year whose
+  split label is wrong; `R/verify.R` fails on a missing column or an unexpected
+  difference; the desktop bundle copies training rows only. Keep the historical
+  feature builder unchanged, with a warning where a circuit absent from 2018-2023
+  takes its pit-lane median from its first later race. The short report states this
+  (4 core 2026 pairs at Sepang, no 2025 pair), that the season cross-validation
+  reused circuit averages built from all training seasons, that the 2025 Wilson
+  interval ignores races, and the prototype exposure of D-011 beside the 2025 result.
+  No model, feature value, outcome rule, season split, frozen prediction, locked score
+  or receipt changes, and no held-out outcome is rescored.
+- Why: an independent recalculation from the raw laps agrees with all 6,768 training
+  values (`evaluation/audit_2026_12_09.json`), but the audit found interface and
+  wording issues. Fixing the circuit fallback after seeing the test results cannot
+  create a new untouched test, so it is disclosed rather than refitted.
+- Affects: `R/`, `pipeline/features.py` (warning only), `evaluation/`, `demo/`,
+  `report/sections/` (a few sentences). `report/build.py`, the committed Word and PDF
+  exports and the long-report rewrite in #71 are not taken.

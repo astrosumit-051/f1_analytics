@@ -66,8 +66,9 @@ Table: Where the window closes as the situation changes. "Clear" means the estim
 
 The window behaves as a strategist would expect. The chance falls as the gap grows,
 and the raw rates follow the curve: one-lap undercuts kept the place in 56% of pairs
-within 1 s, 31% at 1 to 2 s, 24% at 2 to 3 s and 7% to 12% beyond 3 s. Undercuts did
-better than same-lap stops or stopping second in every gap range up to 3 s. A faster
+within 1 s, 31% at 1 to 2 s, 24% at 2 to 3 s and 7% to 12% beyond 3 s. Undercuts had a
+higher observed success rate than same-lap stops or stopping second in every gap range
+up to 3 s, though teams chose which of these to do. A faster
 chaser does better, and a longer wait by the rival helps the chaser. Three laps is a
 sensible horizon: 108 of 126 immediate gains held for three laps, and 94 of 97 were
 still ahead at five. One result runs against intuition: a hotter track went with a
@@ -89,7 +90,10 @@ close to what leaving out one training season at a time predicted (0.025), and 1
 pairs from 19 races are too few to confirm a gain that small. Both models predicted
 more successes than 2025 delivered (23.4% and 22.6% against 16.7%), but the observed
 rate's 95% interval (10.9% to 24.6%) contains both predictions, so this is suggestive
-only. In 2026, 7 of 44 pairs kept the place (15.9%).
+only. That interval treats pairs as independent; pairs in the same race are related,
+so an interval that allowed for races would be wider still. An earlier prototype had
+looked at some 2025 results before the model was frozen. It used a different model and
+none of its numbers are used here, but the 2025 test is not completely untouched. In 2026, 7 of 44 pairs kept the place (15.9%).
 
 ![Average predicted success rate against the observed rate in each held-out season, with the 95% interval of the observed share.](../R/output/figures/predicted_vs_observed.png)
 

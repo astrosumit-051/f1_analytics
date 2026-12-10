@@ -18,6 +18,9 @@ and 449 have a complete common-lap outcome. Of the 91 missing, 73 belong to chas
 already behind at the later out-lap. Leaving all missing outcomes out gives a success
 rate of 22.8%, a two-part estimate that uses those known failures gives 21.9%, and
 counting them all as failures gives 19.8%.^[`analysis/sensitivity/output/train_missing_outcomes.csv`.]
+A separate check recomputed the clocks, gaps, tyre-age differences, cars between and
+all five outcomes for the 564 training pairs from the raw laps: 6,768 values, with no
+disagreement.^[`evaluation/audit_validity.py`, `evaluation/audit_2026_12_09.json`.]
 
 The window is a conditional probability: the chance of success given the gap and
 features, *if* the rival stops one (or two to three) laps later and the cycle stays

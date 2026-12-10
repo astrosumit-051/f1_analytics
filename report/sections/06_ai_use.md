@@ -29,7 +29,8 @@ earlier draft overstated how well the model fitted 2026, reported the window onl
 the plain pair, and left out four analyses promised in the proposal. All were fixed.
 Tests also caught a rounding slip and several code faults, and review caught an early
 prototype that had looked at 2025 before the model was frozen; none of its numbers are
-used. [Aiden: say how this prototype was produced.]
+used. [Aiden: say how this prototype was produced.] [Aiden: add one line on using
+OpenAI Codex for the December 9 validity audit, issue #70.]
 
 **What we decided ourselves.** The AI made proposals, and people made the decisions.
 Ours included the scope (gaps up to 6 s, cars between the two used as a feature), the

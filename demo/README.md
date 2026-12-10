@@ -1,7 +1,7 @@
 # Shiny window application
 
-R Shiny is a provisional implementation under proposed D-007; Sumit must approve
-technology and production handoffs before this is called submission-ready.
+R Shiny is the report's application (D-015 and D-017). Partner review and
+clean-machine presentation checks remain outstanding; no approval is inferred.
 Statistical and CSV logic lives in demo/data.R, not in the interface. There is no
 model fitting at startup or on control changes. The companion simulator is not
 integrated.
@@ -42,7 +42,9 @@ the supplied supported grid only, never extrapolate. Intervals are pointwise
 model bands. Table counts retain missing outcomes. Source fingerprints and a
 CSV download make displayed values traceable. Recorded success/failure examples
 are chosen deterministically from complete training cycles near the selected gap.
-No-response rates wait for an agreed denominator.
+The no-response panel shows counts. The report's 56% uses the separately built
+same-stop-cycle opportunity denominator accepted in D-016; the no-response CSV
+alone cannot reconstruct that denominator.
 
 Real curves require the training refit's run.json (F1_GRID_METADATA, defaulting
 to the grid directory; R/05_bootstrap.R writes it). Its split, model IDs, evidence and grid fingerprint must
@@ -86,12 +88,14 @@ normal desktop launch succeeded and the HTTP endpoint was independently checked.
 
 For local use, demo/build_local_bundle.py --out <new folder> copies only the
 runtime app, pure helpers, startup/configuration files, training-only handoffs and
-provenance. It rejects non-training input rows and verifies copied input hashes.
+provenance. It validates year/split consistency, copies only training rows as text,
+and verifies the model grid and copied input hashes. No local-only inputs are needed.
 No raw data, test code, simulator, fitting code or generated test results are
 needed in the runtime bundle. The app opens on observed response comparisons;
-model outputs remain pending. The runtime root is independent of the source
+model outputs are available when their validated training grid is bundled. The runtime root is independent of the source
 checkout, so moving/organizing development files does not break its data paths.
 
 The bundle supports double-click startup and RStudio's Run App after opening its
 Rproj. A running Shiny session does not finish like a batch script: use Stop local
-app to close its server. Full statistical/model completion is still outstanding.
+app to close its server. The historical analysis and saved evaluations are complete;
+prospective validity and operational usefulness remain unestablished (D-021).

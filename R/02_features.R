@@ -60,7 +60,11 @@ circuit_tables <- function(laps, stops, catalog) {
   first_event <- catalog[order(year, round), .(event_id = event_id[1]), by = circuitRef]
   for (i in seq_len(nrow(first_event))) {
     cr <- first_event$circuitRef[i]
-    if (!(cr %in% names(pit))) pit[cr] <- median(ms[event_id == first_event$event_id[i]]$pitlane_elapsed_sec)
+    if (!(cr %in% names(pit))) {
+      warning(sprintf("Historical reproduction only: %s uses pit-lane times from %s, unavailable before that race. No live use; see D-021.",
+                      cr, first_event$event_id[i]), call. = FALSE)
+      pit[cr] <- median(ms[event_id == first_event$event_id[i]]$pitlane_elapsed_sec)
+    }
   }
   train_laps <- laps[year <= LAST_TRAIN_YEAR]
   train_stops <- stops[year <= LAST_TRAIN_YEAR]

@@ -5,7 +5,7 @@ your gap to the rival when you pit, when the rival responds (1, 2 or 3 laps late
 and the race situation, and the app shows:
 
 * the chance the undercut sticks (you stay ahead for three laps), with a likely range;
-* the curve over all gaps for both rival responses, with the plain pair dashed for
+* the curve over supported gaps for both responses in the common-lap view, with the plain pair dashed for
   comparison once you move a slider;
 * the gaps where the chance falls below 50% and 25% for the situation you set;
 * which inputs move the chance most from where you are (each from its 10th to its
@@ -18,7 +18,7 @@ From the repository root:
 
 ```sh
 Rscript -e "shiny::runApp('R/explorer', launch.browser = TRUE)"
-Rscript R/explorer/test_explorer.R      # 20 checks
+Rscript R/explorer/test_explorer.R      # 28 checks
 ```
 
 Packages: `shiny`, `ggplot2`, `data.table`. It needs only the committed
@@ -47,3 +47,16 @@ laps); `test_explorer.R` checks this.
   middle 90% of training pairs, are flagged as extrapolation.
 * No 2024, 2025 or 2026 outcome is read: `read_pairs()` blanks them as it reads the
   file, and only training rows are fitted.
+
+The primary outcome shows only the selected response because its comparison lap
+differs between delays. Changing outcome resets the feature defaults to that
+outcome's plain profile. Nearby historical rates include completed, missing and
+total pairs and contributing races. Multiple threshold crossings are labelled
+ambiguous. Inputs are never silently clipped. The approximate 95% fit interval
+holds the race SD fixed; it is not a prediction interval or simultaneous band.
+
+This is an educational and retrospective tool. Circuit inputs are retrospective
+training summaries; the archived unseen-circuit fallback is not valid for live use
+(D-021). All 28 assertions pass. On one Windows installation the process then exits
+abnormally after loading Shiny; on Linux (R 4.3) it exits cleanly. A clean process exit on the intended machine and
+observed user trials remain necessary.

@@ -16,9 +16,13 @@
   seen in training.
 - **Model size.** The final model has 13 fixed effects for 108 training successes,
   more than the proposal's target of about ten.
+- **Circuit inputs.** A circuit with no race in 2018 to 2023 takes its pit-lane time
+  from its first later race, which was not known before that race. This affects 4
+  core pairs at Sepang in 2026 and no 2025 pair. The season-by-season check on the
+  training data also used circuit averages built from all six training seasons.
 - **Deleted laps.** Laps deleted for track limits count as missing timing, which
   removes 114 usable pairs.
 
 **Next steps.** Model whether the rival answers at all, so the window can be combined
-with that chance; keep the 114 pairs with deleted laps; limit features to the range
-seen in training; and re-test the window on a full season under the 2026 rules.
+with that chance; keep the 114 pairs with deleted laps; flag inputs outside the
+range seen in training; and re-test the window on a full season under the 2026 rules.

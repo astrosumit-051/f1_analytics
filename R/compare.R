@@ -20,6 +20,9 @@ compare_tables <- function(r_path, py_path, key, columns = NULL, tol = 1e-6, lab
   a <- fread(r_path, colClasses = "character", na.strings = c("NA", ""), encoding = "UTF-8")
   b <- fread(py_path, colClasses = "character", na.strings = c("NA", ""), encoding = "UTF-8")
   if (!is.null(py_rows)) b <- b[py_rows(b)]
+  required <- unique(c(key, if (is.null(columns)) union(names(a), names(b)) else columns))
+  absent <- union(setdiff(required, names(a)), setdiff(required, names(b)))
+  if (length(absent)) stop("Missing comparison columns: ", paste(absent, collapse = ", "))
   if (blank_heldout) for (tab in list(a, b)) for (col in intersect(OUTCOME_COLS, names(tab)))
     set(tab, which(tab$split != "train"), col, NA_character_)
   # Write-out differences that are not differences: "1" vs "1.0" in a key, TRUE vs True.
