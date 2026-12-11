@@ -163,9 +163,11 @@ its own 2018-2024 refit predicts every pair as the frozen file does, to the sixt
 that both round to:
 
 ```{r locked}
-receipts <- rbind(verify_receipt("test"), verify_receipt("transfer"))
-receipts[, .(files = .N, unchanged = sum(unchanged)), by = split] |> show()
-fread(file.path(R_OUT, "locked", "frozen_predictions_check.csv")) |> show(7)
+if (HAVE_PYTHON) {   # the receipts and frozen Python predictions are only in the repository
+  receipts <- rbind(verify_receipt("test"), verify_receipt("transfer"))
+  receipts[, .(files = .N, unchanged = sum(unchanged)), by = split] |> show()
+  fread(file.path(R_OUT, "locked", "frozen_predictions_check.csv")) |> show(7)
+}
 fread(file.path(R_OUT, "locked", "heldout_scores.csv"))[, .(split, outcome, model_id, scored_pairs, scored_races,
   log_loss, mean_prediction, observed_rate, log_loss_minus_baseline, ll_diff_lo, ll_diff_hi)] |> show(4)
 ```
@@ -194,7 +196,10 @@ knitr::include_graphics(file.path(FIG_OUT, "report_monte_carlo_500.png"))
 
 # How closely R matches the Python analysis
 
-```{r verify}
+This comparison needs the Python reference copies, which are only in the repository; in
+the lean submission copy this chunk is skipped.
+
+```{r verify, eval = HAVE_PYTHON}
 v <- run_verify()
 v[, .(columns = .N, agree = sum(status == "agrees"),
       largest_difference = suppressWarnings(max(largest_difference, na.rm = TRUE))), by = .(step, kind)] |> show(4)
