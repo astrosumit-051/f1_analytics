@@ -310,11 +310,12 @@ pitwall_server <- function(input, output, session) {
     tiles <- list(
       list("Gap", if (is.na(s$gap)) "n/a" else sprintf("%.2f s", s$gap), FALSE),
       list("Pace, last 3 laps", f(s$recent_pace_diff_sec, "%.2f", " s"), FALSE),
-      list("Cars between", if (is.na(s$cars_between_at_ref)) "n/a" else s$cars_between_at_ref, FALSE),
       list("Tyre age diff", f(s$tyre_age_diff, "%s", " laps"), TRUE),
       list("Traffic after stop", if (is.na(s$rejoin_traffic_cars)) "n/a" else paste(s$rejoin_traffic_cars, "cars"), TRUE),
       list("Track temp", if (is.na(s$track_temp_c)) "n/a" else sprintf("%.0f \u00b0C", s$track_temp_c), TRUE))
-    # weak: effects not confirmed in past seasons (issue #76)
+    # weak: effects not confirmed in past seasons (issue #76). Cars between is not shown
+    # (D-023): the frozen chance still uses each lap's recorded value, but it is not a
+    # driver of the call that the screen explains.
     lapply(tiles, function(t) div(class = paste("pw-feat", if (t[[3]]) "pw-weak"), div(class = "k", t[[1]]), div(class = "v", t[[2]])))
   })
 
