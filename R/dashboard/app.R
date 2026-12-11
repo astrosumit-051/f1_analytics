@@ -1,6 +1,6 @@
 # app.R: the undercut dashboard. One Shiny app, three tabs (issue #79):
 #
-#   Pit Wall  replays the real 2025 pit battles lap by lap (R/pitwall, the frozen final_v1);
+#   Pit Wall  replays the real 2025 pit battles lap by lap (pitwall_tab.R, the frozen final_v1);
 #   What-if   moves the gap, the rival's response and the race situation (R/explorer/model.R);
 #   Accuracy  shows the saved locked scores for 2025 and 2026 (after Aiden's PR #73).
 #
@@ -8,8 +8,9 @@
 #   Rscript -e "shiny::runApp('R/dashboard', launch.browser = TRUE)"
 #
 # Start-up refits the What-if models on the 2018-2023 training races (about two seconds).
-# Nothing here scores a held-out season: Pit Wall is the prebuilt offline page, which shows
-# one battle's result only after Reveal, and Accuracy reads only the committed locked files.
+# Nothing here scores a held-out season: Pit Wall reads the CSV files R/pitwall/build_data.R
+# wrote and shows one battle's result only after Reveal, and Accuracy reads only the
+# committed locked files. No JSON is read: every input is a CSV written by R.
 
 suppressPackageStartupMessages({
   library(shiny)
@@ -43,8 +44,6 @@ body { -webkit-font-smoothing: antialiased; }
 .navbar .nav-link.active { color:var(--ink) !important; border-bottom-color:var(--red); }
 .fit-chip { font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:help; white-space:nowrap; }
 .tab-content > .tab-pane { padding: 22px 26px 30px; max-width: 1500px; margin: 0 auto; }
-.tab-content > .tab-pane.pitwall-pane { padding: 0; max-width: none; }
-.pitwall-frame { width:100%; height:calc(100vh - 59px); border:0; display:block; }
 .card { --bs-card-bg:#fff; background:#fff; border:1px solid var(--line); box-shadow:none; border-radius:14px; }
 .card-body { padding:20px 22px; }
 .label { font-size:12.5px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
@@ -131,9 +130,6 @@ $(document).on('shiny:inputchanged', function(e) {
   var v = +e.value, t = v.toFixed(+el.dataset.digits);
   if (el.dataset.sign === '1' && v > 0) t = '+' + t;
   el.innerHTML = t + el.dataset.unit;
-});
-$(document).on('shown.bs.tab', 'a[data-value=\"pitwall\"]', function() {
-  var f = document.getElementById('pitwall-frame'); if (f) f.focus();
 });
 "
 
@@ -549,12 +545,8 @@ accuracy_server <- function(input, output, session, acc = ACC) {
 }
 
 # ------------------------------------------------------------------------------ Pit Wall
-# The tab shows the same offline page used in class (R/pitwall/pit_wall_assistant.html).
-PITWALL_DIR <- file.path(ROOT, "R", "pitwall")
-addResourcePath("pitwall", PITWALL_DIR)
-pitwall_ui <- nav_panel("Pit Wall", value = "pitwall", class = "pitwall-pane",
-  tags$iframe(id = "pitwall-frame", class = "pitwall-frame", src = "pitwall/pit_wall_assistant.html?embed=1",
-              title = "Pit Wall: real 2025 pit battles"))
+# Real 2025 pit battles, lap by lap, from the CSV files in R/pitwall/data (pitwall_tab.R).
+source(file.path(ROOT, "R", "dashboard", "pitwall_tab.R"), local = TRUE)
 
 # ------------------------------------------------------------------------------ app
 ui <- page_navbar(
@@ -567,6 +559,7 @@ ui <- page_navbar(
     "What-if refits the same model on 2018 to 2023, the report's window."), "final_v1 · frozen before 2025")))
 
 server <- function(input, output, session) {
+  pw <- pitwall_server(input, output, session)
   wi <- whatif_server(input, output, session)
   accuracy_server(input, output, session)
 }

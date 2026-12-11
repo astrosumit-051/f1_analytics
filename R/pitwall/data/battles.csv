@@ -1,0 +1,131 @@
+"battle_id","event_id","round","race","circuit","chaser_id","chaser_code","chaser_team","leader_id","leader_code","leader_team","ref_lap","chaser_stop_lap","leader_stop_lap","delay","comparison_lap","frozen_p"
+"2025_02:gasly:10:antonelli:12","2025_02",2,"Chinese Grand Prix","shanghai","gasly","GAS","Alpine","antonelli","ANT","Mercedes",9,10,12,2,13,0.251194
+"2025_02:gasly:10:hadjar:12","2025_02",2,"Chinese Grand Prix","shanghai","gasly","GAS","Alpine","hadjar","HAD","Racing Bulls",9,10,12,2,13,0.427755
+"2025_02:gasly:10:ocon:11","2025_02",2,"Chinese Grand Prix","shanghai","gasly","GAS","Alpine","ocon","OCO","Haas F1 Team",9,10,11,1,12,0.438801
+"2025_02:gasly:10:tsunoda:11","2025_02",2,"Chinese Grand Prix","shanghai","gasly","GAS","Alpine","tsunoda","TSU","Racing Bulls",9,10,11,1,12,0.177578
+"2025_02:ocon:11:antonelli:12","2025_02",2,"Chinese Grand Prix","shanghai","ocon","OCO","Haas F1 Team","antonelli","ANT","Mercedes",10,11,12,1,13,0.109137
+"2025_02:ocon:11:hadjar:12","2025_02",2,"Chinese Grand Prix","shanghai","ocon","OCO","Haas F1 Team","hadjar","HAD","Racing Bulls",10,11,12,1,13,0.508711
+"2025_02:ocon:11:max_verstappen:13","2025_02",2,"Chinese Grand Prix","shanghai","ocon","OCO","Haas F1 Team","max_verstappen","VER","Red Bull Racing",10,11,13,2,14,0.17942
+"2025_02:tsunoda:11:antonelli:12","2025_02",2,"Chinese Grand Prix","shanghai","tsunoda","TSU","Racing Bulls","antonelli","ANT","Mercedes",10,11,12,1,13,0.298047
+"2025_02:tsunoda:11:max_verstappen:13","2025_02",2,"Chinese Grand Prix","shanghai","tsunoda","TSU","Racing Bulls","max_verstappen","VER","Red Bull Racing",10,11,13,2,14,0.243831
+"2025_02:antonelli:12:max_verstappen:13","2025_02",2,"Chinese Grand Prix","shanghai","antonelli","ANT","Mercedes","max_verstappen","VER","Red Bull Racing",11,12,13,1,14,0.294461
+"2025_02:hadjar:12:max_verstappen:13","2025_02",2,"Chinese Grand Prix","shanghai","hadjar","HAD","Racing Bulls","max_verstappen","VER","Red Bull Racing",11,12,13,1,14,0.052722
+"2025_02:hamilton:13:norris:15","2025_02",2,"Chinese Grand Prix","shanghai","hamilton","HAM","Ferrari","norris","NOR","McLaren",12,13,15,2,16,0.091704
+"2025_02:hamilton:13:russell:14","2025_02",2,"Chinese Grand Prix","shanghai","hamilton","HAM","Ferrari","russell","RUS","Mercedes",12,13,14,1,15,0.116598
+"2025_02:max_verstappen:13:leclerc:15","2025_02",2,"Chinese Grand Prix","shanghai","max_verstappen","VER","Red Bull Racing","leclerc","LEC","Ferrari",12,13,15,2,16,0.046042
+"2025_02:russell:14:norris:15","2025_02",2,"Chinese Grand Prix","shanghai","russell","RUS","Mercedes","norris","NOR","McLaren",13,14,15,1,16,0.054559
+"2025_02:tsunoda:35:stroll:36","2025_02",2,"Chinese Grand Prix","shanghai","tsunoda","TSU","Racing Bulls","stroll","STR","Aston Martin",34,35,36,1,37,0.434141
+"2025_03:russell:19:leclerc:21","2025_03",3,"Japanese Grand Prix","suzuka","russell","RUS","Mercedes","leclerc","LEC","Ferrari",18,19,21,2,22,0.251183
+"2025_03:russell:19:piastri:20","2025_03",3,"Japanese Grand Prix","suzuka","russell","RUS","Mercedes","piastri","PIA","McLaren",18,19,20,1,21,0.030713
+"2025_03:piastri:20:max_verstappen:21","2025_03",3,"Japanese Grand Prix","suzuka","piastri","PIA","McLaren","max_verstappen","VER","Red Bull Racing",19,20,21,1,22,0.093954
+"2025_03:tsunoda:23:alonso:24","2025_03",3,"Japanese Grand Prix","suzuka","tsunoda","TSU","Red Bull Racing","alonso","ALO","Aston Martin",22,23,24,1,25,0.097122
+"2025_03:tsunoda:23:gasly:24","2025_03",3,"Japanese Grand Prix","suzuka","tsunoda","TSU","Red Bull Racing","gasly","GAS","Alpine",22,23,24,1,25,0.682032
+"2025_03:albon:24:hadjar:25","2025_03",3,"Japanese Grand Prix","suzuka","albon","ALB","Williams","hadjar","HAD","Racing Bulls",23,24,25,1,26,0.071905
+"2025_03:hamilton:30:antonelli:31","2025_03",3,"Japanese Grand Prix","suzuka","hamilton","HAM","Ferrari","antonelli","ANT","Mercedes",29,30,31,1,32,0.076679
+"2025_03:bortoleto:31:ocon:32","2025_03",3,"Japanese Grand Prix","suzuka","bortoleto","BOR","Kick Sauber","ocon","OCO","Haas F1 Team",30,31,32,1,33,0.675557
+"2025_03:bortoleto:31:sainz:33","2025_03",3,"Japanese Grand Prix","suzuka","bortoleto","BOR","Kick Sauber","sainz","SAI","Williams",30,31,33,2,34,0.557051
+"2025_03:ocon:32:lawson:33","2025_03",3,"Japanese Grand Prix","suzuka","ocon","OCO","Haas F1 Team","lawson","LAW","Racing Bulls",31,32,33,1,34,0.135883
+"2025_03:ocon:32:sainz:33","2025_03",3,"Japanese Grand Prix","suzuka","ocon","OCO","Haas F1 Team","sainz","SAI","Williams",31,32,33,1,34,0.59556
+"2025_04:hulkenberg:5:hadjar:6","2025_04",4,"Bahrain Grand Prix","bahrain","hulkenberg","HUL","Kick Sauber","hadjar","HAD","Racing Bulls",4,5,6,1,7,0.23589
+"2025_04:ocon:8:doohan:9","2025_04",4,"Bahrain Grand Prix","bahrain","ocon","OCO","Haas F1 Team","doohan","DOO","Alpine",7,8,9,1,10,0.634234
+"2025_04:ocon:8:max_verstappen:10","2025_04",4,"Bahrain Grand Prix","bahrain","ocon","OCO","Haas F1 Team","max_verstappen","VER","Red Bull Racing",7,8,10,2,11,0.300905
+"2025_04:gasly:10:russell:13","2025_04",4,"Bahrain Grand Prix","bahrain","gasly","GAS","Alpine","russell","RUS","Mercedes",9,10,13,3,14,0.152992
+"2025_04:bortoleto:13:alonso:16","2025_04",4,"Bahrain Grand Prix","bahrain","bortoleto","BOR","Kick Sauber","alonso","ALO","Aston Martin",12,13,16,3,17,0.149056
+"2025_04:russell:13:piastri:14","2025_04",4,"Bahrain Grand Prix","bahrain","russell","RUS","Mercedes","piastri","PIA","McLaren",12,13,14,1,15,0.036369
+"2025_04:bearman:14:albon:16","2025_04",4,"Bahrain Grand Prix","bahrain","bearman","BEA","Haas F1 Team","albon","ALB","Williams",13,14,16,2,17,0.504799
+"2025_04:sainz:14:hamilton:17","2025_04",4,"Bahrain Grand Prix","bahrain","sainz","SAI","Williams","hamilton","HAM","Ferrari",13,14,17,3,18,0.017162
+"2025_04:max_verstappen:26:antonelli:27","2025_04",4,"Bahrain Grand Prix","bahrain","max_verstappen","VER","Red Bull Racing","antonelli","ANT","Mercedes",25,26,27,1,28,0.139874
+"2025_04:max_verstappen:26:ocon:27","2025_04",4,"Bahrain Grand Prix","bahrain","max_verstappen","VER","Red Bull Racing","ocon","OCO","Haas F1 Team",25,26,27,1,28,0.117871
+"2025_04:hulkenberg:27:hadjar:28","2025_04",4,"Bahrain Grand Prix","bahrain","hulkenberg","HUL","Kick Sauber","hadjar","HAD","Racing Bulls",26,27,28,1,29,0.067881
+"2025_04:ocon:27:gasly:28","2025_04",4,"Bahrain Grand Prix","bahrain","ocon","OCO","Haas F1 Team","gasly","GAS","Alpine",26,27,28,1,29,0.005166
+"2025_05:bearman:18:alonso:19","2025_05",5,"Saudi Arabian Grand Prix","jeddah","bearman","BEA","Haas F1 Team","alonso","ALO","Aston Martin",17,18,19,1,20,0.055016
+"2025_05:piastri:19:max_verstappen:21","2025_05",5,"Saudi Arabian Grand Prix","jeddah","piastri","PIA","McLaren","max_verstappen","VER","Red Bull Racing",18,19,21,2,22,0.187488
+"2025_05:sainz:21:hamilton:23","2025_05",5,"Saudi Arabian Grand Prix","jeddah","sainz","SAI","Williams","hamilton","HAM","Ferrari",20,21,23,2,24,0.054591
+"2025_06:antonelli:25:max_verstappen:26","2025_06",6,"Miami Grand Prix","miami","antonelli","ANT","Mercedes","max_verstappen","VER","Red Bull Racing",24,25,26,1,27,0.21328
+"2025_07:gasly:9:bortoleto:12","2025_07",7,"Emilia Romagna Grand Prix","imola","gasly","GAS","Alpine","bortoleto","BOR","Kick Sauber",8,9,12,3,13,0.61551
+"2025_07:gasly:9:leclerc:10","2025_07",7,"Emilia Romagna Grand Prix","imola","gasly","GAS","Alpine","leclerc","LEC","Ferrari",8,9,10,1,11,0.138989
+"2025_07:lawson:10:bortoleto:12","2025_07",7,"Emilia Romagna Grand Prix","imola","lawson","LAW","Racing Bulls","bortoleto","BOR","Kick Sauber",9,10,12,2,13,0.346835
+"2025_07:leclerc:10:alonso:12","2025_07",7,"Emilia Romagna Grand Prix","imola","leclerc","LEC","Ferrari","alonso","ALO","Aston Martin",9,10,12,2,13,0.443151
+"2025_07:leclerc:10:russell:11","2025_07",7,"Emilia Romagna Grand Prix","imola","leclerc","LEC","Ferrari","russell","RUS","Mercedes",9,10,11,1,12,0.12808
+"2025_07:leclerc:10:sainz:11","2025_07",7,"Emilia Romagna Grand Prix","imola","leclerc","LEC","Ferrari","sainz","SAI","Williams",9,10,11,1,12,0.291087
+"2025_07:russell:11:piastri:13","2025_07",7,"Emilia Romagna Grand Prix","imola","russell","RUS","Mercedes","piastri","PIA","McLaren",10,11,13,2,14,0.013302
+"2025_07:sainz:11:alonso:12","2025_07",7,"Emilia Romagna Grand Prix","imola","sainz","SAI","Williams","alonso","ALO","Aston Martin",10,11,12,1,13,0.537997
+"2025_07:bortoleto:12:stroll:14","2025_07",7,"Emilia Romagna Grand Prix","imola","bortoleto","BOR","Kick Sauber","stroll","STR","Aston Martin",11,12,14,2,15,0.528765
+"2025_08:ocon:16:hamilton:18","2025_08",8,"Monaco Grand Prix","monaco","ocon","OCO","Haas F1 Team","hamilton","HAM","Ferrari",15,16,18,2,19,0.073194
+"2025_08:leclerc:49:norris:50","2025_08",8,"Monaco Grand Prix","monaco","leclerc","LEC","Ferrari","norris","NOR","McLaren",48,49,50,1,51,0.015338
+"2025_09:albon:6:hulkenberg:9","2025_09",9,"Spanish Grand Prix","catalunya","albon","ALB","Williams","hulkenberg","HUL","Kick Sauber",5,6,9,3,10,0.105622
+"2025_09:bearman:8:hulkenberg:9","2025_09",9,"Spanish Grand Prix","catalunya","bearman","BEA","Haas F1 Team","hulkenberg","HUL","Kick Sauber",7,8,9,1,10,0.026874
+"2025_09:tsunoda:8:sainz:9","2025_09",9,"Spanish Grand Prix","catalunya","tsunoda","TSU","Red Bull Racing","sainz","SAI","Williams",7,8,9,1,10,0.321454
+"2025_09:hulkenberg:9:gasly:10","2025_09",9,"Spanish Grand Prix","catalunya","hulkenberg","HUL","Kick Sauber","gasly","GAS","Alpine",8,9,10,1,11,0.24041
+"2025_09:alonso:15:lawson:18","2025_09",9,"Spanish Grand Prix","catalunya","alonso","ALO","Aston Martin","lawson","LAW","Racing Bulls",14,15,18,3,19,0.030644
+"2025_09:hadjar:19:antonelli:21","2025_09",9,"Spanish Grand Prix","catalunya","hadjar","HAD","Racing Bulls","antonelli","ANT","Mercedes",18,19,21,2,22,0.025988
+"2025_09:alonso:42:lawson:44","2025_09",9,"Spanish Grand Prix","catalunya","alonso","ALO","Aston Martin","lawson","LAW","Racing Bulls",41,42,44,2,45,0.045406
+"2025_09:ocon:43:tsunoda:44","2025_09",9,"Spanish Grand Prix","catalunya","ocon","OCO","Haas F1 Team","tsunoda","TSU","Red Bull Racing",42,43,44,1,45,0.294637
+"2025_09:max_verstappen:47:norris:48","2025_09",9,"Spanish Grand Prix","catalunya","max_verstappen","VER","Red Bull Racing","norris","NOR","McLaren",46,47,48,1,49,0.054955
+"2025_10:max_verstappen:12:russell:13","2025_10",10,"Canadian Grand Prix","villeneuve","max_verstappen","VER","Red Bull Racing","russell","RUS","Mercedes",11,12,13,1,14,0.107505
+"2025_10:hadjar:13:colapinto:14","2025_10",10,"Canadian Grand Prix","villeneuve","hadjar","HAD","Racing Bulls","colapinto","COL","Alpine",12,13,14,1,15,0.186196
+"2025_10:hamilton:15:piastri:16","2025_10",10,"Canadian Grand Prix","villeneuve","hamilton","HAM","Ferrari","piastri","PIA","McLaren",14,15,16,1,17,0.030854
+"2025_10:leclerc:28:norris:29","2025_10",10,"Canadian Grand Prix","villeneuve","leclerc","LEC","Ferrari","norris","NOR","McLaren",27,28,29,1,30,0.065588
+"2025_11:bearman:11:albon:13","2025_11",11,"Austrian Grand Prix","red_bull_ring","bearman","BEA","Haas F1 Team","albon","ALB","Williams",10,11,13,2,14,0.289338
+"2025_11:bearman:11:gasly:12","2025_11",11,"Austrian Grand Prix","red_bull_ring","bearman","BEA","Haas F1 Team","gasly","GAS","Alpine",10,11,12,1,13,0.386266
+"2025_11:gasly:12:albon:13","2025_11",11,"Austrian Grand Prix","red_bull_ring","gasly","GAS","Alpine","albon","ALB","Williams",11,12,13,1,14,0.310642
+"2025_11:hulkenberg:12:colapinto:13","2025_11",11,"Austrian Grand Prix","red_bull_ring","hulkenberg","HUL","Kick Sauber","colapinto","COL","Alpine",11,12,13,1,14,0.388289
+"2025_11:tsunoda:18:ocon:19","2025_11",11,"Austrian Grand Prix","red_bull_ring","tsunoda","TSU","Red Bull Racing","ocon","OCO","Haas F1 Team",17,18,19,1,20,0.068597
+"2025_11:stroll:26:hadjar:28","2025_11",11,"Austrian Grand Prix","red_bull_ring","stroll","STR","Aston Martin","hadjar","HAD","Racing Bulls",25,26,28,2,29,0.237285
+"2025_11:gasly:38:bearman:39","2025_11",11,"Austrian Grand Prix","red_bull_ring","gasly","GAS","Alpine","bearman","BEA","Haas F1 Team",37,38,39,1,40,0.125925
+"2025_14:colapinto:13:albon:14","2025_14",14,"Hungarian Grand Prix","hungaroring","colapinto","COL","Alpine","albon","ALB","Williams",12,13,14,1,15,0.385168
+"2025_14:colapinto:13:ocon:14","2025_14",14,"Hungarian Grand Prix","hungaroring","colapinto","COL","Alpine","ocon","OCO","Haas F1 Team",12,13,14,1,15,0.28079
+"2025_14:colapinto:13:sainz:15","2025_14",14,"Hungarian Grand Prix","hungaroring","colapinto","COL","Alpine","sainz","SAI","Williams",12,13,15,2,16,0.457693
+"2025_14:ocon:14:sainz:15","2025_14",14,"Hungarian Grand Prix","hungaroring","ocon","OCO","Haas F1 Team","sainz","SAI","Williams",13,14,15,1,16,0.293023
+"2025_14:piastri:18:leclerc:19","2025_14",14,"Hungarian Grand Prix","hungaroring","piastri","PIA","McLaren","leclerc","LEC","Ferrari",17,18,19,1,20,0.181536
+"2025_14:gasly:32:hadjar:33","2025_14",14,"Hungarian Grand Prix","hungaroring","gasly","GAS","Alpine","hadjar","HAD","Racing Bulls",31,32,33,1,34,0.109311
+"2025_14:colapinto:35:albon:38","2025_14",14,"Hungarian Grand Prix","hungaroring","colapinto","COL","Alpine","albon","ALB","Williams",34,35,38,3,39,0.240918
+"2025_14:tsunoda:37:albon:38","2025_14",14,"Hungarian Grand Prix","hungaroring","tsunoda","TSU","Red Bull Racing","albon","ALB","Williams",36,37,38,1,39,0.070281
+"2025_14:hulkenberg:41:hamilton:42","2025_14",14,"Hungarian Grand Prix","hungaroring","hulkenberg","HUL","Kick Sauber","hamilton","HAM","Ferrari",40,41,42,1,43,0.069133
+"2025_16:bearman:18:alonso:20","2025_16",16,"Italian Grand Prix","monza","bearman","BEA","Haas F1 Team","alonso","ALO","Aston Martin",17,18,20,2,21,0.292135
+"2025_16:bearman:18:bortoleto:20","2025_16",16,"Italian Grand Prix","monza","bearman","BEA","Haas F1 Team","bortoleto","BOR","Kick Sauber",17,18,20,2,21,0.265543
+"2025_16:bearman:18:tsunoda:19","2025_16",16,"Italian Grand Prix","monza","bearman","BEA","Haas F1 Team","tsunoda","TSU","Red Bull Racing",17,18,19,1,20,0.500685
+"2025_16:tsunoda:19:alonso:20","2025_16",16,"Italian Grand Prix","monza","tsunoda","TSU","Red Bull Racing","alonso","ALO","Aston Martin",18,19,20,1,21,0.097435
+"2025_16:tsunoda:19:bortoleto:20","2025_16",16,"Italian Grand Prix","monza","tsunoda","TSU","Red Bull Racing","bortoleto","BOR","Kick Sauber",18,19,20,1,21,0.073493
+"2025_16:stroll:49:ocon:51","2025_16",16,"Italian Grand Prix","monza","stroll","STR","Aston Martin","ocon","OCO","Haas F1 Team",48,49,51,2,52,0.247794
+"2025_17:bortoleto:26:hadjar:29","2025_17",17,"Azerbaijan Grand Prix","baku","bortoleto","BOR","Kick Sauber","hadjar","HAD","Racing Bulls",25,26,29,3,30,0.26389
+"2025_17:hulkenberg:36:stroll:37","2025_17",17,"Azerbaijan Grand Prix","baku","hulkenberg","HUL","Kick Sauber","stroll","STR","Aston Martin",35,36,37,1,38,0.273175
+"2025_17:norris:37:tsunoda:38","2025_17",17,"Azerbaijan Grand Prix","baku","norris","NOR","McLaren","tsunoda","TSU","Red Bull Racing",36,37,38,1,39,0.22919
+"2025_18:bortoleto:13:colapinto:14","2025_18",18,"Singapore Grand Prix","marina_bay","bortoleto","BOR","Kick Sauber","colapinto","COL","Alpine",12,13,14,1,15,0.11084
+"2025_18:tsunoda:13:colapinto:14","2025_18",18,"Singapore Grand Prix","marina_bay","tsunoda","TSU","Red Bull Racing","colapinto","COL","Alpine",12,13,14,1,15,0.033545
+"2025_18:hamilton:24:antonelli:25","2025_18",18,"Singapore Grand Prix","marina_bay","hamilton","HAM","Ferrari","antonelli","ANT","Mercedes",23,24,25,1,26,0.017642
+"2025_19:gasly:27:stroll:28","2025_19",19,"United States Grand Prix","americas","gasly","GAS","Alpine","stroll","STR","Aston Martin",26,27,28,1,29,0.064655
+"2025_19:stroll:28:lawson:30","2025_19",19,"United States Grand Prix","americas","stroll","STR","Aston Martin","lawson","LAW","Racing Bulls",27,28,30,2,31,0.112047
+"2025_19:piastri:30:hamilton:31","2025_19",19,"United States Grand Prix","americas","piastri","PIA","McLaren","hamilton","HAM","Ferrari",29,30,31,1,32,0.012239
+"2025_20:antonelli:22:bearman:24","2025_20",20,"Mexico City Grand Prix","rodriguez","antonelli","ANT","Mercedes","bearman","BEA","Haas F1 Team",21,22,24,2,25,0.107731
+"2025_20:piastri:24:russell:25","2025_20",20,"Mexico City Grand Prix","rodriguez","piastri","PIA","McLaren","russell","RUS","Mercedes",23,24,25,1,26,0.304125
+"2025_20:antonelli:47:bearman:48","2025_20",20,"Mexico City Grand Prix","rodriguez","antonelli","ANT","Mercedes","bearman","BEA","Haas F1 Team",46,47,48,1,49,0.038226
+"2025_20:hamilton:47:russell:48","2025_20",20,"Mexico City Grand Prix","rodriguez","hamilton","HAM","Ferrari","russell","RUS","Mercedes",46,47,48,1,49,0.036753
+"2025_20:piastri:47:bearman:48","2025_20",20,"Mexico City Grand Prix","rodriguez","piastri","PIA","McLaren","bearman","BEA","Haas F1 Team",46,47,48,1,49,0.047623
+"2025_20:piastri:47:russell:48","2025_20",20,"Mexico City Grand Prix","rodriguez","piastri","PIA","McLaren","russell","RUS","Mercedes",46,47,48,1,49,0.227971
+"2025_21:hamilton:14:sainz:17","2025_21",21,"São Paulo Grand Prix","interlagos","hamilton","HAM","Ferrari","sainz","SAI","Williams",13,14,17,3,18,0.364436
+"2025_21:bearman:17:hadjar:18","2025_21",21,"São Paulo Grand Prix","interlagos","bearman","BEA","Haas F1 Team","hadjar","HAD","Racing Bulls",16,17,18,1,19,0.565656
+"2025_21:sainz:17:gasly:18","2025_21",21,"São Paulo Grand Prix","interlagos","sainz","SAI","Williams","gasly","GAS","Alpine",16,17,18,1,19,0.431824
+"2025_21:sainz:17:hadjar:18","2025_21",21,"São Paulo Grand Prix","interlagos","sainz","SAI","Williams","hadjar","HAD","Racing Bulls",16,17,18,1,19,0.123138
+"2025_21:sainz:17:lawson:19","2025_21",21,"São Paulo Grand Prix","interlagos","sainz","SAI","Williams","lawson","LAW","Racing Bulls",16,17,19,2,20,0.541174
+"2025_21:gasly:18:lawson:19","2025_21",21,"São Paulo Grand Prix","interlagos","gasly","GAS","Alpine","lawson","LAW","Racing Bulls",17,18,19,1,20,0.72517
+"2025_21:albon:35:hulkenberg:36","2025_21",21,"São Paulo Grand Prix","interlagos","albon","ALB","Williams","hulkenberg","HUL","Kick Sauber",34,35,36,1,37,0.192178
+"2025_21:sainz:38:gasly:39","2025_21",21,"São Paulo Grand Prix","interlagos","sainz","SAI","Williams","gasly","GAS","Alpine",37,38,39,1,40,0.105222
+"2025_21:colapinto:43:alonso:46","2025_21",21,"São Paulo Grand Prix","interlagos","colapinto","COL","Alpine","alonso","ALO","Aston Martin",42,43,46,3,47,0.635919
+"2025_21:piastri:51:max_verstappen:54","2025_21",21,"São Paulo Grand Prix","interlagos","piastri","PIA","McLaren","max_verstappen","VER","Red Bull Racing",50,51,54,3,55,0.298179
+"2025_21:stroll:54:albon:55","2025_21",21,"São Paulo Grand Prix","interlagos","stroll","STR","Aston Martin","albon","ALB","Williams",53,54,55,1,56,0.017402
+"2025_22:hadjar:20:piastri:21","2025_22",22,"Las Vegas Grand Prix","vegas","hadjar","HAD","Racing Bulls","piastri","PIA","McLaren",19,20,21,1,22,0.060946
+"2025_22:piastri:21:leclerc:24","2025_22",22,"Las Vegas Grand Prix","vegas","piastri","PIA","McLaren","leclerc","LEC","Ferrari",20,21,24,3,25,0.637274
+"2025_22:piastri:21:sainz:22","2025_22",22,"Las Vegas Grand Prix","vegas","piastri","PIA","McLaren","sainz","SAI","Williams",20,21,22,1,23,0.321057
+"2025_22:norris:22:max_verstappen:25","2025_22",22,"Las Vegas Grand Prix","vegas","norris","NOR","McLaren","max_verstappen","VER","Red Bull Racing",21,22,25,3,26,0.361253
+"2025_22:hamilton:29:hulkenberg:30","2025_22",22,"Las Vegas Grand Prix","vegas","hamilton","HAM","Ferrari","hulkenberg","HUL","Kick Sauber",28,29,30,1,31,0.810969
+"2025_23:gasly:32:ocon:34","2025_23",23,"Qatar Grand Prix","losail","gasly","GAS","Alpine","ocon","OCO","Haas F1 Team",31,32,34,2,35,0.647513
+"2025_24:hulkenberg:7:albon:8","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","hulkenberg","HUL","Kick Sauber","albon","ALB","Williams",6,7,8,1,9,0.403999
+"2025_24:hulkenberg:7:hamilton:8","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","hulkenberg","HUL","Kick Sauber","hamilton","HAM","Ferrari",6,7,8,1,9,0.309099
+"2025_24:hadjar:14:alonso:16","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","hadjar","HAD","Racing Bulls","alonso","ALO","Aston Martin",13,14,16,2,17,0.060781
+"2025_24:hadjar:14:bortoleto:15","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","hadjar","HAD","Racing Bulls","bortoleto","BOR","Kick Sauber",13,14,15,1,16,0.034682
+"2025_24:russell:14:leclerc:16","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","russell","RUS","Mercedes","leclerc","LEC","Ferrari",13,14,16,2,17,0.236648
+"2025_24:russell:14:norris:16","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","russell","RUS","Mercedes","norris","NOR","McLaren",13,14,16,2,17,0.16185
+"2025_24:bortoleto:15:alonso:16","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","bortoleto","BOR","Kick Sauber","alonso","ALO","Aston Martin",14,15,16,1,17,0.282447
+"2025_24:sainz:18:ocon:19","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","sainz","SAI","Williams","ocon","OCO","Haas F1 Team",17,18,19,1,20,0.029963
+"2025_24:hamilton:31:tsunoda:32","2025_24",24,"Abu Dhabi Grand Prix","yas_marina","hamilton","HAM","Ferrari","tsunoda","TSU","Red Bull Racing",30,31,32,1,33,0.25891
