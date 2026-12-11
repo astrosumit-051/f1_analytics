@@ -40,13 +40,13 @@ suppressPackageStartupMessages({
 
 # ---------------------------------------------------------------- paths
 
-#' The repository root: the first folder at or above `start` that holds DECISIONS.md.
+#' The project root: the first folder at or above `start` that holds R/analysis.R.
 find_root <- function(start = getwd()) {
   dir <- normalizePath(start, mustWork = TRUE)
   repeat {
-    if (file.exists(file.path(dir, "DECISIONS.md"))) return(dir)
+    if (file.exists(file.path(dir, "R", "analysis.R"))) return(dir)
     parent <- dirname(dir)
-    if (parent == dir) stop("Cannot find the repository root (no DECISIONS.md above ", start, ")")
+    if (parent == dir) stop("Cannot find the project root (no R/analysis.R above ", start, ")")
     dir <- parent
   }
 }
@@ -55,6 +55,95 @@ ROOT <- find_root()
 R_OUT <- file.path(ROOT, "R", "output")          # everything the R code writes
 R_DERIVED <- file.path(R_OUT, "derived")         # R's own copies of the handoff tables
 SCHEMA <- file.path(ROOT, "contracts", "schema.csv")
+
+#' The saved locked 2025 and 2026 results (run once, never rerun). In the repository they
+#' are in evaluation/locked_results; in the lean submission copy, in locked_results/.
+locked_dir <- function(root = ROOT) {
+  repo <- file.path(root, "evaluation", "locked_results")
+  if (dir.exists(repo)) repo else file.path(root, "locked_results")
+}
+LOCKED_DIR <- locked_dir()
+# The Python reference copies (data/derived and the other Python outputs) exist only in
+# the repository. Without them the R code skips its R-against-Python checks.
+HAVE_PYTHON <- file.exists(file.path(ROOT, "data", "derived", "pairs.csv"))
+
+#' contracts/schema.csv, or the copy below when the repository's contracts folder is not
+#' there (the lean submission copy). tests.R checks that the two are identical.
+read_schema <- function() {
+  if (file.exists(SCHEMA)) fread(SCHEMA, colClasses = "character")
+  else fread(text = SCHEMA_COPY, colClasses = "character")
+}
+SCHEMA_COPY <- r"---(table,column,type,unit,allowed,role,description
+pairs,battle_id,str,,"{event_id}:{chaser}:{chaser_stop_lap}:{leader}:{leader_stop_lap}",id,Unique key for one pit-cycle pair. Same format as the coverage audit and the 354-row export.
+pairs,event_id,str,,YYYY_RR,id,Race key. Year and zero-padded round.
+pairs,year,int,,2018-2026,id,Season.
+pairs,round,int,,1-24,id,Round within the season.
+pairs,circuitRef,str,,,id,Circuit key from completed_race_catalog.csv.
+pairs,split,enum,,train|tune|test|transfer,id,Season split: train 2018-2023; tune 2024; test 2025 (locked); transfer 2026.
+pairs,chaser,str,,,id,Driver ref of the car behind at the end of ref_lap.
+pairs,leader,str,,,id,Driver ref of the car ahead at the end of ref_lap (the rival).
+pairs,chaser_stop_lap,int,lap,,cycle,Lap on which the chaser entered the pits.
+pairs,leader_stop_lap,int,lap,,cycle,Lap on which the leader entered the pits.
+pairs,delay,int,lap,-3..3,cycle,leader_stop_lap minus chaser_stop_lap. Positive: chaser stopped first (undercut; this is the rival's delay). 0: same lap. Negative: leader stopped first.
+pairs,strategy,enum,,chaser_first_d1|chaser_first_d2|chaser_first_d3|same_lap|leader_first_d1|leader_first_d2|leader_first_d3,cycle,Label for delay. Same labels as the coverage audit.
+pairs,delay_group,enum,,d1|d23|same_lap|leader_first,cycle,Grouping used by the model and the locked test. d23 pools delays 2 and 3.
+pairs,ref_lap,int,lap,,cycle,Lap before the first of the two stops. All decision-time features are measured at the end of this lap.
+pairs,comparison_lap,int,lap,,cycle,The later of the two out-laps. Immediate success is judged at the end of this lap.
+pairs,common_lap,int,lap,,cycle,chaser_stop_lap + 4: the out-lap after the latest possible rival stop (delay 3). Used whenever different delays are compared.
+pairs,teammates,bool01,,0|1,cohort,1 if both drivers are on the same team. Excluded from the core cohort; kept for the sensitivity check.
+pairs,clean_window,bool01,,0|1,cohort,"1 if every lap ref_lap..comparison_lap is green, dry, fully timed, on dry compounds, with no extra stop by either driver."
+pairs,exclusion_reason,enum,,none|non_green|wet|timing|non_dry_compound|incomplete,cohort,First reason the window is not clean. none when clean_window = 1.
+pairs,sc_in_window,bool01,,0|1,cohort,Safety car at any point ref_lap..comparison_lap (extension 4).
+pairs,vsc_in_window,bool01,,0|1,cohort,Virtual safety car at any point ref_lap..comparison_lap (extension 4).
+pairs,in_core,bool01,,0|1,cohort,"1 if clean_window = 1, teammates = 0, delay in 1..3 and 0 < gap_before_sec <= 6. The primary model is fitted only on these rows."
+pairs,gap_before_sec,float,s,0-10,feature,Chaser crossing time minus leader crossing time at the end of ref_lap. Always positive (the chaser is behind).
+pairs,chaser_tyre_age,int,lap,,feature,Chaser tyre age at ref_lap (TyreLife).
+pairs,leader_tyre_age,int,lap,,feature,Leader tyre age at ref_lap.
+pairs,tyre_age_diff,int,lap,,feature,chaser_tyre_age minus leader_tyre_age. Positive: the chaser's tyres are older.
+pairs,cars_between_at_ref,int,cars,0-19,feature,Cars crossing the line between the two drivers at the end of ref_lap.
+pairs,circuit_pitlane_median_sec,float,s,10-60,feature,"Median matched pit-lane time at the circuit, from training seasons only. A circuit first raced after 2023 uses the median of its first race."
+pairs,rejoin_traffic_cars,int,cars,0-19,feature,"Cars (rival excluded) projected at the end of ref_lap to be up to 2.0 s ahead of the first stopper after the stop: their next line crossing (last crossing plus last lap time) falls between P - 2 s and P s after the first stopper's crossing, P = circuit_pitlane_median_sec. See DECISIONS D-006."
+pairs,overtaking_difficulty,float,passes per car-lap,0-1,feature,"Green-flag on-track position changes per car-lap at the circuit, excluding pit in and out laps, from training seasons only."
+pairs,overtaking_imputed,bool01,,0|1,feature,1 if the circuit has no training-season races and overtaking_difficulty is the training-season median over all circuits.
+pairs,era,enum,,pre2022|post2022,feature,Car regulation era. post2022 covers 2022 onwards.
+pairs,recent_pace_diff_sec,float,s,-20-20,feature,"Chaser minus leader median lap time over laps ref_lap-2..ref_lap, green accurate undeleted non-pit laps only; NA unless both have 2 such laps. Positive: the chaser has been slower. See DECISIONS D-010."
+pairs,track_temp_c,float,deg C,0-70,feature,Track temperature on the chaser's ref_lap (TrackTemp; the archived observation when missing). See DECISIONS D-010.
+pairs,first_stopper_pitlane_sec,float,s,10-60,extension,Pit-lane time of whichever driver stopped first (extension 1). Measured after the decision.
+pairs,first_stopper_pitlane_excess_sec,float,s,,extension,first_stopper_pitlane_sec minus the race median pit-lane time (extension 1).
+pairs,chaser_new_compound_role,enum,,softest|middle|hardest|softer|harder|only|non_dry,extension,Compound fitted by the chaser relative to the compounds used at that event (extension 3).
+pairs,leader_new_compound_role,enum,,softest|middle|hardest|softer|harder|only|non_dry,extension,Same for the leader (extension 2).
+pairs,signed_gap_comparison_sec,float,s,,outcome,Chaser crossing time minus leader crossing time at the end of comparison_lap. Negative means the chaser is ahead.
+pairs,horizon3_status,enum,,ok|stop|neutralised|wet|retired|missing_timing,outcome,"Why the 3-lap follow-up is or is not available. Anything other than ok makes success_h3 missing, never 0."
+pairs,success_h0,bool01,,0|1|NA,outcome,Chaser ahead at the end of comparison_lap.
+pairs,success_h3,bool01,,0|1|NA,outcome,PRIMARY OUTCOME. Chaser ahead at every lap boundary comparison_lap..comparison_lap+3. NA when horizon3_status is not ok.
+pairs,success_h5,bool01,,0|1|NA,outcome,Same over 5 laps. Secondary.
+pairs,success_common_h0,bool01,,0|1|NA,outcome,Chaser ahead at the end of common_lap. Use this when comparing delays.
+pairs,success_common_h3,bool01,,0|1|NA,outcome,Chaser ahead at every lap boundary common_lap..common_lap+3.
+no_response,event_id,str,,YYYY_RR,id,Race key.
+no_response,year,int,,2018-2026,id,Season.
+no_response,split,enum,,train|tune|test|transfer,id,Season split as in pairs.
+no_response,chaser,str,,,id,Driver who stopped.
+no_response,leader,str,,,id,Rival up to 10 s ahead at the end of the lap before the stop.
+no_response,chaser_stop_lap,int,lap,,cycle,Chaser's stop lap.
+no_response,gap_before_sec,float,s,0-10,feature,Gap at the end of chaser_stop_lap - 1.
+no_response,teammates,bool01,,0|1,cohort,Same team.
+no_response,clean_window,bool01,,0|1,cohort,Clean from chaser_stop_lap - 1 to the chaser's out-lap.
+no_response,leader_next_stop,int,lap,,outcome,The leader's next stop after chaser_stop_lap + 3. NA if none.
+no_response,leader_no_further_stop,bool01,,0|1,outcome,1 if the leader never stopped again.
+predictions,battle_id,str,,,id,Key into pairs.
+predictions,model_id,str,,,id,"Model name and version, for example baseline_gap_v1 or primary_v1."
+predictions,outcome,enum,,success_h3|success_h0|success_h5|success_common_h3,id,Which outcome the probability is for.
+predictions,fitted_on,enum,,train|train+tune|train+tune+test,id,Which splits the model was fitted on.
+predictions,split,enum,,train|tune|test|transfer,id,Split of the predicted row.
+predictions,p_success,float,probability,0-1,prediction,Predicted probability of success.
+window_grid,model_id,str,,,id,Model name and version.
+window_grid,outcome,enum,,success_h3|success_h0|success_h5|success_common_h3,id,Outcome.
+window_grid,delay_group,enum,,d1|d23,id,Rival delay group.
+window_grid,gap_sec,float,s,0-6,id,"Starting gap, in steps of 0.1 s from 0.1 to 6.0. Other features are held at their training-season medians."
+window_grid,p_success,float,probability,0-1,prediction,Point estimate.
+window_grid,p_lo,float,probability,0-1,prediction,Lower 95% race-bootstrap bound. NA until evaluation fills it.
+window_grid,p_hi,float,probability,0-1,prediction,Upper 95% race-bootstrap bound. NA until evaluation fills it.
+)---"
 dir.create(R_DERIVED, recursive = TRUE, showWarnings = FALSE)
 
 # ---------------------------------------------------------------- definitions
@@ -121,7 +210,7 @@ np_round <- function(x, digits = 0) round(x * 10^digits) / 10^digits
 #' Order and type columns as in contracts/schema.csv (pipeline/build_pairs.py to_contract).
 #' Integers and 0/1 flags are rounded to whole numbers; floats to 3 decimals.
 to_contract <- function(df, table_name) {
-  schema <- fread(SCHEMA, colClasses = "character")
+  schema <- read_schema()
   spec <- schema[schema[["table"]] == table_name, ]   # (a bare `table` would mean the column)
   df <- as.data.frame(df)
   out <- data.frame(row.names = seq_len(nrow(df)))
@@ -1478,6 +1567,12 @@ extreme_predictions <- function(pairs, train, frozen) {
   out
 }
 
+#' extreme_predictions.csv from R's own frozen 2018-2024 refit (when the Python copy is absent).
+write_extreme_predictions <- function(pairs = read_pairs()) {
+  frozen <- fread(file.path(R_OUT, "frozen", "predictions.csv"), colClasses = list(character = "battle_id"))
+  write_table(extreme_predictions(pairs, training_core(pairs), frozen), file.path(SENS_OUT, "extreme_predictions.csv"))
+}
+
 run_sensitivity <- function(pairs = read_pairs(), resamples = 1000, seed = 355) {
   train <- training_core(pairs)
   stopifnot(nrow(train) > 0, all(train$year >= 2018 & train$year <= 2023))
@@ -1495,9 +1590,13 @@ run_sensitivity <- function(pairs = read_pairs(), resamples = 1000, seed = 355) 
   write_table(cs$shifts, file.path(SENS_OUT, "condition_shifts.csv"))
   write_table(cs$coefficients, file.path(SENS_OUT, "condition_coefficients.csv"))
   write_table(feature_support(pairs, train), file.path(SENS_OUT, "feature_support.csv"))
-  frozen <- fread(file.path(ROOT, "data", "derived", "frozen", "predictions.csv"),
-                  colClasses = list(character = "battle_id"))
-  write_table(extreme_predictions(pairs, train, frozen), file.path(SENS_OUT, "extreme_predictions.csv"))
+  # Uses the frozen Python predictions when they are there; otherwise step 9 writes this
+  # file from R's own frozen refit (write_extreme_predictions).
+  if (HAVE_PYTHON) {
+    frozen <- fread(file.path(ROOT, "data", "derived", "frozen", "predictions.csv"),
+                    colClasses = list(character = "battle_id"))
+    write_table(extreme_predictions(pairs, train, frozen), file.path(SENS_OUT, "extreme_predictions.csv"))
+  }
   print(aw$crossings[, .(outcome, delay_group, threshold, curve, crossing_gap_sec = round(crossing_gap_sec, 2),
                          lo_sec = round(lo_sec, 2), hi_sec = round(hi_sec, 2))])
   invisible(list(averaged = aw, horizon = h, season_cv = cv, shifts = cs))
@@ -2819,7 +2918,6 @@ run_freeze <- function(pairs = read_pairs(keep_tune = TRUE), models = c("baselin
 
 
 LOCKED_OUT <- file.path(R_OUT, "locked")
-LOCKED_DIR <- file.path(ROOT, "evaluation", "locked_results")
 FROZEN_DIR <- file.path(ROOT, "data", "derived", "frozen")
 
 sha256_file <- function(path) digest::digest(file = path, algo = "sha256")
@@ -2862,10 +2960,12 @@ locked_scores <- function() {
 
 run_locked <- function() {
   dir.create(LOCKED_OUT, recursive = TRUE, showWarnings = FALSE)
-  hashes <- rbind(verify_receipt("test"), verify_receipt("transfer"))
-  write_table(hashes, file.path(LOCKED_OUT, "receipt_check.csv"))
-  msg("locked runs: %d of %d recorded files unchanged since the single run", sum(hashes$unchanged), nrow(hashes))
-  if (file.exists(file.path(R_OUT, "frozen", "predictions.csv"))) {
+  if (HAVE_PYTHON) {   # the receipts and the frozen Python predictions are repository-only
+    hashes <- rbind(verify_receipt("test"), verify_receipt("transfer"))
+    write_table(hashes, file.path(LOCKED_OUT, "receipt_check.csv"))
+    msg("locked runs: %d of %d recorded files unchanged since the single run", sum(hashes$unchanged), nrow(hashes))
+  }
+  if (HAVE_PYTHON && file.exists(file.path(R_OUT, "frozen", "predictions.csv"))) {
     same <- compare_frozen_predictions()
     write_table(same, file.path(LOCKED_OUT, "frozen_predictions_check.csv"))
     msg("R refit on 2018-2024: %d of %d frozen predictions identical to 6 decimals (largest difference %.1e)",
@@ -3082,7 +3182,7 @@ wilson <- function(s, n, z = 1.96) {
 
 fig_calibration <- function() {
   c <- rbindlist(lapply(c("test", "transfer"), function(s)
-    fread(file.path(ROOT, "evaluation", "locked_results", s, "calibration.csv"))[, season := fifelse(s == "test", "2025 locked test", "2026 transfer")]))
+    fread(file.path(LOCKED_DIR, s, "calibration.csv"))[, season := fifelse(s == "test", "2025 locked test", "2026 transfer")]))
   c <- c[outcome == "success_h3"]
   c[, successes := round(n * observed_rate)]
   w <- wilson(c$successes, c$n); c[, `:=`(lo = w$lo, hi = w$hi)]
@@ -3485,12 +3585,14 @@ if (sys.nframe() == 0) {
   step("9. The 2024 selection and the 2018-2024 freeze refit (reads 2024 outcomes)", {
     tune_pairs <- read_pairs(keep_tune = TRUE)
     run_tuning(tune_pairs); run_freeze(tune_pairs)
+    if (!HAVE_PYTHON) write_extreme_predictions(pairs)
   })
   step("10. The locked 2025 and 2026 results, read from the saved files", run_locked())
   step("11. Figures", run_figures(raw))
   step("12. The Pit Wall data: 2025 battles lap by lap with the frozen model", build_pitwall_data(raw))
   step("13. Every R table against the committed Python one", {
-    source(file.path(ROOT, "R", "tests.R")); run_verify()
+    if (HAVE_PYTHON) { source(file.path(ROOT, "R", "tests.R")); run_verify() }
+    else msg("skipped: the Python reference copies are only in the repository")
   })
   msg("\nAll steps done in %.0f minutes. Results are in R/output/ and R/pitwall/data/.",
       as.numeric(difftime(Sys.time(), started, units = "mins")))

@@ -254,6 +254,9 @@ test_validity <- function() local({
   writeLines(c("id,value", "a,1", "b,1"), b)
   check("extra rows fail comparison", !compare_tables(a, b, "id", quiet = TRUE)$identical)
   unlink(c(a, b))
+  if (file.exists(SCHEMA))
+    check("the schema copy in analysis.R equals contracts/schema.csv",
+          identical(SCHEMA_COPY, readChar(SCHEMA, file.size(SCHEMA), useBytes = TRUE)))
   cat(sprintf("ALL %d VALIDITY CHECKS PASSED\n", n))
 })
 
@@ -542,7 +545,7 @@ test_dashboard <- function(app = load_app()) in_app(app, {
   paths <- unlist(app$accuracy_paths(ROOT))
   check("Accuracy reads only saved result files (no pairs table, no model fit)",
         all(file.exists(paths)) && !any(grepl("pairs.csv|derived", paths)) &&
-          all(grepl("evaluation/locked_results|R/output/(locked|coverage|models|tuning|sensitivity)/", paths)))
+          all(grepl("locked_results/(test|transfer)/|R/output/(locked|coverage|models|tuning|sensitivity)/", paths)))
   scores <- fread(file.path(ROOT, "R", "output", "locked", "heldout_scores.csv"))
   fin <- function(oc, sp) scores[model_id == "final_v1" & outcome == oc & split == sp]
   check("locked 2025 primary score is the reported one (23.4% predicted, 16.7% happened, 114 pairs)",
@@ -612,6 +615,7 @@ if (sys.nframe() == 0) {
     test_pitwall(app); test_explorer(app); test_dashboard(app)
     cat("\nEVERY CHECK PASSED\n")
   } else if (mode == "verify") {
+    if (!HAVE_PYTHON) stop("verify compares R with the Python reference copies, which are only in the repository")
     result <- run_verify()
     if (any(!result$status %in% c("agrees", "documented rounding"))) quit(status = 1L)
   } else if (mode == "exact-bootstrap") {

@@ -408,7 +408,7 @@ whatif_server <- function(input, output, session) {
 ACC_OUTCOMES <- c("Primary" = "success_h3", "Common lap" = "success_common_h3")
 
 accuracy_paths <- function(root = ROOT) {
-  locked <- function(split, file) file.path(root, "evaluation", "locked_results", split, file)
+  locked <- function(split, file) file.path(locked_dir(root), split, file)
   list(scores = file.path(root, "R", "output", "locked", "heldout_scores.csv"),
        calibration = c(test = locked("test", "calibration.csv"), transfer = locked("transfer", "calibration.csv")),
        intervals = c(test = locked("test", "metric_intervals.csv"), transfer = locked("transfer", "metric_intervals.csv")),

@@ -2774,30 +2774,11 @@ outcome was read, and must never be scored again. R therefore computes
 no score here. It checks that the saved files are unchanged, and that
 its own 2018-2024 refit predicts every pair as the frozen file does, to
 the sixth decimal that both round to:</p>
-<pre class="r"><code>receipts &lt;- rbind(verify_receipt(&quot;test&quot;), verify_receipt(&quot;transfer&quot;))
-receipts[, .(files = .N, unchanged = sum(unchanged)), by = split] |&gt; show()</code></pre>
-<table>
-<thead>
-<tr class="header">
-<th align="left">split</th>
-<th align="right">files</th>
-<th align="right">unchanged</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">test</td>
-<td align="right">10</td>
-<td align="right">10</td>
-</tr>
-<tr class="even">
-<td align="left">transfer</td>
-<td align="right">10</td>
-<td align="right">10</td>
-</tr>
-</tbody>
-</table>
-<pre class="r"><code>fread(file.path(R_OUT, &quot;locked&quot;, &quot;frozen_predictions_check.csv&quot;)) |&gt; show(7)</code></pre>
+<pre class="r"><code>if (HAVE_PYTHON) {   # the receipts and frozen Python predictions are only in the repository
+  receipts &lt;- rbind(verify_receipt(&quot;test&quot;), verify_receipt(&quot;transfer&quot;))
+  receipts[, .(files = .N, unchanged = sum(unchanged)), by = split] |&gt; show()
+  fread(file.path(R_OUT, &quot;locked&quot;, &quot;frozen_predictions_check.csv&quot;)) |&gt; show(7)
+}</code></pre>
 <table>
 <colgroup>
 <col width="9%" />
@@ -3166,6 +3147,8 @@ knitr::include_graphics(file.path(FIG_OUT, &quot;report_monte_carlo_500.png&quot
 <div id="how-closely-r-matches-the-python-analysis" class="section level1" number="8">
 <h1><span class="header-section-number">8</span> How closely R matches
 the Python analysis</h1>
+<p>This comparison needs the Python reference copies, which are only in
+the repository; in the lean submission copy this chunk is skipped.</p>
 <pre class="r"><code>v &lt;- run_verify()</code></pre>
 <pre><code>## verify: 78 of 78 table checks passed (documented rounding reported separately)
 ##     step            r_file                           column  kind differ rows
@@ -3377,10 +3360,7 @@ run’s own draws they agree exactly
 ## LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
 ## 
 ## locale:
-##  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
-##  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
-##  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
-## [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+## [1] C
 ## 
 ## time zone: Etc/UTC
 ## tzcode source: system (glibc)
