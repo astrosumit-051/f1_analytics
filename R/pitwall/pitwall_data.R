@@ -112,12 +112,12 @@ trust_note <- function(row, support) {
   most <- support$max_cars_near_gap[i]
   if (!is.na(cars) && cars > most)
     return(list(level = "none", short = "No data behind this", text = sprintf(
-      "No 2018 to 2024 pit cycle this close had %d cars between (the most was %d), so this chance has no data behind it.", cars, most)))
+      "No 2018 to 2024 pit cycle this close had this many cars running between the two (%d; the most seen was %d), so this chance has no data behind it.", cars, most)))
   out <- names(TRUST_LABEL)[vapply(names(TRUST_LABEL), function(k) {
     v <- row[[k]]; !is.na(v) && (v < support$range[[k]][1] || v > support$range[[k]][2]) }, TRUE)]
   bits <- character()
   if (!is.na(cars) && cars >= 3)
-    bits <- c(bits, sprintf("it leans on %d cars between, and past races show a step at 2 cars rather than a steady rise", cars))
+    bits <- c(bits, sprintf("%d cars are running between the two, a bunched-up field the model reads poorly", cars))
   if (length(out))
     bits <- c(bits, sprintf("the %s %s outside 98%% of past pit cycles", paste(TRUST_LABEL[out], collapse = " and "),
                             if (length(out) > 1) "are" else "is"))

@@ -75,9 +75,12 @@ rival's delay and recent pace hold up, cars between matters as a step at 2 cars 
 than a steady rise, and tyre-age difference, rejoin traffic and track temperature are
 not confirmed. The tab:
 
+* does not show cars between at all (D-023): the frozen chance still uses each lap's
+  recorded value, so every chance equals the locked-tested model, but it is not one of
+  the inputs the screen explains;
 * marks those three input tiles "weak";
-* shows a red note when a lap has more cars between than any 2018 to 2024 fitting pair
-  within 0.5 s of that gap ("no data behind it");
+* shows a red note when a lap has more cars running between the two than any 2018 to
+  2024 fitting pair within 0.5 s of that gap ("no data behind it");
 * shows an amber "read this chance as rough" note when a lap has 3 or more cars between,
   or when tyre-age difference, recent pace, track temperature, passing rate or pit-lane
   time is outside the 1st to 99th percentile of the fitting pairs.

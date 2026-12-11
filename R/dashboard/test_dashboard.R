@@ -65,7 +65,8 @@ testServer(app$server, {
   call <- html_of(output$pw_call)
   check("decision lap shows the frozen chance (82%, box now), the rival split and the rough note",
         grepl(">82%<", call, fixed = TRUE) && grepl("BOX NOW", call) && grepl("Rough estimate", call) && grepl("Real call", call))
-  check("feature tiles and lap chart render", grepl("Cars between", html_of(output$pw_feats)) && length(output$pw_chart) > 0 &&
+  check("feature tiles render without cars between (D-023), and the lap chart renders",
+        grepl("Pace, last 3 laps", html_of(output$pw_feats)) && !grepl("Cars between", html_of(output$pw_feats)) && length(output$pw_chart) > 0 &&
           length(output$pw_strip) > 0)
   check("the slider stops at the decision lap until Reveal", pw$lap_max() == b$ref_lap && !pw$step(1))
   pw$reveal(); session$flushReact()
