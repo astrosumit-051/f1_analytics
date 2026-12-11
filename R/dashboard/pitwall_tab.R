@@ -200,7 +200,8 @@ pitwall_server <- function(input, output, session) {
   lap_max <- reactive(if (revealed()) max(laps()$lap) else battle()$ref_lap)
 
   set_slider <- function(k = lap(), min = isolate(lap_min()), max = isolate(lap_max())) {
-    pushed <<- c(pushed, k)
+    # Only a change comes back as an input event, so only a change is remembered.
+    if (!identical(as.integer(isolate(input$pw_lap)), as.integer(k))) pushed <<- c(pushed, k)
     updateSliderInput(session, "pw_lap", min = min, max = max, value = k)
   }
   set_lap <- function(k) { lap(k); set_slider(k) }
