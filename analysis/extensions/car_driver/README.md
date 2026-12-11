@@ -7,7 +7,7 @@ undercut sticks, once the final model's features are known? Training seasons
 ```sh
 python analysis/extensions/car_driver/strength.py <path to F1_Pit_Wall_2018_2026>
 python analysis/extensions/car_driver/analyze.py
-Rscript R/13_car_driver.R <path to F1_Pit_Wall_2018_2026>   # the R translation; the report quotes it
+Rscript R/analysis.R <path to F1_Pit_Wall_2018_2026>        # the R translation (step 6b); the report quotes it
 ```
 
 `strength.py` reads `sessions/*/results.csv` and `all_laps_enriched.csv` and writes one
@@ -40,5 +40,5 @@ driver measures add little. Observed common-lap success: 33% when the chaser's c
 had been more than 0.3% faster, 21% when matched, 16% when slower.
 
 Not tested on held-out seasons: 2025 and 2026 were scored once with the frozen model,
-and 2024 chose that model. Python and R agree on every table (`Rscript R/verify.R`);
+and 2024 chose that model. Python and R agree on every table (`Rscript R/tests.R verify`);
 bootstrap ranges differ only by random draws.

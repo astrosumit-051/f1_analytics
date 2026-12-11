@@ -10,7 +10,7 @@ what happened.
 ![Pit Wall tab](screenshot.png)
 
 It is the **Pit Wall tab** of the Shiny dashboard (`R/dashboard`). Since issue #82 it is
-plain R Shiny (`R/dashboard/pitwall_tab.R`) reading CSV files written by R. Before #82 it
+plain R Shiny (in `R/dashboard/app.R` and `visuals.R` since #85) reading CSV files written by R. Before #82 it
 was a standalone HTML page that read the same data from a JSON file, so it could be
 opened in class without R; that page is gone (it is in git history before #82).
 
@@ -26,36 +26,37 @@ Keys on the Pit Wall tab: `←` `→` step a lap, `Space` play, `R` reveal, `N` 
 
 ## Files
 
+This folder holds only the data. Step 12 of `R/analysis.R` writes it (until #85,
+`build_data.R` and `pitwall_data.R` here); `R/dashboard/app.R` reads it; `R/tests.R`
+checks it.
+
 | File | What it is |
 |---|---|
-| `build_data.R` | Rebuilds the data from the raw snapshot (about 30 s). |
-| `pitwall_data.R` | Reads and writes the CSV files; the support table and the "rough estimate" note. |
 | `data/battles.csv` | One row per 2025 core pit battle (130): the two cars, the laps, the frozen chance. |
 | `data/laps.csv` | One row per battle and lap (2,237): gap, positions, tyres; on decision laps also the model's inputs and chances. |
 | `data/meta.csv` | Model, outcome, fitting pairs and races, share of one-lap responses. |
 | `data/results_2025.csv` | Each battle's recorded result, read one battle at a time for the Reveal only (D-020). |
-| `test_pitwall.R` | 23 checks on the data, committed files only. |
 
 ## Rebuild it
 
 ```sh
-Rscript R/pitwall/build_data.R <path to F1_Pit_Wall_2018_2026>   # about 30 s: data/*.csv
-Rscript R/pitwall/test_pitwall.R                                 # 23 checks
-Rscript R/dashboard/test_dashboard.R                             # the tab itself
+Rscript R/analysis.R <path to F1_Pit_Wall_2018_2026>   # the whole analysis; step 12 writes data/*.csv
+Rscript R/tests.R                                      # 23 checks on the data, then the tab itself
 ```
 
 Packages: `data.table` (and `shiny`, `bslib`, `ggplot2` for the dashboard). The raw
-snapshot is read only by `build_data.R` and never committed.
+snapshot is read only by `R/analysis.R` and never committed. To rebuild only this data
+(about 30 s), source `R/analysis.R` and call `build_pitwall_data("<path to F1_Pit_Wall_2018_2026>")`.
 
 ## What the numbers are
 
 * **The model** is the frozen `final_v1`: refitted on the 2018 to 2024 core pairs
-  exactly as `R/09_tune_freeze.R` does (D-012), outcome `success_h3` (ahead at the end
+  exactly as step 9 of `R/analysis.R` does (D-012), outcome `success_h3` (ahead at the end
   of the later out-lap and for 3 more laps). Nothing is fitted on 2025 or 2026.
 * **Each lap's chance** uses the features the pairs table would hold if that lap were
   the reference lap: gap, tyre-age difference, cars between, projected rejoin traffic,
   recent pace, track temperature, plus the circuit's pit-lane time and overtaking rate
-  (`R/02_features.R`). Laps where the chaser is ahead or more than 6 s back get no
+  (step 2 of `R/analysis.R`). Laps where the chaser is ahead or more than 6 s back get no
   chance (outside the model's range). Laps under yellow flags or a safety car are
   scored but noted, because the model was fitted on green-flag windows only.
 * **The rival's response** is not known when the team boxes, so the big number blends
@@ -85,7 +86,7 @@ not confirmed. The tab:
   or when tyre-age difference, recent pace, track temperature, passing rate or pit-lane
   time is outside the 1st to 99th percentile of the fitting pairs.
 
-`support_table()` in `pitwall_data.R` builds that table from the committed pairs file
+`support_table()` in `R/dashboard/app.R` builds that table from the committed pairs file
 (2018 to 2024 core rows, features only) when the app starts. The featured Las Vegas
 example (82% at lap 28) gets the amber note: the 17 °C track is colder than 99% of
 fitting pairs.
