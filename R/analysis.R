@@ -2154,6 +2154,7 @@ cd_window_curves <- function(train, specs, outcome = "success_common_h3") {
 
 #' Two panels: observed success by car-pace band, and the window as the car gap changes.
 fig_car_driver <- function() {
+  suppressPackageStartupMessages(library(patchwork))   # a | b below; step 11 loads it too, but this step runs first
   obs <- rd(CD_OUT, "observed_by_band.csv")[outcome == "success_common_h3" & measure == "d_car_pace5_era" & band != "missing"]
   obs[, label := factor(c("Chaser's car\nfaster", "Within\n0.3%", "Chaser's car\nslower")[match(band, unique(band))],
                         levels = c("Chaser's car\nfaster", "Within\n0.3%", "Chaser's car\nslower"))]
