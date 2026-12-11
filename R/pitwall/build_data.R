@@ -7,8 +7,9 @@
 #
 #   Rscript R/pitwall/build_data.R <path to F1_Pit_Wall_2018_2026>
 #
-# Writes R/pitwall/data/pitwall_2025.json. The raw snapshot is never committed; only
-# this small derived file is (gaps, positions, tyres and model chances for 130 battles).
+# Writes the CSV files in R/pitwall/data/ (see pitwall_data.R): battles, laps, meta and
+# the per-battle results for the Reveal. The raw snapshot is never committed; only these
+# small derived files are (gaps, positions, tyres and model chances for 130 battles).
 #
 # Held-out seasons (CLAUDE.md, DECISIONS D-020):
 #   * The model is the frozen final_v1: the 2018 to 2024 refit that R/09_tune_freeze.R
@@ -23,10 +24,9 @@ if (!exists("ROOT")) source(Find(file.exists, file.path(c(".", "..", "../.."), "
 source(file.path(ROOT, "R", "01_pairs.R"))     # load_raw(), at()
 source(file.path(ROOT, "R", "02_features.R"))  # make_event_features(), cars_between(), projected_traffic(), add_candidates()
 source(file.path(ROOT, "R", "03_model.R"))     # SPECS, fit_model(), predict_model()
-suppressPackageStartupMessages(library(jsonlite))
+source(file.path(ROOT, "R", "pitwall", "pitwall_data.R"))   # pitwall_tables(), write_pitwall_tables()
 
 PITWALL_DIR <- file.path(ROOT, "R", "pitwall")
-DATA_OUT <- file.path(PITWALL_DIR, "data", "pitwall_2025.json")
 DEMO_YEAR <- 2025
 MODEL_ID <- "final_v1"
 OUTCOME <- "success_h3"     # primary outcome: ahead at every lap boundary comparison_lap..+3
@@ -61,7 +61,7 @@ chances <- function(m, share_d1, feats) {
 #'
 #' read_pairs() blanks these columns on purpose, so they are read here directly and
 #' only for the rows the demo shows. Nothing is aggregated: each value goes into
-#' the JSON next to its own battle (D-020).
+#' results_2025.csv next to its own battle id (D-020).
 recorded_results <- function(ids) {
   p <- fread(file.path(R_DERIVED, "pairs.csv"), na.strings = "NA",
              colClasses = list(character = c("battle_id", "event_id")),
@@ -177,10 +177,9 @@ build_pitwall_data <- function(raw) {
   meta <- list(model = MODEL_ID, outcome = OUTCOME, fitted_on = "2018-2024 core pairs (frozen, D-012)",
                fit_pairs = fm$fit_pairs, fit_races = fm$fit_races, share_d1 = np_round(fm$share_d1, 4),
                core_max_gap = CORE_MAX_GAP_SEC, built = format(Sys.Date()))
-  dir.create(dirname(DATA_OUT), recursive = TRUE, showWarnings = FALSE)
-  write_json(list(meta = meta, battles = out), DATA_OUT, auto_unbox = TRUE, na = "null", digits = NA)
+  write_pitwall_tables(pitwall_tables(out, meta))
   msg("wrote %d battles from %d races to %s; largest difference from the frozen predictions %.1e",
-      length(out), length(unique(battles$event_id)), DATA_OUT, worst)
+      length(out), length(unique(battles$event_id)), PITWALL_DATA_DIR, worst)
   invisible(out)
 }
 
