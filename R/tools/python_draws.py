@@ -3,9 +3,9 @@
     python R/tools/python_draws.py [--out R/output/python_draws]
 
 evaluation/bootstrap.py draws races with numpy's default_rng(355). R cannot reproduce
-numpy's random stream, so R/05_bootstrap.R uses its own generator by default and its
-intervals agree with the Python ones only up to resampling noise. Feeding it these
-draws instead (Rscript R/05_bootstrap.R R/output/python_draws) lets R reproduce the
+numpy's random stream, so the R bootstrap (step 4 of R/analysis.R) uses its own generator
+and its intervals agree with the Python ones only up to resampling noise. Feeding it these
+draws instead (Rscript R/tests.R exact-bootstrap) lets R reproduce the
 committed intervals exactly, which checks the R code rather than the random numbers.
 
 Reads training rows only, and only whether each outcome is present (to list the races

@@ -15,22 +15,20 @@ params:
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center", out.width = "100%")
-source(Find(file.exists, file.path(c(".", "..", "../.."), "R", "setup.R")))
-for (f in c("04_window.R", "05_bootstrap.R", "06_sensitivity.R", "07_extensions.R", "09_tune_freeze.R",
-            "10_locked.R", "11_simulate.R", "12_figures.R", "compare.R", "verify.R"))
-  source(file.path(ROOT, "R", f))
+source(Find(file.exists, file.path(c(".", "..", "../.."), "R", "analysis.R")))   # defines every step; runs none
+source(file.path(ROOT, "R", "tests.R"))                                             # compare_tables() and run_verify()
 show <- function(d, digits = 3) knitr::kable(d, digits = digits, format.args = list(big.mark = ","))
 ```
 
 This document walks through the analysis behind the report in R. It runs top to bottom
 in a fresh R session in under a minute: it refits the models, recomputes every point
 estimate and redraws the figures live, and reads the 1,000-draw bootstrap results that
-`R/run_all.R` wrote to `R/output/`. With `params$rerun = TRUE` and the raw snapshot's
+`R/analysis.R` wrote to `R/output/`. With `params$rerun = TRUE` and the raw snapshot's
 path in `params$raw` it rebuilds everything from the raw laps first.
 
 ```{r rerun, eval = isTRUE(params$rerun), include = isTRUE(params$rerun)}
 stopifnot(nzchar(params$raw))
-system2("Rscript", c(file.path(ROOT, "R", "run_all.R"), shQuote(params$raw)))
+system2("Rscript", c(file.path(ROOT, "R", "analysis.R"), shQuote(params$raw)))
 ```
 
 # The question
@@ -43,7 +41,7 @@ rival waits to respond.
 # Data and the holdout rules
 
 Every pair of cars whose pit stops were at most three laps apart was rebuilt from the
-lap-by-lap timing of the 2018 to 2026 seasons (`R/01_pairs.R`, `R/02_features.R`). The
+lap-by-lap timing of the 2018 to 2026 seasons (`R/analysis.R`, steps 1 and 2). The
 core cohort keeps different-team pairs where the car behind stopped one to three laps
 first, from 0 to 6 s behind, with a fully green, dry and well-timed window.
 
@@ -62,7 +60,7 @@ The final model (`final_v1`, chosen on 2024 by a rule written down first, DECISI
 D-010) is a logistic regression with a natural cubic spline in the starting gap, a shift
 and a gap slope for a rival who waits two or three laps, seven standardised decision-time
 features, and a random intercept for each race. It is fitted by maximum likelihood with
-the race intercept integrated out by 25-node Gauss-Hermite quadrature (`R/03_model.R`).
+the race intercept integrated out by 25-node Gauss-Hermite quadrature (`R/analysis.R`, step 3).
 
 ```{r fit}
 train <- training_core(pairs)
@@ -133,8 +131,8 @@ fread(file.path(R_OUT, "extensions", "tyre_choice", "crossings.csv")) |> show(2)
 ```
 
 **Extension 8: car and driver strength.** Each measure uses only earlier races and
-enters as chaser minus leader. `R/13_car_driver.R` builds them from the raw laps (step 6b
-of `run_all.R`); here we read its saved tables. Leave-one-season-out log loss of the
+enters as chaser minus leader. `R/analysis.R` builds them from the raw laps (step 6b
+of the run); here we read its saved tables. Leave-one-season-out log loss of the
 final model plus each measure, and the paired difference from the final model:
 
 ```{r car-driver}
@@ -150,7 +148,7 @@ fread(file.path(cd, "observed_by_band.csv"))[outcome == "success_h3" & band != "
 
 **2024 (model choice).** The candidate terms enter only if they lower both log loss and
 Brier score on 2024; recent pace and track temperature both did, and together they beat
-each alone, giving `final_v1`. The R run of that rule (`R/09_tune_freeze.R`) gives the
+each alone, giving `final_v1`. The R run of that rule (`R/analysis.R`, step 9) gives the
 same scores and the same choice:
 
 ```{r tune}

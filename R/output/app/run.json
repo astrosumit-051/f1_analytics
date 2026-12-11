@@ -4,7 +4,7 @@
   "outcomes": ["success_common_h3", "success_h3"],
   "models": ["final_v1", "baseline_gap_v1"],
   "interval_type": "pointwise 95% percentile range over 1,000 whole-race bootstrap refits",
-  "entry_point": ["Rscript", "R/05_bootstrap.R"],
+  "entry_point": ["Rscript", "R/analysis.R"],
   "r_version": "R version 4.3.3 (2024-02-29)",
   "window_grid_md5": "845b271d5cd70a70ee91dcc2ab7df94b"
 }
