@@ -25,7 +25,9 @@ Rscript R/tests.R verify                               # every R table against t
 Rscript -e "shiny::runApp('R/dashboard')"              # the dashboard (or open app.R in RStudio, Run App)
 ```
 
-The raw snapshot is never committed; pass its folder. Packages: `data.table`,
+The raw snapshot is never committed; pass its folder. The run reads
+`all_laps_enriched.csv`, `all_pit_stops.csv` and `completed_race_catalog.csv` from it, and
+`sessions/<race>/results.csv` for the 2018 to 2023 races (step 6b). Packages: `data.table`,
 `ggplot2`, `patchwork`, `lme4`, `jsonlite`, `digest`, `shiny`, `bslib`, and `rmarkdown`
 for the report document. `R_CORES` sets how many processes the bootstraps use (default:
 all cores but one). Results never depend on it, because every random draw is made before
